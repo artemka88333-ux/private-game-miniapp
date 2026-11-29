@@ -47,7 +47,7 @@ html, body { margin: 0; background: #6a7a72; }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=59') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=60') center / 100% 100% no-repeat;
 }
 .money-tile {
   position: absolute;
@@ -396,6 +396,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 /* Магазин и пауза — одно компактное окно по центру затемнённого поля. */
 .shop-modal, #pause-modal.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 2600; padding: 8px; }
 .shop-modal.open, #pause-modal.modal.open { display: flex; }
+body.statue-buying #shop-modal { visibility: hidden; }
 .sheet {
   width: min(70vw, calc((100dvh - var(--ui-top) - var(--ui-bottom) - 20px) / 2.35));
   aspect-ratio: 1 / 2.35;
@@ -425,7 +426,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
   aspect-ratio: 570 / 1438;
 }
 .shop-window {
-  background: #d7d8ae url('img/shop_bg.png?v=59') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/shop_bg.png?v=60') center / 100% 100% no-repeat;
   border-radius: calc(50vw * 20 / 570);
   box-shadow: 0 16px 40px rgba(0,0,0,0.45);
   overflow: hidden;
@@ -433,7 +434,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=59') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=60') center / 100% 100% no-repeat;
 }
 #shop-modal.money-open > .shop-window:not(.money-window) { visibility: hidden; }
 #shop-modal.money-open > .money-window { display: block; }
@@ -465,11 +466,11 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 }
 .shop-paid.on { display: block; }
 .shop-paid.for-jurist { top: 76.6%; }
-.shop-paid.for-statue { top: 95%; }
+.shop-paid.for-statue { top: 93.8%; width: 38.42%; }
 .shop-paid.for-money {
   left: calc(55.09% + 37.89% / 2);
-  top: 94%;
-  width: calc(37.89% * 1.30);
+  top: 93.8%;
+  width: 37.89%;
 }
 /* 399⭐ on the unpurchased statue card: covers painted КУПИТЬ; badge matches nanobox 699 exactly. */
 #shop-statue-price {
@@ -525,7 +526,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 #pause-modal .pause-bot { height: calc(78vw * var(--pause-scale) * 390 / 902); flex-basis: auto; }
 .pause-top, .pause-mid, .pause-bot { position: relative; width: 100%; background-repeat: no-repeat; }
 .pause-top { flex: 0 0 auto; height: calc(100% * 430 / 902 * 570 / 1438); background-image: url('img/pause_top.png?v=47'); background-size: 100% 100%; }
-.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=59'); background-size: 100% 100%; }
+.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=60'); background-size: 100% 100%; }
 .pause-mid { flex: 1 1 auto; min-height: 0; background-image: url('img/pause_mid.png?v=47'); background-size: 100% 100%; }
 .pause-undo { left: 6.76%; top: 47.22%; width: 18.74%; height: 42.79%; }
 .pause-list { left: 29.82%; top: 47.22%; width: 18.74%; height: 42.79%; }
@@ -764,13 +765,17 @@ font-size: 15px;
 cursor: pointer;
 }
 .pause-extra.alt { background: #f4f0d8; }
-#title-screen { position: fixed; inset: 0; z-index: 2400; background: #1a140c url('img/title_bg.jpg?v=52') center / cover no-repeat; }
+#title-screen { position: fixed; inset: 0; height: var(--tg-viewport-height, auto); z-index: 2400; overflow: hidden; background: #1a140c; container-type: size; container-name: title; }
+#title-art { position: absolute; z-index: 1; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 1008 / 1792)); height: max(100cqh, calc(100cqw * 1792 / 1008)); transform: translate(-50%, -50%); background: #1a140c url('img/title_bg.jpg?v=52') center / 100% 100% no-repeat; pointer-events: none; }
+#title-art > * { pointer-events: auto; }
 #title-info { display: none !important; }
 #title-screen.hidden { display: none; }
 #title-wordmark { position: absolute; left: 3%; width: 94%; height: auto; top: calc(var(--ui-top) + 8px); object-fit: contain; object-position: center top; pointer-events: none; z-index: 2; }
-#title-play { position: absolute; border: 0; background: transparent; padding: 0; cursor: pointer; z-index: 2; }
+#title-play { position: absolute; left: 32.7488%; top: 36.4479%; width: 34.5024%; height: 19.4076%; border: 0; background: transparent; padding: 0; cursor: pointer; z-index: 2; }
 #title-play img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 .title-hot { position: absolute; border: 0; background: transparent; padding: 0; cursor: pointer; z-index: 3; }
+#title-gear { left: 67.2619%; top: 85.9375%; width: 12.6984%; height: 8.3705%; }
+#title-trophy { left: 82.1429%; top: 85.9375%; width: 13.0952%; height: 8.3705%; }
 .title-hot .sfx-slash { display: none; position: absolute; left: 16%; right: 16%; top: 46%; height: 8%; min-height: 4px; background: #e02323; border-radius: 4px; transform: rotate(-38deg); box-shadow: 0 0 0 1px rgba(0,0,0,0.45); }
 #title-sfx.off .sfx-slash { display: block; }
 .saw-swipe { position: fixed; z-index: 2200; pointer-events: none; object-fit: contain; animation: sawSwipe 1s linear forwards; filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)); }
@@ -862,42 +867,61 @@ cursor: pointer;
 #char-pop.out[data-side="left"] img { transform: translateX(-105%); }
 #char-pop.out[data-side="right"] img { transform: translateX(105%); }
 #char-pop.pass, #char-pop.pass img { pointer-events: none; }
-#char-pop.statue { background: rgba(0, 0, 0, 0.45); }
+#char-pop.statue { background: rgba(0, 0, 0, 0.55); }
+#char-pop-img { z-index: 0; }
 #char-pop-buy {
   display: none;
   position: absolute;
   left: 50%;
   top: 0;
   bottom: auto;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  padding: 4px 10px;
-  border-radius: 7px;
-  background: linear-gradient(#ffe36a, #f5c21b);
-  border: 2px solid #b8860b;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 4px rgba(0,0,0,0.35);
-  font-family: Arial, Helvetica, sans-serif;
+  transform: translate(-50%, 0);
+  z-index: 5;
+  box-sizing: border-box;
+  width: 200px;
+  height: 50px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #171407;
+  font-family: HireSans, Arial, sans-serif;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 1.2;
-  color: #2b2200;
+  font-size: 16px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
   text-align: center;
   white-space: nowrap;
-  letter-spacing: 0.2px;
   cursor: pointer;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
 }
-#char-pop.statue.on:not(.out) #char-pop-buy { display: inline-flex; }
-#char-pop.statue.owned.on:not(.out) #char-pop-buy { display: none; }
+#char-pop-buy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 9.2px 12.2px;
+  border-image-source: url('img/hire_btn_frame2x.png?v=60');
+  border-image-slice: 44 52 44 52 fill;
+  border-image-repeat: stretch;
+}
+#char-pop-buy > * { position: relative; z-index: 1; }
+#char-pop-buy .price { display: inline-flex; align-items: center; flex: 0 0 auto; }
+#char-pop.statue.in:not(.out) #char-pop-buy { display: inline-flex; }
+#char-pop.statue.owned.in:not(.out) #char-pop-buy { display: none; }
 #char-pop #char-pop-buy img {
   position: static !important;
   left: auto !important;
   right: auto !important;
   top: auto !important;
   width: auto !important;
-  height: 16px !important;
+  height: 24px !important;
   max-width: none;
   object-fit: contain;
   pointer-events: none;
@@ -1181,9 +1205,79 @@ cursor: pointer;
   aspect-ratio: 1264 / 1568;
   pointer-events: auto;
 }
-#go-new-wrap > img#go-girl { width: 100%; height: 100%; object-fit: fill; display: block; pointer-events: none; }
-#go-new .go-opt {
+#go-new-wrap > img#go-card,
+#go-new-wrap > img#go-girl {
   position: absolute;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+#go-card { z-index: 1; opacity: 0; transform-origin: 50% 28%; left: 31.3291%; top: 0; width: 68.6709%; height: 46.875%; }
+#go-girl { z-index: 2; left: 0; top: 30.1658%; width: 47.231%; height: 69.8342%; }
+#go-girl.go-park-left { transform: translateX(-105%); }
+#go-girl.go-park-right { transform: translateX(105%); }
+#go-card.go-show { animation: goCardIn 0.25s ease-out both; }
+#go-card.go-hide { animation: goCardOut 0.22s ease-in both; }
+#go-girl.go-in-left { animation: goSlideInLeft 0.35s ease-out both; }
+#go-girl.go-in-right { animation: goSlideInRight 0.35s ease-out both; }
+#go-girl.go-out-left { animation: goSlideOutLeft 0.22s ease-in both; }
+@keyframes goCardIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes goCardOut {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.96); }
+}
+@keyframes goSlideInLeft {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(0); }
+}
+@keyframes goSlideInRight {
+  from { transform: translateX(105%); }
+  to { transform: translateX(0); }
+}
+@keyframes goSlideOutLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-105%); }
+}
+@keyframes goSlideOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(105%); }
+}
+#go-girl.go-out-right { animation: goSlideOutRight 0.22s ease-in both; }
+#newgame-modal { z-index: 6200; }
+#newgame-modal.open { background: rgba(0,0,0,0.5); padding: 0; }
+#ng-new { position: fixed; inset: 0; z-index: 6100; pointer-events: none; }
+#ng-new-wrap {
+  position: absolute;
+  left: 0;
+  top: 148px;
+  width: 390px;
+  aspect-ratio: 1264 / 1568;
+  pointer-events: auto;
+}
+#ng-card, #ng-girl {
+  position: absolute;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+#ng-card { z-index: 1; opacity: 0; transform-origin: 50% 28%; left: 1.1076%; top: 0; width: 66.7722%; height: 51.0842%; }
+#ng-girl { z-index: 2; left: 54.2722%; top: 30.2934%; width: 45.7278%; height: 69.7066%; }
+#ng-girl.go-park-right { transform: translateX(105%); }
+#ng-card.go-show { animation: goCardIn 0.25s ease-out both; }
+#ng-card.go-hide { animation: goCardOut 0.22s ease-in both; }
+#ng-girl.go-in-right { animation: goSlideInRight 0.35s ease-out both; }
+#ng-girl.go-out-right { animation: goSlideOutRight 0.22s ease-in both; }
+#ng-yes { left: 5.7753%; top: 33.0357%; width: 27.2943%; height: 6.3776%; }
+#ng-no { left: 35.6013%; top: 33.0357%; width: 27.2943%; height: 6.3776%; }
+#ng-new .go-opt { opacity: 0; pointer-events: none; }
+#ng-card.go-show ~ .go-opt { animation: goCardIn 0.25s ease-out both; pointer-events: auto; }
+#ng-card.go-hide ~ .go-opt { animation: goCardOut 0.22s ease-in both; pointer-events: none; }
+#go-new .go-opt, #ng-new .go-opt {
+  position: absolute;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1205,7 +1299,7 @@ cursor: pointer;
 #go-new .go-opt.clear { left: 5.70%; width: 57.44%; height: 6.72%; top: 16.67%; }
 #go-new .go-opt.menu { left: 5.70%; width: 57.44%; height: 6.72%; top: 25.45%; justify-content: center; }
 #go-new-wrap:not(.step2) .go-opt { display: none; }
-#go-new .go-opt::before {
+#go-new .go-opt::before, #ng-new .go-opt::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1214,14 +1308,19 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=59');
+  border-image-source: url('img/hire_btn_frame2x.png?v=60');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
-#go-new .go-opt > * { position: relative; z-index: 1; }
+#go-new .go-opt > * , #ng-new .go-opt > * { position: relative; z-index: 1; }
 #go-new .go-opt .price { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; }
 #go-new .go-opt .price img { display: block; width: auto; height: 13.5px; }
-#go-new .go-opt:disabled { opacity: 0.55; cursor: default; }
+#go-new .go-opt:disabled, #ng-new .go-opt:disabled { opacity: 0.55; cursor: default; }
+#ng-new #ng-yes, #ng-new #ng-no {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 #toast {
   position: fixed;
   left: 50%;
@@ -1301,11 +1400,14 @@ cursor: pointer;
 
 <div id="title-screen">
 <img id="title-wordmark" src="img/title.png" alt="Демократия">
+<div id="title-art">
 <button type="button" id="title-play" onclick="onPlay()" aria-label="Играть"><img src="img/play.png?v=47" alt=""></button>
 <button type="button" id="title-info" class="title-hot" aria-hidden="true" tabindex="-1"></button>
 <button type="button" id="title-gear" class="title-hot" onclick="toggleSfx(event)" aria-label="Звук"></button>
 <button type="button" id="title-trophy" class="title-hot" onclick="openCellar()" aria-label="Погреб славы"></button>
 </div>
+</div>
+<div id="tutorial"</div>
 <div id="tutorial" aria-live="polite">
 <div class="tut-bubble" id="tut-bubble">
 <div id="tut-text"></div>
@@ -1337,7 +1439,7 @@ cursor: pointer;
 <img id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=54" alt="">
 <button type="button" class="shop-hitbox slot-8" onclick="buyNanoboxStars()" aria-label="Нанокоробка 699"></button>
 <button type="button" class="shop-hitbox slot-9" onclick="openStatuePopup()" aria-label="Защита от ОМОНовцев 399"></button>
-<img id="shop-statue-price" src="img/shop_statue_399.png?v=59" alt="399" draggable="false">
+<img id="shop-statue-price" src="img/shop_statue_399.png?v=60" alt="399" draggable="false">
 <img id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=54" alt="">
 <button type="button" class="shop-hitbox slot-10" onclick="openMoneyPacks()" aria-label="Нужны деньги"></button>
 <img id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=54" alt="">
@@ -1421,17 +1523,29 @@ cursor: pointer;
 </div>
 </div>
 
+<div class="modal" id="newgame-modal" role="dialog" aria-label="Новая игра">
+<div id="ng-new">
+<div id="ng-new-wrap">
+<img id="ng-card" src="img/newgame_card.png?v=60" alt="">
+<img id="ng-girl" src="img/newgame_girl.png?v=60" alt="">
+<button type="button" class="go-opt" id="ng-yes" onclick="confirmNewGameYes()"><span>Да</span></button>
+<button type="button" class="go-opt" id="ng-no" onclick="confirmNewGameNo()"><span>Нет</span></button>
+</div>
+</div>
+</div>
+
 <div class="modal" id="gameover-modal">
 <div id="go-new">
 <div id="go-new-wrap">
-<img id="go-girl" src="img/gameover_step1.png?v=59" alt="">
+<img id="go-card" src="img/gameover_step1_card.png?v=60" alt="">
+<img id="go-girl" src="img/gameover_step1_girl.png?v=60" alt="">
 <button type="button" class="go-opt undo" id="go-undo" onclick="undoFromGameOver()">
 <span>Ход назад</span>
-<span class="price"><img src="img/coin_trim.png?v=54" alt=""><img src="img/stars_badge_1500go.png?v=59" alt="1500"></span>
+<span class="price"><img src="img/coin_trim.png?v=54" alt=""><img src="img/stars_badge_1500go.png?v=60" alt="1500"></span>
 </button>
 <button type="button" class="go-opt clear" id="go-clear" onclick="buyClearFieldStars()">
 <span>Расчистить поле</span>
-<span class="price"><img src="img/stars_badge_50go.png?v=59" alt="50"></span>
+<span class="price"><img src="img/stars_badge_50go.png?v=60" alt="50"></span>
 </button>
 <button type="button" class="go-opt menu" onclick="restartAfterOver()"><span>Главное меню</span></button>
 </div>
@@ -1448,7 +1562,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="blogger-modal" role="dialog" aria-label="Помощь блогера">
 <div class="art-panel" id="blogger-panel">
-<img src="img/blogger_help.png?v=59" alt="">
+<img src="img/blogger_help.png?v=60" alt="">
 <div class="art-num" id="blogger-count"></div>
 <button type="button" class="art-hit" id="blogger-use" aria-label="Использовать"></button>
 <button type="button" class="art-hit" id="blogger-cancel" aria-label="Отмена"></button>
@@ -1458,7 +1572,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="sizo-modal" role="dialog" aria-label="Юрист в СИЗО">
 <div class="art-panel" id="sizo-panel">
-<img src="img/jurist_sizo.jpg?v=59" alt="">
+<img src="img/jurist_sizo.jpg?v=60" alt="">
 <div class="art-num" id="sizo-count"></div>
 <button type="button" class="art-hit" id="sizo-think" aria-label="Подумать"></button>
 <button type="button" class="art-hit" id="sizo-bribe" aria-label="Взятка"></button>
@@ -1483,7 +1597,7 @@ cursor: pointer;
 </div>
 <div id="char-pop" data-side="left" aria-hidden="true">
 <img id="char-pop-img" alt="" draggable="false">
-<button type="button" id="char-pop-buy"><span>КУПИТЬ</span><img src="img/stars_badge_399.png?v=59" alt="399"></button>
+<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img src="img/stars_badge_399.png?v=60" alt="399"></span></button>
 </div>
 
 <div id="hint-gallery" aria-hidden="true">
@@ -1564,16 +1678,16 @@ const LIVE_HINT_PREVIEW = false;
 const TG_CHANNEL_URL = '';
 const DAILY_KEY = 'pasha_daily_v1';
 const MONEY_PACKS = [
-  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=59', amt: 'img/money_amt_4500.png?v=59', label: '4 500' },
-  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=59', amt: 'img/money_amt_8000.png?v=59', label: '8 000' },
-  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=59', amt: 'img/money_amt_18000.png?v=59', label: '18 000' },
-  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=59', amt: 'img/money_amt_33500.png?v=59', label: '33 500' },
-  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=59', amt: 'img/money_amt_52000.png?v=59', label: '52 000' },
-  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=59', amt: 'img/money_amt_120000.png?v=59', label: '120 000' },
-  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=59', amt: 'img/money_amt_235000.png?v=59', label: '235 000' },
-  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=59', amt: 'img/money_amt_455000.png?v=59', label: '455 000' },
-  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=59', amt: 'img/money_amt_900000.png?v=59', label: '900 000' },
-  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=59', amt: 'img/money_amt_inf.png?v=59', label: '∞', inf: true }
+  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=60', amt: 'img/money_amt_4500.png?v=60', label: '4 500' },
+  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=60', amt: 'img/money_amt_8000.png?v=60', label: '8 000' },
+  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=60', amt: 'img/money_amt_18000.png?v=60', label: '18 000' },
+  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=60', amt: 'img/money_amt_33500.png?v=60', label: '33 500' },
+  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=60', amt: 'img/money_amt_52000.png?v=60', label: '52 000' },
+  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=60', amt: 'img/money_amt_120000.png?v=60', label: '120 000' },
+  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=60', amt: 'img/money_amt_235000.png?v=60', label: '235 000' },
+  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=60', amt: 'img/money_amt_455000.png?v=60', label: '455 000' },
+  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=60', amt: 'img/money_amt_900000.png?v=60', label: '900 000' },
+  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=60', amt: 'img/money_amt_inf.png?v=60', label: '∞', inf: true }
 ];
 const MONEY_TILE_BOX = [
   { left: 5.48, top: 8.35, width: 41.78, height: 16.80 },
@@ -1621,7 +1735,7 @@ function buildMoneyWindow() {
     amtRow.appendChild(amt);
     const badge = document.createElement('img');
     badge.className = 'money-tile-badge';
-    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=59';
+    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=60';
     badge.alt = String(pack.stars);
     badge.draggable = false;
     btn.appendChild(art);
@@ -2192,8 +2306,8 @@ return !!(tile && tile.kind === 'chain' && tile.level === 3);
 function getTileImage(tile) {
 if (!tile) return null;
 if (tile.kind === 'chain') {
-if (tile.level === 2) return 'img/sheep-src.png?v=59';
-if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=59';
+if (tile.level === 2) return 'img/sheep-src.png?v=60';
+if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=60';
 return `img/pasha_${tile.level < 10 ? '0'+tile.level : tile.level}.png`;
 }
 if (tile.kind === 'care') return `img/bear_${tile.level}.png`;
@@ -3482,7 +3596,7 @@ const el = document.getElementById('shop-voter-art');
 if (!el) return;
 /* После пасхалки доска и «далее» меняют избирателя, слот магазина — нет. */
 el.classList.remove('on');
-el.src = 'img/voter-grandpa.png?v=59';
+el.src = 'img/voter-grandpa.png?v=60';
 }
 function closeChannelEgg() {
 closeModal('channel-modal');
@@ -3516,12 +3630,19 @@ image.style.left = '0px';
 image.style.right = 'auto';
 const buy = document.getElementById('char-pop-buy');
 if (buy) {
+const bw = Math.round(w * 0.58);
+const bh = Math.max(44, Math.round(bw * (142 / 570)));
 const bx = w * (462 / 700);
-const by = top + h * (368 / 868);
+const by = top + h * (348 / 868);
+buy.style.width = bw + 'px';
+buy.style.height = bh + 'px';
 buy.style.left = bx + 'px';
 buy.style.top = by + 'px';
 buy.style.bottom = 'auto';
-buy.style.transform = 'translate(-50%, -50%)';
+buy.style.fontSize = Math.max(14, Math.round(bh * 0.34)) + 'px';
+buy.style.transform = 'translate(-50%, 0)';
+const badge = buy.querySelector('.price img');
+if (badge) badge.style.height = Math.max(18, Math.round(bh * 0.48)) + 'px';
 }
 return;
 }
@@ -3570,6 +3691,7 @@ return;
 if (immediate) {
 root.classList.remove('on', 'in', 'out', 'pass', 'statue', 'owned');
 root.setAttribute('aria-hidden', 'true');
+document.body.classList.remove('statue-buying');
 charOpen = false;
 charItem = null;
 charOnClose = null;
@@ -3582,6 +3704,7 @@ setTimeout(function () {
 if (!root.classList.contains('out')) return;
 root.classList.remove('on', 'in', 'out', 'pass', 'statue', 'owned');
 root.setAttribute('aria-hidden', 'true');
+document.body.classList.remove('statue-buying');
 charOpen = false;
 charItem = null;
 const cb = charOnClose;
@@ -3603,6 +3726,7 @@ root.dataset.side = item.side;
 root.classList.toggle('pass', !!item.pass);
 root.classList.toggle('statue', !!item.statue);
 root.classList.toggle('owned', !!(item.statue && purchases && purchases.statue));
+document.body.classList.toggle('statue-buying', !!item.statue);
 root.classList.remove('in', 'out');
 root.setAttribute('aria-hidden', 'false');
 image.onload = function () { if (charOpen) layoutCharPopup(); };
@@ -4385,7 +4509,6 @@ if (nextTile) bufferedNext = nextTile;
 nextTile = { kind: 'statue', pop: true };
 markPurchase('statue');
 unlockBookKey(nextTile);
-closeModal('shop-modal');
 closeCharPopup(true);
 render();
 saveGame();
@@ -4393,6 +4516,7 @@ sfx('ui');
 }
 function openMoneyPacks() {
 if (tutorial.active) return;
+if (purchases && purchases.infiniteMoney) return;
 buildMoneyWindow();
 const el = document.getElementById('shop-modal');
 if (el) el.classList.add('money-open');
@@ -4407,6 +4531,7 @@ function buyMoneyPack(kind) {
 showToast('Скоро: оплата звёздами');
 if (kind === 'inf') {
 if (!purchases.infiniteMoney) markPurchase('infiniteMoney');
+closeMoneyPacks();
 render();
 saveGame();
 return;
@@ -4420,6 +4545,7 @@ saveGame();
 }
 function openStatuePopup() {
 if (tutorial.active) return;
+if (purchases && purchases.statue) return;
 if (charItem && charItem.statue) return;
 if (charQueue.some(function (it) { return it.statue; })) return;
 charQueue.push({
@@ -5470,6 +5596,12 @@ if (j) j.classList.toggle('on', !!purchases.jurist);
 if (s) s.classList.toggle('on', !!purchases.statue);
 if (m) m.classList.toggle('on', !!purchases.infiniteMoney);
 if (price) price.classList.toggle('is-hidden', !!purchases.statue);
+const slotJ = document.querySelector('.slot-7');
+const slotS = document.querySelector('.slot-9');
+const slotM = document.querySelector('.slot-10');
+if (slotJ) slotJ.setAttribute('aria-disabled', purchases.jurist ? 'true' : 'false');
+if (slotS) slotS.setAttribute('aria-disabled', purchases.statue ? 'true' : 'false');
+if (slotM) slotM.setAttribute('aria-disabled', purchases.infiniteMoney ? 'true' : 'false');
 }
 loadPurchases();
 if (purchases.statue) unlockBookKey('statue');
@@ -5954,18 +6086,108 @@ return true;
 function refreshGameOverActions() {
 const btn = document.getElementById('go-undo');
 if (!btn) return;
-const ok = !!(undoState && coins >= 1500);
+const ok = !!(undoState && canAfford(1500));
 btn.disabled = !ok;
 btn.classList.toggle('is-off', !ok);
 btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
 }
+const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=60';
+const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=60';
+const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=60';
+const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=60';
+const GO_LAYERS = {
+  step1: {
+    card: { src: GO_STEP1_CARD, left: 31.3291, top: 0, width: 68.6709, height: 46.875 },
+    girl: { src: GO_STEP1_GIRL, left: 0, top: 30.1658, width: 47.231, height: 69.8342 }
+  },
+  step2: {
+    card: { src: GO_STEP2_CARD, left: 1.3449, top: 0, width: 66.3766, height: 47.8316 },
+    girl: { src: GO_STEP2_GIRL, left: 54.5095, top: 30.2934, width: 45.4905, height: 69.7066 }
+  }
+};
+function placeGoLayer(el, g) {
+  if (!el || !g) return;
+  el.src = g.src;
+  el.style.left = g.left + '%';
+  el.style.top = g.top + '%';
+  el.style.width = g.width + '%';
+  el.style.height = g.height + '%';
+}
+let goStepBusy = false;
+let goStepTimer = null;
+function layoutGoNew() {
+const app = document.getElementById('app');
+const wrap = document.getElementById('go-new-wrap');
+if (!app || !wrap) return;
+const r = app.getBoundingClientRect();
+wrap.style.left = r.left + 'px';
+wrap.style.width = r.width + 'px';
+wrap.style.top = (r.top + r.width * (148 / 390)) + 'px';
+}
+function clearGoAnim(el) {
+if (!el) return;
+el.classList.remove('go-show', 'go-hide', 'go-in-left', 'go-in-right', 'go-out-left', 'go-out-right', 'go-park-left', 'go-park-right');
+void el.offsetWidth;
+}
 function openGameOver() {
 refreshGameOverActions();
+if (goStepTimer) { clearTimeout(goStepTimer); goStepTimer = null; }
+goStepBusy = false;
 const wrap = document.getElementById('go-new-wrap');
+const card = document.getElementById('go-card');
 const girl = document.getElementById('go-girl');
 if (wrap) wrap.classList.remove('step2');
-if (girl) girl.src = 'img/gameover_step1.png?v=59';
+placeGoLayer(card, GO_LAYERS.step1.card);
+placeGoLayer(girl, GO_LAYERS.step1.girl);
+clearGoAnim(card);
+clearGoAnim(girl);
+if (girl) girl.classList.add('go-park-left');
+layoutGoNew();
 openModal('gameover-modal');
+requestAnimationFrame(function () {
+requestAnimationFrame(function () {
+if (card) card.classList.add('go-show');
+goStepTimer = setTimeout(function () {
+if (girl) {
+girl.classList.remove('go-park-left');
+void girl.offsetWidth;
+girl.classList.add('go-in-left');
+}
+}, 90);
+});
+});
+}
+function advanceGameOver() {
+const wrap = document.getElementById('go-new-wrap');
+if (!wrap || wrap.classList.contains('step2') || goStepBusy) return;
+goStepBusy = true;
+const card = document.getElementById('go-card');
+const girl = document.getElementById('go-girl');
+if (girl) {
+girl.classList.remove('go-in-left', 'go-in-right', 'go-park-left', 'go-park-right');
+girl.classList.add('go-out-left');
+}
+if (card) {
+card.classList.remove('go-show');
+card.classList.add('go-hide');
+}
+goStepTimer = setTimeout(function () {
+placeGoLayer(card, GO_LAYERS.step2.card);
+placeGoLayer(girl, GO_LAYERS.step2.girl);
+wrap.classList.add('step2');
+clearGoAnim(card);
+clearGoAnim(girl);
+if (girl) girl.classList.add('go-park-right');
+if (card) card.classList.add('go-show');
+goStepTimer = setTimeout(function () {
+if (girl) {
+girl.classList.remove('go-park-right');
+void girl.offsetWidth;
+girl.classList.add('go-in-right');
+}
+goStepBusy = false;
+}, 90);
+}, 240);
 }
 let toastTimer = null;
 function showToast(text) {
@@ -6021,13 +6243,77 @@ extra.onclick = null;
 document.getElementById('confirm-modal').classList.add('open');
 sfx('ui');
 }
-function newGame() {
-askConfirm('Вы уверены? Весь прогресс сбросится…', function() {
+function layoutNgNew() {
+const app = document.getElementById('app');
+const wrap = document.getElementById('ng-new-wrap');
+if (!app || !wrap) return;
+const r = app.getBoundingClientRect();
+wrap.style.left = r.left + 'px';
+wrap.style.width = r.width + 'px';
+wrap.style.top = (r.top + r.width * (148 / 390)) + 'px';
+}
+let ngBusy = false;
+let ngTimer = null;
+function openNewGameConfirm() {
+if (ngTimer) { clearTimeout(ngTimer); ngTimer = null; }
+ngBusy = false;
+const card = document.getElementById('ng-card');
+const girl = document.getElementById('ng-girl');
+clearGoAnim(card);
+clearGoAnim(girl);
+if (girl) girl.classList.add('go-park-right');
+layoutNgNew();
+openModal('newgame-modal');
+requestAnimationFrame(function () {
+requestAnimationFrame(function () {
+if (card) card.classList.add('go-show');
+ngTimer = setTimeout(function () {
+if (girl) {
+girl.classList.remove('go-park-right');
+void girl.offsetWidth;
+girl.classList.add('go-in-right');
+}
+}, 90);
+});
+});
+sfx('ui');
+}
+function closeNewGameConfirm(then) {
+if (ngBusy) return;
+ngBusy = true;
+const card = document.getElementById('ng-card');
+const girl = document.getElementById('ng-girl');
+if (girl) {
+girl.classList.remove('go-in-right', 'go-park-right');
+void girl.offsetWidth;
+girl.classList.add('go-out-right');
+}
+if (card) {
+card.classList.remove('go-show');
+card.classList.add('go-hide');
+}
+if (ngTimer) clearTimeout(ngTimer);
+ngTimer = setTimeout(function () {
+closeModal('newgame-modal');
+clearGoAnim(card);
+clearGoAnim(girl);
+ngBusy = false;
+if (then) then();
+}, 240);
+}
+function confirmNewGameYes() {
+closeNewGameConfirm(function () {
 if (tutorial.active) { try { localStorage.setItem(TUT_KEY, '1'); } catch (e) {} }
 clearSave();
 init();
 closeModal('pause-modal');
 });
+}
+function confirmNewGameNo() {
+closeNewGameConfirm();
+}
+function newGame() {
+openNewGameConfirm();
 }
 function exitToMenu() {
 askLeaveToMenu();
@@ -6037,37 +6323,25 @@ function hasSave() {
 try { return !!localStorage.getItem(SAVE_KEY); } catch (e) { return false; }
 }
 const TITLE_SRC = { w: 1008, h: 1792 };
-const TITLE_BTNS = [
-{ id: 'title-info', x: 128, y: 1536, w: 142, h: 152 },
-{ id: 'title-gear', x: 678, y: 1540, w: 128, h: 150 },
-{ id: 'title-trophy', x: 828, y: 1540, w: 132, h: 150 }
-];
 function layoutTitle() {
 const screen = document.getElementById('title-screen');
 if (!screen || screen.classList.contains('hidden')) return;
 const cw = screen.clientWidth, ch = screen.clientHeight;
-if (!cw || !ch) return;
-const scale = Math.max(cw / TITLE_SRC.w, ch / TITLE_SRC.h);
-const dw = TITLE_SRC.w * scale, dh = TITLE_SRC.h * scale;
-const left = (cw - dw) / 2, top = (ch - dh) / 2;
-TITLE_BTNS.forEach(function (b) {
-const el = document.getElementById(b.id);
+if (!cw || !ch) {
+if (!layoutTitle._retry) {
+layoutTitle._retry = true;
+requestAnimationFrame(function () { layoutTitle._retry = false; layoutTitle(); });
+}
+return;
+}
+['title-play', 'title-info', 'title-gear', 'title-trophy'].forEach(function (id) {
+const el = document.getElementById(id);
 if (!el) return;
-el.style.left = (left + b.x / TITLE_SRC.w * dw) + 'px';
-el.style.top = (top + b.y / TITLE_SRC.h * dh) + 'px';
-el.style.width = (b.w / TITLE_SRC.w * dw) + 'px';
-el.style.height = (b.h / TITLE_SRC.h * dh) + 'px';
+el.style.left = '';
+el.style.top = '';
+el.style.width = '';
+el.style.height = '';
 });
-const play = document.getElementById('title-play');
-if (!play) return;
-const oldW = Math.min(cw * 0.62, dw * 0.48);
-const oldH = oldW * (151 / 491);
-const cy = top + dh * 0.42 + oldH / 2;
-const pw = Math.min(cw * 0.42, 200);
-play.style.width = pw + 'px';
-play.style.height = pw + 'px';
-play.style.left = ((cw - pw) / 2) + 'px';
-play.style.top = (cy - pw / 2) + 'px';
 }
 function showTitle() {
 charQueue = [];
@@ -6184,6 +6458,9 @@ set('--tg-content-safe-area-inset-top', c.top);
 set('--tg-content-safe-area-inset-right', c.right);
 set('--tg-content-safe-area-inset-bottom', c.bottom);
 set('--tg-content-safe-area-inset-left', c.left);
+const vh = tg.viewportHeight, sh = tg.viewportStableHeight;
+if (typeof vh === 'number' && isFinite(vh) && vh > 0) root.setProperty('--tg-viewport-height', vh + 'px');
+if (typeof sh === 'number' && isFinite(sh) && sh > 0) root.setProperty('--tg-viewport-stable-height', sh + 'px');
 layoutTitle();
 } catch (e) {}
 }
@@ -6197,6 +6474,7 @@ if (!tg || tg.platform === 'unknown' || typeof tg.onEvent !== 'function') return
 tg.onEvent('safeAreaChanged', applyTelegramInsets);
 tg.onEvent('contentSafeAreaChanged', applyTelegramInsets);
 tg.onEvent('fullscreenChanged', applyTelegramInsets);
+tg.onEvent('viewportChanged', applyTelegramInsets);
 tg.onEvent('deactivated', markAudioStale);
 telegramInsetsBound = true;
 } catch (e) {}
@@ -6236,7 +6514,7 @@ if (document.visibilityState === 'hidden') markAudioStale();
 window.addEventListener('pagehide', markAudioStale);
 window.addEventListener('pointerdown', function () { onAudioGesture(); bootTelegram(); }, { capture: true, passive: true });
 window.addEventListener('touchend', onAudioGesture, { capture: true, passive: true });
-window.addEventListener('resize', function () {
+function onViewportRelayout() {
 fingerSig = '';
 hudLayoutKey = '';
 layoutTitle();
@@ -6245,7 +6523,25 @@ const title = document.getElementById('title-screen');
 if (title && title.classList.contains('hidden')) render();
 const book = document.getElementById('hint-gallery');
 if (book && book.classList.contains('open')) { layoutBookPages(); setHintPage(hintPage); }
+}
+window.addEventListener('resize', onViewportRelayout);
+window.addEventListener('orientationchange', function () {
+onViewportRelayout();
+requestAnimationFrame(function () {
+onViewportRelayout();
+setTimeout(onViewportRelayout, 250);
 });
+});
+if (window.visualViewport) {
+window.visualViewport.addEventListener('resize', onViewportRelayout);
+window.visualViewport.addEventListener('scroll', onViewportRelayout);
+}
+try {
+const titleEl = document.getElementById('title-screen');
+if (titleEl && typeof ResizeObserver === 'function') {
+new ResizeObserver(function () { layoutTitle(); }).observe(titleEl);
+}
+} catch (e) {}
 
 function finishBoot() {
 const boot = document.getElementById('boot');
@@ -6704,16 +7000,14 @@ const moneyX = document.getElementById('money-x');
 if (moneyX) moneyX.addEventListener('click', closeMoneyPacks);
 const goModal = document.getElementById('gameover-modal');
 if (goModal) goModal.addEventListener('click', function (e) {
-const wrap = document.getElementById('go-new-wrap');
-if (!wrap || wrap.classList.contains('step2')) return;
 if (e.target.closest && e.target.closest('.go-opt')) return;
-const girl = document.getElementById('go-girl');
-if (girl) girl.src = 'img/gameover_step2.png?v=59';
-wrap.classList.add('step2');
+advanceGameOver();
 });
 window.addEventListener('resize', function () {
 if (document.getElementById('cellar').classList.contains('open')) layoutCellarX();
 if (charOpen) layoutCharPopup();
+if (document.getElementById('gameover-modal').classList.contains('open')) layoutGoNew();
+if (document.getElementById('newgame-modal') && document.getElementById('newgame-modal').classList.contains('open')) layoutNgNew();
 });
 })();
 
@@ -6731,11 +7025,11 @@ const re = /url\(([^)]+)\)/g;
 let m;
 while ((m = re.exec(styleText))) add(m[1]);
 for (let i = 1; i <= 28; i++) add('img/pasha_' + (i < 10 ? '0' + i : i) + '.png');
-add('img/sheep-src.png?v=59');
-add('img/voter-grandpa.png?v=59');
+add('img/sheep-src.png?v=60');
+add('img/voter-grandpa.png?v=60');
 for (let i = 1; i <= 20; i++) add('img/bear_' + i + '.png');
 for (let i = 1; i <= 5; i++) add('img/income_' + i + '.png');
-['img/omon_1.png','img/omon_2.png','img/Pioner_1.png','img/pioner_1.png','img/tool_saw.png','img/tool_sack.png','img/tool_jurist.png','img/tool_jurist_bound.png?v=48','img/tool_nanobox.png','img/mission_elections.png','img/mission_forest.png','img/mission_saw.png','img/pause_bg.png','img/pause_top.png?v=47','img/pause_mid.png?v=47','img/pause_bot.png?v=59','img/hud_top.png?v=47','img/jail.png?v=52','img/next.png?v=52','img/hint.png?v=52','img/sheep-src.png?v=59','img/voter-grandpa.png?v=59','img/loading.jpg','img/play.png?v=47','img/forest_full.jpg?v=54','img/popup_statue.png?v=54','img/statue.png?v=55','img/popup_men_in_black.png?v=55','img/popup_after_mib.png?v=55','img/popup_after_mib2.png?v=55','img/popup_after_mib3.png?v=55','img/cup_1.png?v=54','img/clock_1.png?v=54','img/paid_trim.png?v=54','img/question_mark.png?v=54','img/cup_trim.png?v=54','img/coin_trim.png?v=54','img/saw_trim.png?v=54','img/popup_goat_tv.png?v=52','img/popup_deputy.png?v=52','img/popup_official.png?v=52','img/popup_minister.png?v=52','img/popup_church.png?v=52','img/popup_goszakaz.png?v=52','img/popup_rocket1.png?v=52','img/popup_president.png?v=52','img/popup_urna.png?v=52','img/popup_first_sheep.png?v=52','img/popup_goszakaz_tank.png?v=52','img/tut_welcome_goat.png?v=52','img/tut_task_goat.png?v=52','img/tut_drag.png?v=52','img/tut_trap_pioneers.png?v=52','img/tut_pioneer_stuck.png?v=52','img/tut_use_jurist.png?v=52','img/tut_drag_to_official.png?v=52','img/tut_next_to_official.png?v=52','img/tut_shop.png?v=52','img/tut_sack.png?v=52','img/tut_jail.png?v=52','img/blogger_help.png?v=59','img/jurist_sizo.jpg?v=59','img/cellar_bg.jpg?v=52','img/jar_v_lesu.png?v=52','img/jar_empty.png?v=52','img/jar_seliger.png?v=52','img/jar_kurban.png?v=52','img/jar_sprinter.png?v=52','img/jar_karusel.png?v=52','img/jar_1sept.png?v=52','img/jar_idiot.png?v=52','img/jar_stayer.png?v=52','img/jar_pila.png?v=52','img/title_bg.jpg?v=52','img/num_0.png','img/num_1.png','img/num_2.png','img/num_3.png','img/num_4.png','img/num_5.png','img/num_6.png','img/num_7.png','img/num_8.png','img/num_9.png','img/money_window.png?v=59','img/stars_badge_249.png?v=59','img/stars_badge_399.png?v=59','img/stars_badge_29.png?v=59','img/stars_badge_349.png?v=59','img/stars_badge_749.png?v=59','img/stars_badge_1299.png?v=59','img/stars_badge_2299.png?v=59','img/stars_badge_3999.png?v=59','img/stars_badge_9999.png?v=59','img/money10_bg.png?v=59','img/bear_6.png?v=59','img/pause_bot.png?v=59','img/money_pile_01.png?v=59','img/money_pile_02.png?v=59','img/money_pile_03.png?v=59','img/money_pile_04.png?v=59','img/money_pile_05.png?v=59','img/money_pile_06.png?v=59','img/money_pile_07.png?v=59','img/money_pile_08.png?v=59','img/money_pile_09.png?v=59','img/money_amt_4500.png?v=59','img/money_amt_8000.png?v=59','img/money_amt_18000.png?v=59','img/money_amt_33500.png?v=59','img/money_amt_52000.png?v=59','img/money_amt_120000.png?v=59','img/money_amt_235000.png?v=59','img/money_amt_455000.png?v=59','img/money_amt_900000.png?v=59','img/money_amt_inf.png?v=59'].forEach(add);
+['img/omon_1.png','img/omon_2.png','img/Pioner_1.png','img/pioner_1.png','img/tool_saw.png','img/tool_sack.png','img/tool_jurist.png','img/tool_jurist_bound.png?v=48','img/tool_nanobox.png','img/mission_elections.png','img/mission_forest.png','img/mission_saw.png','img/pause_bg.png','img/pause_top.png?v=47','img/pause_mid.png?v=47','img/pause_bot.png?v=60','img/hud_top.png?v=47','img/jail.png?v=52','img/next.png?v=52','img/hint.png?v=52','img/sheep-src.png?v=60','img/voter-grandpa.png?v=60','img/loading.jpg','img/play.png?v=47','img/forest_full.jpg?v=54','img/popup_statue.png?v=54','img/statue.png?v=55','img/popup_men_in_black.png?v=55','img/popup_after_mib.png?v=55','img/popup_after_mib2.png?v=55','img/popup_after_mib3.png?v=55','img/cup_1.png?v=54','img/clock_1.png?v=54','img/paid_trim.png?v=54','img/question_mark.png?v=54','img/cup_trim.png?v=54','img/coin_trim.png?v=54','img/saw_trim.png?v=54','img/popup_goat_tv.png?v=52','img/popup_deputy.png?v=52','img/popup_official.png?v=52','img/popup_minister.png?v=52','img/popup_church.png?v=52','img/popup_goszakaz.png?v=52','img/popup_rocket1.png?v=52','img/popup_president.png?v=52','img/popup_urna.png?v=52','img/popup_first_sheep.png?v=52','img/popup_goszakaz_tank.png?v=52','img/tut_welcome_goat.png?v=52','img/tut_task_goat.png?v=52','img/tut_drag.png?v=52','img/tut_trap_pioneers.png?v=52','img/tut_pioneer_stuck.png?v=52','img/tut_use_jurist.png?v=52','img/tut_drag_to_official.png?v=52','img/tut_next_to_official.png?v=52','img/tut_shop.png?v=52','img/tut_sack.png?v=52','img/tut_jail.png?v=52','img/blogger_help.png?v=60','img/jurist_sizo.jpg?v=60','img/cellar_bg.jpg?v=52','img/jar_v_lesu.png?v=52','img/jar_empty.png?v=52','img/jar_seliger.png?v=52','img/jar_kurban.png?v=52','img/jar_sprinter.png?v=52','img/jar_karusel.png?v=52','img/jar_1sept.png?v=52','img/jar_idiot.png?v=52','img/jar_stayer.png?v=52','img/jar_pila.png?v=52','img/title_bg.jpg?v=52','img/num_0.png','img/num_1.png','img/num_2.png','img/num_3.png','img/num_4.png','img/num_5.png','img/num_6.png','img/num_7.png','img/num_8.png','img/num_9.png','img/money_window.png?v=60','img/stars_badge_249.png?v=60','img/stars_badge_399.png?v=60','img/stars_badge_29.png?v=60','img/stars_badge_349.png?v=60','img/stars_badge_749.png?v=60','img/stars_badge_1299.png?v=60','img/stars_badge_2299.png?v=60','img/stars_badge_3999.png?v=60','img/stars_badge_9999.png?v=60','img/money10_bg.png?v=60','img/bear_6.png?v=60','img/pause_bot.png?v=60','img/money_pile_01.png?v=60','img/money_pile_02.png?v=60','img/money_pile_03.png?v=60','img/money_pile_04.png?v=60','img/money_pile_05.png?v=60','img/money_pile_06.png?v=60','img/money_pile_07.png?v=60','img/money_pile_08.png?v=60','img/money_pile_09.png?v=60','img/money_amt_4500.png?v=60','img/money_amt_8000.png?v=60','img/money_amt_18000.png?v=60','img/money_amt_33500.png?v=60','img/money_amt_52000.png?v=60','img/money_amt_120000.png?v=60','img/money_amt_235000.png?v=60','img/money_amt_455000.png?v=60','img/money_amt_900000.png?v=60','img/money_amt_inf.png?v=60','img/gameover_step1_card.png?v=60','img/gameover_step1_girl.png?v=60','img/gameover_step2_card.png?v=60','img/gameover_step2_girl.png?v=60'].forEach(add);
 let left = urls.size;
 const tick = () => { if (--left <= 0) requestAnimationFrame(() => requestAnimationFrame(finishBoot)); };
 if (!left) finishBoot();
