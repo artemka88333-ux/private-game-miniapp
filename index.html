@@ -12,6 +12,31 @@ html, body { margin: 0; background: #6a7a72; }
 #boot { position: fixed; inset: 0; z-index: 6000; background: #6a7a72; transition: opacity 0.3s ease; }
 #boot img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 #boot.hide { opacity: 0; pointer-events: none; }
+#boot-progress { position: absolute; left: 10%; right: 10%; bottom: 7%; height: 7px; border-radius: 4px; background: rgba(20,16,12,0.35); overflow: hidden; pointer-events: none; }
+#boot-bar { height: 100%; width: 0; background: #f3e2b0; border-radius: 4px; transition: width 0.2s ease-out; }
+
+/* Constitution-saw OMON trio (batch 24 v4 variant 2). Do not reuse pieceWalk / omonHop. */
+#saw-omon { position: fixed; inset: 0; z-index: 5000; pointer-events: none; overflow: hidden; opacity: 0; }
+#saw-omon.show { opacity: 1; }
+#saw-omon .fig, #saw-omon .bubble {
+  position: absolute; display: block; pointer-events: none; height: auto;
+  filter: drop-shadow(0 8px 6px rgba(0,0,0,0.42));
+  transition: transform 0.45s ease-out, opacity 0.35s ease-out;
+}
+#saw-omon .left-black { z-index: 2; left: -151px; bottom: -49px; width: 339px; transform-origin: 22% 90%; }
+#saw-omon .mid-green { z-index: 4; left: -29px; bottom: -65px; width: 449px; transform-origin: 50% 100%; }
+#saw-omon .right-black { z-index: 3; right: -156px; bottom: -49px; width: 339px; transform-origin: 78% 90%; }
+#saw-omon .bubble { z-index: 5; left: 150px; bottom: 185px; width: 176px; transform-origin: 20% 100%; transition-delay: 0.22s; }
+#saw-omon.start .left-black { transform: translateX(-30%) rotate(16deg); }
+#saw-omon.start .mid-green { transform: translateY(58%) rotate(0deg); }
+#saw-omon.start .right-black { transform: translateX(30%) rotate(-16deg); }
+#saw-omon.start .bubble { opacity: 0; transform: translateY(14px) scale(0.5); }
+#saw-omon.end .left-black { transform: translateX(0) rotate(16deg); }
+#saw-omon.end .mid-green { transform: translateY(0) rotate(0deg); }
+#saw-omon.end .right-black { transform: translateX(0) rotate(-16deg); }
+#saw-omon.end .bubble { opacity: 1; transform: none; }
+#saw-omon.out { opacity: 0; transition: opacity 0.35s ease-in; }
+
 
 /* === batch 19 === */
 .hit-pause { position: absolute; }
@@ -47,7 +72,7 @@ html, body { margin: 0; background: #6a7a72; }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=62') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=63') center / 100% 100% no-repeat;
 }
 .money-tile {
   position: absolute;
@@ -426,7 +451,7 @@ body.statue-buying #shop-modal { visibility: hidden; }
   aspect-ratio: 570 / 1438;
 }
 .shop-window {
-  background: #d7d8ae url('img/shop_bg.png?v=62') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/shop_bg.png?v=63') center / 100% 100% no-repeat;
   border-radius: calc(50vw * 20 / 570);
   box-shadow: 0 16px 40px rgba(0,0,0,0.45);
   overflow: hidden;
@@ -434,7 +459,7 @@ body.statue-buying #shop-modal { visibility: hidden; }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=62') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=63') center / 100% 100% no-repeat;
 }
 #shop-modal.money-open > .shop-window:not(.money-window) { visibility: hidden; }
 #shop-modal.money-open > .money-window { display: block; }
@@ -526,7 +551,7 @@ body.statue-buying #shop-modal { visibility: hidden; }
 #pause-modal .pause-bot { height: calc(78vw * var(--pause-scale) * 390 / 902); flex-basis: auto; }
 .pause-top, .pause-mid, .pause-bot { position: relative; width: 100%; background-repeat: no-repeat; }
 .pause-top { flex: 0 0 auto; height: calc(100% * 430 / 902 * 570 / 1438); background-image: url('img/pause_top.png?v=47'); background-size: 100% 100%; }
-.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=62'); background-size: 100% 100%; }
+.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=63'); background-size: 100% 100%; }
 .pause-mid { flex: 1 1 auto; min-height: 0; background-image: url('img/pause_mid.png?v=47'); background-size: 100% 100%; }
 .pause-undo { left: 6.76%; top: 47.22%; width: 18.74%; height: 42.79%; }
 .pause-list { left: 29.82%; top: 47.22%; width: 18.74%; height: 42.79%; }
@@ -907,7 +932,7 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=62');
+  border-image-source: url('img/hire_btn_frame2x.png?v=63');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
@@ -1132,30 +1157,6 @@ cursor: pointer;
 #sizo-think { left: 5.59%; top: 82.48%; width: 33.33%; height: 12.58%; }
 #sizo-bribe { left: 42.58%; top: 82.48%; width: 38.15%; height: 12.58%; }
 #sizo-x { left: 89.98%; top: 1.96%; width: 8.86%; height: 12.02%; }
-#ach-pop { position: fixed; inset: 0; z-index: 5800; display: none; background: rgba(0,0,0,0.45); }
-#ach-pop.play, #ach-pop.out { display: block; }
-#ach-pop.play { animation: achLife 4.5s linear forwards; }
-#ach-pop.out { animation: achFade 0.28s ease forwards; }
-@keyframes achLife { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes achFade { to { opacity: 0; } }
-.ach-stage { position: absolute; left: 50%; top: 50%; width: min(72vw, 340px); aspect-ratio: 1; transform: translate(-50%, -56%); }
-.ach-rays { position: absolute; inset: -22%; opacity: 0; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0) 0deg 8deg, rgba(255,248,220,0.78) 8deg 14deg); -webkit-mask: radial-gradient(circle, #000 0 18%, transparent 70%); mask: radial-gradient(circle, #000 0 18%, transparent 70%); }
-#ach-pop.play .ach-rays { animation: achRaysIn 0.55s ease-out 1.2s forwards, achSpin 8s linear 1.2s infinite; }
-@keyframes achRaysIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes achSpin { to { transform: rotate(360deg); } }
-.ach-glow { position: absolute; inset: 6%; border-radius: 50%; opacity: 0; transform: scale(0.25); background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,244,200,0.55) 36%, rgba(255,244,200,0) 70%); }
-#ach-pop.play .ach-glow { animation: achBurst 0.75s ease-out 1.15s forwards; }
-@keyframes achBurst { 0% { opacity: 0; transform: scale(0.2); } 45% { opacity: 1; transform: scale(1.28); } 100% { opacity: 0.8; transform: scale(1); } }
-.ach-core { position: absolute; left: 50%; top: 46%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 8px rgba(255,255,255,0.95), 0 0 42px 18px rgba(255,236,180,0.75); transform: scale(0.08); opacity: 0; }
-#ach-pop.play .ach-core { animation: achCore 1.2s cubic-bezier(0.16, 0.84, 0.24, 1.16) forwards; }
-@keyframes achCore { 0% { transform: scale(0.08); opacity: 1; } 72% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
-#ach-jar { position: absolute; left: 10%; top: 4%; width: 80%; height: auto; opacity: 0; transform: scale(0.08); transform-origin: 50% 46%; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.45)); }
-#ach-pop.play #ach-jar { animation: achJarIn 1.2s cubic-bezier(0.16, 0.84, 0.24, 1.18) forwards; }
-@keyframes achJarIn { 0% { opacity: 0; transform: scale(0.08); } 42% { opacity: 0; transform: scale(0.42); } 78% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
-#ach-spark { position: absolute; inset: -30%; width: 160%; height: 160%; pointer-events: none; }
-.ach-banner { position: absolute; left: 8%; right: 8%; bottom: max(28px, calc(var(--ui-bottom) + 18px)); background: linear-gradient(#fff6d2, #f0d48a); color: #2b1a0e; border: 3px solid #6a4a18; border-radius: 16px; text-align: center; font-weight: 900; font-size: 22px; padding: 14px 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); transform: translateY(120%); opacity: 0; }
-#ach-pop.play .ach-banner { animation: achBanner 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 1.45s forwards; }
-@keyframes achBanner { from { transform: translateY(120%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .hit-jurist.cooling, #hit-down.cooling { cursor: pointer; }
 .gameover-card { align-items: stretch; }
 .gameover-card h2 { font-size: 20px; margin-bottom: 4px; }
@@ -1308,7 +1309,7 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=62');
+  border-image-source: url('img/hire_btn_frame2x.png?v=63');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
@@ -1344,15 +1345,13 @@ cursor: pointer;
 .cell.anim-hop > .piece,
 .cell.anim-shake > .piece,
 .piece.piece-pop, .piece.land-bounce, .merge-glow, .score-float,
-.cell.tut-target, #tut-arrow, .float-text, .saw-swipe, .hit-jurist img.sway,
-.ach-rays, .ach-glow, .ach-core, #ach-jar, .ach-banner, #ach-pop.play, #ach-pop.out { animation: none !important; }
-#ach-pop.play #ach-jar, #ach-pop.play .ach-banner, #ach-pop.play .ach-glow, #ach-pop.play .ach-rays { opacity: 1; transform: none; }
+.cell.tut-target, #tut-arrow, .float-text, .saw-swipe, .hit-jurist img.sway { animation: none !important; }
 .shade, #boot { transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><img src="img/loading.jpg" alt="" fetchpriority="high" decoding="sync"></div>
+<div id="boot" aria-hidden="true"><img src="img/loading.jpg" alt="Подождите, идёт вброс бюллетеней" fetchpriority="high" decoding="sync"><div id="boot-progress" aria-hidden="true"><div id="boot-bar"></div></div></div>
 <div id="app">
 <div class="top-panel">
 <div class="top-forest"></div>
@@ -1369,7 +1368,7 @@ cursor: pointer;
 <circle class="jurist-ring-track" cx="50" cy="50" r="42"></circle>
 <circle class="jurist-ring-fill" cx="50" cy="50" r="42"></circle>
 </svg>
-<img id="jurist-img" decoding="async" src="img/tool_jurist.png" alt="" onerror="this.style.display='none'">
+<img loading="lazy" id="jurist-img" decoding="async" src="img/tool_jurist.png" alt="" onerror="this.style.display='none'">
 </div>
 <div id="log"></div>
 </div>
@@ -1383,22 +1382,22 @@ cursor: pointer;
 <div class="bottom-art">
 <div class="jail-block" id="jail" onclick="takeFromJail()">
 <div class="content" id="jail-content"></div>
-<img class="tray-frame" src="img/jail.png?v=52" alt="">
+<img loading="lazy" class="tray-frame" src="img/jail.png?v=52" alt="">
 </div>
 <div class="next-block" id="next-tile">
 <div class="tray-fill"></div>
 <div class="content" id="next-content"></div>
-<img class="tray-frame" src="img/next.png?v=52" alt="">
+<img loading="lazy" class="tray-frame" src="img/next.png?v=52" alt="">
 </div>
 <div class="hint-block" onclick="openHintGallery()" aria-label="Нажми меня">
 <div class="tray-fill"></div>
 <div id="hint-recipe"></div>
-<img class="tray-frame" src="img/hint.png?v=52" alt="">
+<img loading="lazy" class="tray-frame" src="img/hint.png?v=52" alt="">
 </div>
 </div>
 </div>
 
-<div id="title-screen">
+<div id="title-screen" class="hidden">
 <img id="title-wordmark" src="img/title.png" alt="Демократия">
 <div id="title-art">
 <button type="button" id="title-play" onclick="onPlay()" aria-label="Играть"><img src="img/play.png?v=47" alt=""></button>
@@ -1421,13 +1420,13 @@ cursor: pointer;
 </div>
 
 <div class="meme-popup" id="meme-popup">
-<img decoding="async" src="" id="meme-img">
+<img loading="lazy" decoding="async" src="" id="meme-img">
 </div>
 
 <!-- МАГАЗИН: панель нарисована в img/shop_bg.png, хиты поверх карточек. -->
 <div class="shop-modal" id="shop-modal">
 <div class="shop-window" role="dialog" aria-label="Магазинчик">
-<img id="shop-voter-art" class="shop-voter-art" alt="" draggable="false">
+<img loading="lazy" id="shop-voter-art" class="shop-voter-art" alt="" draggable="false">
 <button type="button" class="shop-hitbox slot-close" onclick="closeModal('shop-modal')" aria-label="Закрыть"></button>
 <button type="button" class="shop-hitbox slot-1" onclick="buyItem({ name: 'Деньги', price: 150, tile: { kind: 'chain', level: 1 } })" aria-label="Деньги 150"></button>
 <button type="button" class="shop-hitbox slot-2" onclick="buyItem({ name: 'Баран', price: 450, tile: { kind: 'chain', level: 2 } })" aria-label="Баран 450"></button>
@@ -1436,13 +1435,13 @@ cursor: pointer;
 <button type="button" class="shop-hitbox slot-5" onclick="buyItem({ name: 'Пила', price: 3000, tile: { kind: 'tool', tool: 'saw' } })" aria-label="Пила 3000"></button>
 <button type="button" class="shop-hitbox slot-6" onclick="buyItem({ name: 'Мешок', price: 4500, tile: { kind: 'tool', tool: 'sack' } })" aria-label="Мешок 4500"></button>
 <button type="button" class="shop-hitbox slot-7" onclick="openBloggerHelp()" aria-label="Блогер"></button>
-<img id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=54" alt="">
+<img loading="lazy" id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=54" alt="">
 <button type="button" class="shop-hitbox slot-8" onclick="buyNanoboxStars()" aria-label="Нанокоробка 699"></button>
 <button type="button" class="shop-hitbox slot-9" onclick="openStatuePopup()" aria-label="Защита от ОМОНовцев 399"></button>
-<img id="shop-statue-price" src="img/shop_statue_399.png?v=62" alt="399" draggable="false">
-<img id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=54" alt="">
+<img loading="lazy" id="shop-statue-price" src="img/shop_statue_399.png?v=63" alt="399" draggable="false">
+<img loading="lazy" id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=54" alt="">
 <button type="button" class="shop-hitbox slot-10" onclick="openMoneyPacks()" aria-label="Нужны деньги"></button>
-<img id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=54" alt="">
+<img loading="lazy" id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=54" alt="">
 </div>
 <div class="shop-window money-window" id="money-window" role="dialog" aria-label="Нужны деньги">
 <button type="button" class="shop-hitbox" id="money-x" aria-label="Закрыть"></button>
@@ -1526,8 +1525,8 @@ cursor: pointer;
 <div class="modal" id="newgame-modal" role="dialog" aria-label="Новая игра">
 <div id="ng-new">
 <div id="ng-new-wrap">
-<img id="ng-card" src="img/newgame_card.png?v=62" alt="">
-<img id="ng-girl" src="img/newgame_girl.png?v=62" alt="">
+<img loading="lazy" id="ng-card" src="img/newgame_card.png?v=63" alt="">
+<img loading="lazy" id="ng-girl" src="img/newgame_girl.png?v=63" alt="">
 <button type="button" class="go-opt" id="ng-yes" onclick="confirmNewGameYes()"><span>Да</span></button>
 <button type="button" class="go-opt" id="ng-no" onclick="confirmNewGameNo()"><span>Нет</span></button>
 </div>
@@ -1537,15 +1536,15 @@ cursor: pointer;
 <div class="modal" id="gameover-modal">
 <div id="go-new">
 <div id="go-new-wrap">
-<img id="go-card" src="img/gameover_step1_card.png?v=62" alt="">
-<img id="go-girl" src="img/gameover_step1_girl.png?v=62" alt="">
+<img loading="lazy" id="go-card" src="img/gameover_step1_card.png?v=63" alt="">
+<img loading="lazy" id="go-girl" src="img/gameover_step1_girl.png?v=63" alt="">
 <button type="button" class="go-opt undo" id="go-undo" onclick="undoFromGameOver()">
 <span>Ход назад</span>
-<span class="price"><img src="img/coin_trim.png?v=54" alt=""><img src="img/stars_badge_1500go.png?v=62" alt="1500"></span>
+<span class="price"><img loading="lazy" src="img/coin_trim.png?v=54" alt=""><img loading="lazy" src="img/stars_badge_1500go.png?v=63" alt="1500"></span>
 </button>
 <button type="button" class="go-opt clear" id="go-clear" onclick="buyClearFieldStars()">
 <span>Расчистить поле</span>
-<span class="price"><img src="img/stars_badge_50go.png?v=62" alt="50"></span>
+<span class="price"><img loading="lazy" src="img/stars_badge_50go.png?v=63" alt="50"></span>
 </button>
 <button type="button" class="go-opt menu" onclick="restartAfterOver()"><span>Главное меню</span></button>
 </div>
@@ -1554,7 +1553,7 @@ cursor: pointer;
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="cellar" aria-hidden="true">
 <div id="cellar-fit"><div id="cellar-stage">
-<img id="cellar-bg" src="img/cellar_bg.jpg?v=52" alt="">
+<img loading="lazy" id="cellar-bg" src="img/cellar_bg.jpg?v=52" alt="">
 <div id="cellar-slots"></div>
 </div></div>
 <button type="button" id="cellar-x" aria-label="Закрыть"></button>
@@ -1562,7 +1561,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="blogger-modal" role="dialog" aria-label="Помощь блогера">
 <div class="art-panel" id="blogger-panel">
-<img src="img/blogger_help.png?v=62" alt="">
+<img loading="lazy" src="img/blogger_help.png?v=63" alt="">
 <div class="art-num" id="blogger-count"></div>
 <button type="button" class="art-hit" id="blogger-use" aria-label="Использовать"></button>
 <button type="button" class="art-hit" id="blogger-cancel" aria-label="Отмена"></button>
@@ -1572,22 +1571,12 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="sizo-modal" role="dialog" aria-label="Юрист в СИЗО">
 <div class="art-panel" id="sizo-panel">
-<img src="img/jurist_sizo.jpg?v=62" alt="">
+<img loading="lazy" src="img/jurist_sizo.jpg?v=63" alt="">
 <div class="art-num" id="sizo-count"></div>
 <button type="button" class="art-hit" id="sizo-think" aria-label="Подумать"></button>
 <button type="button" class="art-hit" id="sizo-bribe" aria-label="Взятка"></button>
 <button type="button" class="art-hit" id="sizo-x" aria-label="Закрыть"></button>
 </div>
-</div>
-<div id="ach-pop" aria-hidden="true">
-<div class="ach-stage">
-<div class="ach-rays"></div>
-<div class="ach-glow"></div>
-<div class="ach-core"></div>
-<img id="ach-jar" alt="">
-<canvas id="ach-spark"></canvas>
-</div>
-<div class="ach-banner" id="ach-banner"></div>
 </div>
 <div class="modal" id="channel-modal">
 <div class="modal-content">
@@ -1596,8 +1585,8 @@ cursor: pointer;
 </div>
 </div>
 <div id="char-pop" data-side="left" aria-hidden="true">
-<img id="char-pop-img" alt="" draggable="false">
-<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img src="img/stars_badge_399.png?v=62" alt="399"></span></button>
+<img loading="lazy" id="char-pop-img" alt="" draggable="false">
+<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img loading="lazy" src="img/stars_badge_399.png?v=63" alt="399"></span></button>
 </div>
 
 <div id="hint-gallery" aria-hidden="true">
@@ -1688,16 +1677,16 @@ const LIVE_HINT_PREVIEW = false;
 const TG_CHANNEL_URL = '';
 const DAILY_KEY = 'pasha_daily_v1';
 const MONEY_PACKS = [
-  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=62', amt: 'img/money_amt_4500.png?v=62', label: '4 500' },
-  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=62', amt: 'img/money_amt_8000.png?v=62', label: '8 000' },
-  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=62', amt: 'img/money_amt_18000.png?v=62', label: '18 000' },
-  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=62', amt: 'img/money_amt_33500.png?v=62', label: '33 500' },
-  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=62', amt: 'img/money_amt_52000.png?v=62', label: '52 000' },
-  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=62', amt: 'img/money_amt_120000.png?v=62', label: '120 000' },
-  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=62', amt: 'img/money_amt_235000.png?v=62', label: '235 000' },
-  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=62', amt: 'img/money_amt_455000.png?v=62', label: '455 000' },
-  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=62', amt: 'img/money_amt_900000.png?v=62', label: '900 000' },
-  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=62', amt: 'img/money_amt_inf.png?v=62', label: '∞', inf: true }
+  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=63', amt: 'img/money_amt_4500.png?v=63', label: '4 500' },
+  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=63', amt: 'img/money_amt_8000.png?v=63', label: '8 000' },
+  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=63', amt: 'img/money_amt_18000.png?v=63', label: '18 000' },
+  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=63', amt: 'img/money_amt_33500.png?v=63', label: '33 500' },
+  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=63', amt: 'img/money_amt_52000.png?v=63', label: '52 000' },
+  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=63', amt: 'img/money_amt_120000.png?v=63', label: '120 000' },
+  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=63', amt: 'img/money_amt_235000.png?v=63', label: '235 000' },
+  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=63', amt: 'img/money_amt_455000.png?v=63', label: '455 000' },
+  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=63', amt: 'img/money_amt_900000.png?v=63', label: '900 000' },
+  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=63', amt: 'img/money_amt_inf.png?v=63', label: '∞', inf: true }
 ];
 const MONEY_TILE_BOX = [
   { left: 5.48, top: 8.35, width: 41.78, height: 16.80 },
@@ -1745,7 +1734,7 @@ function buildMoneyWindow() {
     amtRow.appendChild(amt);
     const badge = document.createElement('img');
     badge.className = 'money-tile-badge';
-    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=62';
+    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=63';
     badge.alt = String(pack.stars);
     badge.draggable = false;
     btn.appendChild(art);
@@ -2135,6 +2124,7 @@ let isSawMode = false, isNanoboxMode = false;
 let testSpawnIndex = 0;
 let discovered = new Set();
 let sawStreak = 0;
+let constitutionOmonShown = false;
 let sheepSawStreak = 0;
 let urnaBuilt = 0;
 let moveTrapCount = 0;
@@ -2316,8 +2306,8 @@ return !!(tile && tile.kind === 'chain' && tile.level === 3);
 function getTileImage(tile) {
 if (!tile) return null;
 if (tile.kind === 'chain') {
-if (tile.level === 2) return 'img/sheep-src.png?v=62';
-if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=62';
+if (tile.level === 2) return 'img/sheep-src.png?v=63';
+if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=63';
 return `img/pasha_${tile.level < 10 ? '0'+tile.level : tile.level}.png`;
 }
 if (tile.kind === 'care') return `img/bear_${tile.level}.png`;
@@ -2644,52 +2634,52 @@ sfx('juristFree');
    Люди в чёрном — chain 25 (трое chain 24). Дальше по цепочке: 26, 27, 28. */
 let discoverMuted = false;
 const EXTRA_FIRST_BUBBLES = {
-  'chain_1': { key: 'chain_1', img: 'img/popup_chain_1.png?v=62', side: 'left' },
-  'chain_3': { key: 'chain_3', img: 'img/popup_chain_3.png?v=62', side: 'left' },
-  'chain_4': { key: 'chain_4', img: 'img/popup_chain_4.png?v=62', side: 'right' },
-  'chain_7': { key: 'chain_7', img: 'img/popup_chain_7.png?v=62', side: 'right' },
-  'chain_8': { key: 'chain_8', img: 'img/popup_chain_8.png?v=62', side: 'left' },
-  'chain_10': { key: 'chain_10', img: 'img/popup_chain_10.png?v=62', side: 'left' },
-  'chain_11': { key: 'chain_11', img: 'img/popup_chain_11.png?v=62', side: 'right' },
-  'chain_12': { key: 'chain_12', img: 'img/popup_chain_12.png?v=62', side: 'left' },
-  'chain_13': { key: 'chain_13', img: 'img/popup_chain_13.png?v=62', side: 'right' },
-  'chain_14': { key: 'chain_14', img: 'img/popup_chain_14.png?v=62', side: 'left' },
-  'chain_16': { key: 'chain_16', img: 'img/popup_chain_16.png?v=62', side: 'right' },
-  'chain_17': { key: 'chain_17', img: 'img/popup_chain_17.png?v=62', side: 'left' },
-  'chain_18': { key: 'chain_18', img: 'img/popup_chain_18.png?v=62', side: 'right' },
-  'chain_19': { key: 'chain_19', img: 'img/popup_chain_19.png?v=62', side: 'left' },
-  'chain_20': { key: 'chain_20', img: 'img/popup_chain_20.png?v=62', side: 'right' },
-  'chain_21': { key: 'chain_21', img: 'img/popup_chain_21.png?v=62', side: 'left' },
-  'chain_22': { key: 'chain_22', img: 'img/popup_chain_22.png?v=62', side: 'right' },
-  'chain_23': { key: 'chain_23', img: 'img/popup_chain_23.png?v=62', side: 'left' },
-  'chain_24': { key: 'chain_24', img: 'img/popup_chain_24.png?v=62', side: 'right' },
-  'care_1': { key: 'care_1', img: 'img/popup_care_1.png?v=62', side: 'left' },
-  'care_6': { key: 'care_6', img: 'img/popup_care_6.png?v=62', side: 'right' },
-  'care_7': { key: 'care_7', img: 'img/popup_care_7.png?v=62', side: 'left' },
-  'care_8': { key: 'care_8', img: 'img/popup_care_8.png?v=62', side: 'right' },
-  'care_9': { key: 'care_9', img: 'img/popup_care_9.png?v=62', side: 'left' },
-  'care_10': { key: 'care_10', img: 'img/popup_care_10.png?v=62', side: 'right' },
-  'care_11': { key: 'care_11', img: 'img/popup_care_11.png?v=62', side: 'left' },
-  'care_12': { key: 'care_12', img: 'img/popup_care_12.png?v=62', side: 'right' },
-  'care_13': { key: 'care_13', img: 'img/popup_care_13.png?v=62', side: 'left' },
-  'care_14': { key: 'care_14', img: 'img/popup_care_14.png?v=62', side: 'right' },
-  'care_15': { key: 'care_15', img: 'img/popup_care_15.png?v=62', side: 'left' },
-  'care_16': { key: 'care_16', img: 'img/popup_care_16.png?v=62', side: 'right' },
-  'care_17': { key: 'care_17', img: 'img/popup_care_17.png?v=62', side: 'left' },
-  'care_18': { key: 'care_18', img: 'img/popup_care_18.png?v=62', side: 'right' },
-  'care_19': { key: 'care_19', img: 'img/popup_care_19.png?v=62', side: 'left' },
-  'care_20': { key: 'care_20', img: 'img/popup_care_20.png?v=62', side: 'right' },
-  'income_1': { key: 'income_1', img: 'img/popup_income_1.png?v=62', side: 'left' },
-  'income_3': { key: 'income_3', img: 'img/popup_income_3.png?v=62', side: 'right' },
-  'income_4': { key: 'income_4', img: 'img/popup_income_4.png?v=62', side: 'left' },
-  'income_5': { key: 'income_5', img: 'img/popup_income_5.png?v=62', side: 'right' },
-  'omon_1': { key: 'omon_1', img: 'img/popup_omon_1.png?v=62', side: 'right' },
-  'omon_2': { key: 'omon_2', img: 'img/popup_omon_2.png?v=62', side: 'left' },
-  'pioneer': { key: 'pioneer', img: 'img/popup_pioneer.png?v=62', side: 'left' },
-  'tool_jurist': { key: 'tool_jurist', img: 'img/popup_tool_jurist.png?v=62', side: 'right' },
-  'tool_saw': { key: 'tool_saw', img: 'img/popup_tool_saw.png?v=62', side: 'left' },
-  'tool_sack': { key: 'tool_sack', img: 'img/popup_tool_sack.png?v=62', side: 'right' },
-  'tool_nanobox': { key: 'tool_nanobox', img: 'img/popup_tool_nanobox.png?v=62', side: 'left' }
+  'chain_1': { key: 'chain_1', img: 'img/popup_chain_1.png?v=63', side: 'left' },
+  'chain_3': { key: 'chain_3', img: 'img/popup_chain_3.png?v=63', side: 'left' },
+  'chain_4': { key: 'chain_4', img: 'img/popup_chain_4.png?v=63', side: 'right' },
+  'chain_7': { key: 'chain_7', img: 'img/popup_chain_7.png?v=63', side: 'right' },
+  'chain_8': { key: 'chain_8', img: 'img/popup_chain_8.png?v=63', side: 'left' },
+  'chain_10': { key: 'chain_10', img: 'img/popup_chain_10.png?v=63', side: 'left' },
+  'chain_11': { key: 'chain_11', img: 'img/popup_chain_11.png?v=63', side: 'right' },
+  'chain_12': { key: 'chain_12', img: 'img/popup_chain_12.png?v=63', side: 'left' },
+  'chain_13': { key: 'chain_13', img: 'img/popup_chain_13.png?v=63', side: 'right' },
+  'chain_14': { key: 'chain_14', img: 'img/popup_chain_14.png?v=63', side: 'left' },
+  'chain_16': { key: 'chain_16', img: 'img/popup_chain_16.png?v=63', side: 'right' },
+  'chain_17': { key: 'chain_17', img: 'img/popup_chain_17.png?v=63', side: 'left' },
+  'chain_18': { key: 'chain_18', img: 'img/popup_chain_18.png?v=63', side: 'right' },
+  'chain_19': { key: 'chain_19', img: 'img/popup_chain_19.png?v=63', side: 'left' },
+  'chain_20': { key: 'chain_20', img: 'img/popup_chain_20.png?v=63', side: 'right' },
+  'chain_21': { key: 'chain_21', img: 'img/popup_chain_21.png?v=63', side: 'left' },
+  'chain_22': { key: 'chain_22', img: 'img/popup_chain_22.png?v=63', side: 'right' },
+  'chain_23': { key: 'chain_23', img: 'img/popup_chain_23.png?v=63', side: 'left' },
+  'chain_24': { key: 'chain_24', img: 'img/popup_chain_24.png?v=63', side: 'right' },
+  'care_1': { key: 'care_1', img: 'img/popup_care_1.png?v=63', side: 'left' },
+  'care_6': { key: 'care_6', img: 'img/popup_care_6.png?v=63', side: 'right' },
+  'care_7': { key: 'care_7', img: 'img/popup_care_7.png?v=63', side: 'left' },
+  'care_8': { key: 'care_8', img: 'img/popup_care_8.png?v=63', side: 'right' },
+  'care_9': { key: 'care_9', img: 'img/popup_care_9.png?v=63', side: 'left' },
+  'care_10': { key: 'care_10', img: 'img/popup_care_10.png?v=63', side: 'right' },
+  'care_11': { key: 'care_11', img: 'img/popup_care_11.png?v=63', side: 'left' },
+  'care_12': { key: 'care_12', img: 'img/popup_care_12.png?v=63', side: 'right' },
+  'care_13': { key: 'care_13', img: 'img/popup_care_13.png?v=63', side: 'left' },
+  'care_14': { key: 'care_14', img: 'img/popup_care_14.png?v=63', side: 'right' },
+  'care_15': { key: 'care_15', img: 'img/popup_care_15.png?v=63', side: 'left' },
+  'care_16': { key: 'care_16', img: 'img/popup_care_16.png?v=63', side: 'right' },
+  'care_17': { key: 'care_17', img: 'img/popup_care_17.png?v=63', side: 'left' },
+  'care_18': { key: 'care_18', img: 'img/popup_care_18.png?v=63', side: 'right' },
+  'care_19': { key: 'care_19', img: 'img/popup_care_19.png?v=63', side: 'left' },
+  'care_20': { key: 'care_20', img: 'img/popup_care_20.png?v=63', side: 'right' },
+  'income_1': { key: 'income_1', img: 'img/popup_income_1.png?v=63', side: 'left' },
+  'income_3': { key: 'income_3', img: 'img/popup_income_3.png?v=63', side: 'right' },
+  'income_4': { key: 'income_4', img: 'img/popup_income_4.png?v=63', side: 'left' },
+  'income_5': { key: 'income_5', img: 'img/popup_income_5.png?v=63', side: 'right' },
+  'omon_1': { key: 'omon_1', img: 'img/popup_omon_1.png?v=63', side: 'right' },
+  'omon_2': { key: 'omon_2', img: 'img/popup_omon_2.png?v=63', side: 'left' },
+  'pioneer': { key: 'pioneer', img: 'img/popup_pioneer.png?v=63', side: 'left' },
+  'tool_jurist': { key: 'tool_jurist', img: 'img/popup_tool_jurist.png?v=63', side: 'right' },
+  'tool_saw': { key: 'tool_saw', img: 'img/popup_tool_saw.png?v=63', side: 'left' },
+  'tool_sack': { key: 'tool_sack', img: 'img/popup_tool_sack.png?v=63', side: 'right' },
+  'tool_nanobox': { key: 'tool_nanobox', img: 'img/popup_tool_nanobox.png?v=63', side: 'left' }
 };
 function extraPopupKey(tile) {
 if (!tile) return '';
@@ -2811,6 +2801,7 @@ sawStreak = 0;
 sheepSawStreak = 0;
 urnaBuilt = 0;
 moveTrapCount = 0;
+constitutionOmonShown = false;
 gameOver = false;
 moneyBags = 0;
 charShown = {};
@@ -3043,8 +3034,6 @@ missions.forest.status = 'completed';
 updateMailBadge();
 setStatus();
 }
-if (bearsOnBoard >= 9) unlockAchievement('v_lesu');
-if (schoolsOnBoard >= 7) unlockAchievement('sept1');
 paintBlogger();
 
 syncHud();
@@ -3590,7 +3579,6 @@ if (grid[r] && grid[r][c]) { processCascades(r, c, false, next); return; }
 if (trappedN) {
 moveTrapCount += trappedN;
 dailyEvent('trap', { count: trappedN });
-if (moveTrapCount >= 20) unlockAchievement('seliger');
 notifyTutorial({ type: 'trap', n: trappedN });
 }
 if (done) done();
@@ -3669,7 +3657,7 @@ const el = document.getElementById('shop-voter-art');
 if (!el) return;
 /* После пасхалки доска и «далее» меняют избирателя, слот магазина — нет. */
 el.classList.remove('on');
-el.src = 'img/voter-grandpa.png?v=62';
+el.src = 'img/voter-grandpa.png?v=63';
 }
 function closeChannelEgg() {
 closeModal('channel-modal');
@@ -3864,11 +3852,6 @@ root.addEventListener('click', eat);
 })();
 function noteUrnaBuilt() {
 urnaBuilt++;
-if (urnaBuilt >= 3) unlockAchievement('karusel');
-}
-function checkMoveAchievements() {
-if (moves >= 500) unlockAchievement('sprinter');
-if (moves >= 1500) unlockAchievement('stayer');
 }
 function noteSawUse(tile) {
 sawStreak++;
@@ -3877,12 +3860,11 @@ else sheepSawStreak = 0;
 dailyEvent('saw', { kind: tile && tile.kind, level: tile && tile.level });
 dailyEvent('sheepSaw', { streak: sheepSawStreak });
 dailyEvent('sawStreak', { streak: sawStreak });
+if (tile && tile.kind === 'care' && (tile.level | 0) === 7) showConstitutionOmon();
 if (sawStreak >= 2 && missions.saw && missions.saw.status === 'active') {
 missions.saw.status = 'completed';
 updateMailBadge();
 }
-if (sheepSawStreak >= 2) unlockAchievement('kurban');
-if (sawStreak >= 4) unlockAchievement('pila');
 }
 function breakToolStreak() {
 sawStreak = 0;
@@ -3894,7 +3876,6 @@ moveTrapCount = 0;
 moves++;
 dailyEvent('move');
 dailyScanBoard();
-checkMoveAchievements();
 if (juristCooldown > 0) {
 juristCooldown--;
 if (juristCooldown === 0) onJuristReady();
@@ -4372,15 +4353,15 @@ c.innerHTML = '';
 let hasMail = false;
 
 if (missions.forest.status === 'completed') {
-c.innerHTML += `<div class="mail-card"><img decoding="async" src="${missions.forest.img}"><div class="mail-claim-btn" onclick="claimReward('forest')"></div></div>`;
+c.innerHTML += `<div class="mail-card"><img loading="lazy" decoding="async" src="${missions.forest.img}"><div class="mail-claim-btn" onclick="claimReward('forest')"></div></div>`;
 hasMail = true;
 }
 if (missions.elections.status === 'completed') {
-c.innerHTML += `<div class="mail-card"><img decoding="async" src="${missions.elections.img}"><div class="mail-claim-btn" onclick="claimReward('elections')"></div></div>`;
+c.innerHTML += `<div class="mail-card"><img loading="lazy" decoding="async" src="${missions.elections.img}"><div class="mail-claim-btn" onclick="claimReward('elections')"></div></div>`;
 hasMail = true;
 }
 if (missions.saw.status === 'completed') {
-c.innerHTML += `<div class="mail-card"><img decoding="async" src="${missions.saw.img}"><div class="mail-claim-btn" onclick="claimReward('saw')"></div></div>`;
+c.innerHTML += `<div class="mail-card"><img loading="lazy" decoding="async" src="${missions.saw.img}"><div class="mail-claim-btn" onclick="claimReward('saw')"></div></div>`;
 hasMail = true;
 }
 
@@ -4840,7 +4821,7 @@ let card = document.createElement('div');
 card.className = 'book-card' + (isDiscovered ? '' : ' locked');
 let testTile = { kind: currentBranch, level: i + 1 };
 let imgSrc = getTileImage(testTile);
-let iconHTML = isDiscovered ? (imgSrc ? `<img decoding="async" src="${imgSrc}">` : names[i]) : '<span>❓</span>';
+let iconHTML = isDiscovered ? (imgSrc ? `<img loading="lazy" decoding="async" src="${imgSrc}">` : names[i]) : '<span>❓</span>';
 card.innerHTML = `<div class="book-icon">${iconHTML}</div><div class="book-desc">${isDiscovered ? 'Уровень ' + (i + 1) : 'Соберите в игре'}</div>`;
 scroll.appendChild(card);
 }
@@ -4853,7 +4834,7 @@ var rect = cell.getBoundingClientRect();
 var el = document.createElement('div');
 el.className = 'float-text';
 var dx = (Math.random() * 18 - 9).toFixed(1) + 'px';
-el.innerHTML = '<img alt="" src="img/Coin_1.png"><img class="coin-small" alt="" src="img/Coin_1.png"><span>+' + amount + '</span>';
+el.innerHTML = '<img loading="lazy" alt="" src="img/Coin_1.png"><img loading="lazy" class="coin-small" alt="" src="img/Coin_1.png"><span>+' + amount + '</span>';
 el.style.left = (rect.left + rect.width / 2) + 'px';
 el.style.top = (rect.top + 4) + 'px';
 el.style.setProperty('--float-dy', (-Math.max(48, rect.height * 0.95)) + 'px');
@@ -4864,7 +4845,7 @@ setTimeout(function() { el.remove(); }, 2000);
 
 function saveGame() {
 try {
-localStorage.setItem(SAVE_KEY, JSON.stringify({ grid, score, coins, moves, nextTile, jailTile, bufferedNext, testSpawnIndex, missions, moneyBags, juristCooldown, juristPending, voterChannel, charShown, urnaBuilt, sawStreak, sheepSawStreak }));
+localStorage.setItem(SAVE_KEY, JSON.stringify({ grid, score, coins, moves, nextTile, jailTile, bufferedNext, testSpawnIndex, missions, moneyBags, juristCooldown, juristPending, voterChannel, charShown, urnaBuilt, sawStreak, sheepSawStreak, constitutionOmonShown }));
 } catch(e){}
 }
 
@@ -5243,7 +5224,7 @@ unitSeq = 1;
 closeCharPopup(true);
 grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
 score = 0; coins = 1000000; moves = 0; juristCooldown = 0; juristPending = false; voterChannel = false; voterTapStreak = 0; jailTile = null; bufferedNext = null; undoState = null;
-gameOver = false; sawStreak = 0; sheepSawStreak = 0; urnaBuilt = 0; moveTrapCount = 0; isSawMode = false; isNanoboxMode = false;
+gameOver = false; sawStreak = 0; sheepSawStreak = 0; urnaBuilt = 0; moveTrapCount = 0; constitutionOmonShown = false; isSawMode = false; isNanoboxMode = false;
 moneyBags = 0;
 nextTile = chainTile(1);
 closeModal('pause-modal');
@@ -6230,10 +6211,10 @@ btn.disabled = !ok;
 btn.classList.toggle('is-off', !ok);
 btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
 }
-const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=62';
-const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=62';
-const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=62';
-const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=62';
+const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=63';
+const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=63';
+const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=63';
+const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=63';
 const GO_LAYERS = {
   step1: {
     card: { src: GO_STEP1_CARD, left: 31.3291, top: 0, width: 68.6709, height: 46.875 },
@@ -6344,7 +6325,6 @@ function checkGameOver() {
 if (tutorial.active || gameOver) return;
 if (emptyCells() === 0 && needsEmptyCell(nextTile)) {
 gameOver = true;
-if (moves < 50) unlockAchievement('idiot');
 openGameOver();
 }
 }
@@ -6534,13 +6514,13 @@ sawStreak = 0;
 sheepSawStreak = typeof data.sheepSawStreak === 'number' ? Math.max(0, data.sheepSawStreak) : 0;
 urnaBuilt = typeof data.urnaBuilt === 'number' ? Math.max(0, data.urnaBuilt) : 0;
 if (typeof data.sawStreak === 'number') sawStreak = Math.max(0, data.sawStreak);
+constitutionOmonShown = !!data.constitutionOmonShown;
 hideTutorial();
 hideTitle();
 closeModal('gameover-modal');
 updateMailBadge();
 render();
 setStatus();
-checkMoveAchievements();
 tryAssembleRocket(false, 0, function() { saveGame(); });
 unlockVisiblePieces();
 return true;
@@ -6681,60 +6661,63 @@ new ResizeObserver(function () { layoutTitle(); }).observe(titleEl);
 }
 } catch (e) {}
 
+const forceTutorial = new URLSearchParams(location.search).has('tutorial');
 function finishBoot() {
 const boot = document.getElementById('boot');
 if (!boot || boot.dataset.done) return;
 boot.dataset.done = '1';
+if (forceTutorial) { try { startTutorial(); } catch (e) {} }
+else showTitle();
+requestAnimationFrame(function () {
+requestAnimationFrame(function () {
 boot.classList.add('hide');
 setTimeout(function () { boot.style.display = 'none'; }, 320);
+});
+});
 }
-const ACH_KEY = 'pasha_achievements_v1';
+function showConstitutionOmon() {
+if (constitutionOmonShown) return;
+if (typeof tutorial !== 'undefined' && tutorial.active) return;
+constitutionOmonShown = true;
+try { saveGame(); } catch (e) {}
+let host = document.getElementById('saw-omon');
+if (!host) {
+host = document.createElement('div');
+host.id = 'saw-omon';
+host.setAttribute('aria-hidden', 'true');
+function mk(cls, src) {
+const el = document.createElement('img');
+el.className = cls;
+el.alt = '';
+el.src = src;
+host.appendChild(el);
+}
+mk('fig left-black', 'img/omon_1.png');
+mk('fig right-black', 'img/omon_1.png');
+mk('fig mid-green', 'img/omon_2.png');
+mk('bubble', 'img/bubble_drove.png?v=63');
+document.body.appendChild(host);
+}
+host.className = 'show start';
+host.setAttribute('aria-hidden', 'false');
+requestAnimationFrame(function () {
+requestAnimationFrame(function () { host.classList.add('end'); });
+});
+setTimeout(function () {
+host.classList.add('out');
+setTimeout(function () {
+host.className = '';
+host.setAttribute('aria-hidden', 'true');
+}, 400);
+}, 3000);
+}
+/* Save keys pasha_achievements_v1 and pasha_achievements_reset_b14 are left unused on purpose. Do not wipe them and do not add a new reset marker. */
 const CONSULT_KEY = 'pasha_blogger_consults_v1';
-const JAR_EMPTY = 'img/jar_empty.png?v=52';
-const ACHIEVEMENTS = [
-{ id: 'seliger', name: 'Селигер', jar: 'img/jar_seliger.png?v=52' },
-{ id: 'kurban', name: 'Курбан-байрам', jar: 'img/jar_kurban.png?v=52' },
-{ id: 'sprinter', name: 'Спринтер', jar: 'img/jar_sprinter.png?v=52' },
-{ id: 'karusel', name: 'Карусель', jar: 'img/jar_karusel.png?v=52' },
-{ id: 'sept1', name: '1-е сентября', jar: 'img/jar_1sept.png?v=52' },
-{ id: 'v_lesu', name: 'В лесу', jar: 'img/jar_v_lesu.png?v=52' },
-{ id: 'idiot', name: 'Идиот', jar: 'img/jar_idiot.png?v=52' },
-{ id: 'stayer', name: 'Стайер', jar: 'img/jar_stayer.png?v=52' },
-{ id: 'pila', name: 'Пила', jar: 'img/jar_pila.png?v=52' }
-];
-const CELLAR_PLATES = [
-{ x: 62, y: 670, w: 212, h: 52 },
-{ x: 362, y: 670, w: 212, h: 52 },
-{ x: 666, y: 670, w: 212, h: 52 },
-{ x: 62, y: 1080, w: 210, h: 52 },
-{ x: 362, y: 1080, w: 212, h: 52 },
-{ x: 666, y: 1080, w: 210, h: 52 },
-{ x: 62, y: 1488, w: 212, h: 52 },
-{ x: 362, y: 1488, w: 212, h: 52 },
-{ x: 666, y: 1488, w: 210, h: 52 }
-];
 const CELLAR_W = 944, CELLAR_H = 1728;
-let achievements = {};
 let consultsLeft = 5;
 let juristHired = false;
 let cellarPage = 0;
 let cellarBackBound = false;
-let achTimer = null;
-const ACH_RESET_FLAG = 'pasha_achievements_reset_b14';
-function loadAchievements() {
-try {
-if (!localStorage.getItem(ACH_RESET_FLAG)) {
-localStorage.removeItem(ACH_KEY);
-localStorage.setItem(ACH_RESET_FLAG, '1');
-}
-const raw = localStorage.getItem(ACH_KEY);
-achievements = raw ? JSON.parse(raw) || {} : {};
-if (!achievements || typeof achievements !== 'object') achievements = {};
-} catch (e) { achievements = {}; }
-}
-function saveAchievements() {
-try { localStorage.setItem(ACH_KEY, JSON.stringify(achievements)); } catch (e) {}
-}
 function loadConsults() {
 try {
 const raw = localStorage.getItem(CONSULT_KEY);
@@ -6752,177 +6735,12 @@ return { n: isFinite(n) ? Math.max(0, n) : 5, hired: false };
 function saveConsults() {
 try { localStorage.setItem(CONSULT_KEY, JSON.stringify({ n: consultsLeft, hired: !!juristHired })); } catch (e) {}
 }
-loadAchievements();
 (function applyConsults() {
 const state = loadConsults();
 consultsLeft = state.n;
 juristHired = state.hired;
 })();
-let achQueue = [];
-let achPlaying = false;
-let achSpark = null;
-const ACH_MS = 4500;
-function unlockAchievement(id) {
-if (!id || achievements[id]) return;
-const def = ACHIEVEMENTS.find(a => a.id === id);
-if (!def) return;
-achievements[id] = { at: Date.now() };
-saveAchievements();
-showAchievementUnlock(def);
-}
-function achReduced() {
-return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-}
-function stopAchSpark() {
-if (achSpark) { achSpark.stop = true; achSpark = null; }
-const canvas = document.getElementById('ach-spark');
-if (!canvas) return;
-const ctx = canvas.getContext('2d');
-if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-function startAchSpark() {
-const canvas = document.getElementById('ach-spark');
-if (!canvas || achReduced()) return;
-const stage = canvas.parentElement;
-const w = (stage && stage.clientWidth) || 280;
-const h = (stage && stage.clientHeight) || 280;
-const dpr = Math.min(2, window.devicePixelRatio || 1);
-canvas.width = Math.round(w * 1.6 * dpr);
-canvas.height = Math.round(h * 1.6 * dpr);
-const ctx = canvas.getContext('2d');
-if (!ctx) return;
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-const W = canvas.width / dpr, H = canvas.height / dpr;
-const cx = W / 2, cy = H / 2;
-const colors = ['#fff', '#ffe28a', '#fff6d2', '#ffd24a', '#fff'];
-const bits = [];
-for (let i = 0; i < 72; i++) {
-const ang = Math.random() * Math.PI * 2;
-const speed = 70 + Math.random() * 220;
-bits.push({
-x: cx, y: cy,
-vx: Math.cos(ang) * speed,
-vy: Math.sin(ang) * speed,
-g: 40 + Math.random() * 80,
-life: 0.9 + Math.random() * 1.5,
-age: 0,
-size: 2 + Math.random() * 3.4,
-rot: Math.random() * Math.PI,
-spin: (Math.random() - 0.5) * 8,
-color: colors[i % colors.length],
-tw: Math.random() * Math.PI * 2
-});
-}
-const state = { stop: false };
-achSpark = state;
-let last = performance.now();
-function frame(now) {
-if (state.stop) return;
-const dt = Math.min(0.05, (now - last) / 1000);
-last = now;
-ctx.clearRect(0, 0, W, H);
-let alive = false;
-bits.forEach(p => {
-p.age += dt;
-if (p.age > p.life) return;
-alive = true;
-p.vy += p.g * dt;
-p.x += p.vx * dt;
-p.y += p.vy * dt;
-p.rot += p.spin * dt;
-const k = 1 - p.age / p.life;
-const tw = 0.45 + 0.55 * Math.abs(Math.sin(p.tw + p.age * 14));
-ctx.save();
-ctx.translate(p.x, p.y);
-ctx.rotate(p.rot);
-ctx.globalAlpha = Math.max(0, k) * tw;
-ctx.fillStyle = p.color;
-ctx.fillRect(-p.size, -p.size * 0.4, p.size * 2, p.size * 0.8);
-ctx.restore();
-});
-if (alive) requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-}
-function showAchievementUnlock(def) {
-if (!def) return;
-achQueue.push(def);
-if (!achPlaying) playAchievement();
-}
-function playAchievement() {
-const def = achQueue.shift();
-const root = document.getElementById('ach-pop');
-const jar = document.getElementById('ach-jar');
-const banner = document.getElementById('ach-banner');
-if (!def || !root || !jar || !banner) { achPlaying = false; return; }
-achPlaying = true;
-stopAchSpark();
-jar.src = def.jar || JAR_EMPTY;
-banner.textContent = def.name;
-root.classList.remove('out');
-root.classList.remove('play');
-void root.offsetWidth;
-root.classList.add('play');
-root.setAttribute('aria-hidden', 'false');
-if (achTimer) clearTimeout(achTimer);
-const hold = achReduced() ? 1800 : ACH_MS;
-if (!achReduced()) setTimeout(startAchSpark, 1150);
-achTimer = setTimeout(finishAchievement, hold);
-}
-function finishAchievement() {
-const root = document.getElementById('ach-pop');
-if (achTimer) { clearTimeout(achTimer); achTimer = null; }
-stopAchSpark();
-if (!root) { achPlaying = false; return; }
-root.classList.remove('play');
-root.classList.add('out');
-setTimeout(function () {
-root.classList.remove('out');
-root.setAttribute('aria-hidden', 'true');
-if (achQueue.length) playAchievement();
-else achPlaying = false;
-}, achReduced() ? 0 : 280);
-}
-function hideAchievementUnlock() {
-achQueue.length = 0;
-const root = document.getElementById('ach-pop');
-if (achTimer) { clearTimeout(achTimer); achTimer = null; }
-stopAchSpark();
-achPlaying = false;
-if (!root) return;
-root.classList.remove('play');
-root.classList.add('out');
-setTimeout(function () {
-root.classList.remove('out');
-root.setAttribute('aria-hidden', 'true');
-}, 280);
-}
-function skipAchievementUnlock() {
-if (achTimer) { clearTimeout(achTimer); achTimer = null; }
-stopAchSpark();
-const root = document.getElementById('ach-pop');
-if (root) {
-root.classList.remove('play', 'out');
-root.setAttribute('aria-hidden', 'true');
-}
-if (achQueue.length) playAchievement();
-else achPlaying = false;
-}
-window.debugUnlockAchievement = function (id) {
-const def = ACHIEVEMENTS.find(a => a.id === (id || 'v_lesu')) || ACHIEVEMENTS[0];
-achievements[def.id] = { at: Date.now() };
-saveAchievements();
-showAchievementUnlock(def);
-};
-window.debugResetAchievement = function (id) {
-delete achievements[id || 'v_lesu'];
-saveAchievements();
-};
-window.debugResetAchievements = function () {
-achievements = {};
-saveAchievements();
-hideAchievementUnlock();
-};
+
 function renderCellar() {
 /* Jars are removed until new art arrives. The wooden screen stays, with no broken images. */
 const host = document.getElementById('cellar-slots');
@@ -7026,9 +6844,10 @@ use.setAttribute('aria-label', 'Использовать');
 }
 function openBloggerHelp() {
 if ((purchases && purchases.jurist) || juristHired) return;
-paintBlogger();
 const el = document.getElementById('blogger-modal');
 if (el) el.classList.add('open');
+paintBlogger();
+requestAnimationFrame(paintBlogger);
 sfx('ui');
 }
 function closeBloggerHelp() {
@@ -7058,8 +6877,11 @@ if (JURIST_TEST_UNLIMITED) { juristPending = false; juristCooldown = 0; }
 else armJuristCooldown();
 render();
 saveGame();
+paintBlogger();
+setTimeout(function () {
 closeBloggerHelp();
 closeModal('shop-modal');
+}, 550);
 }
 window.debugHireJurist = function () {
 juristHired = true;
@@ -7089,16 +6911,10 @@ swipe = { id: e.pointerId, x: e.clientX, page: cellarPage };
 });
 cellar.addEventListener('pointerup', function (e) {
 if (!swipe || e.pointerId !== swipe.id) return;
-const dx = e.clientX - swipe.x;
-const pages = Math.max(1, Math.ceil(ACHIEVEMENTS.length / 9));
-if (dx < -40 && swipe.page < pages - 1) { cellarPage = swipe.page + 1; renderCellar(); }
-else if (dx > 40 && swipe.page > 0) { cellarPage = swipe.page - 1; renderCellar(); }
 swipe = null;
 });
 cellar.addEventListener('pointercancel', function () { swipe = null; });
 }
-const ach = document.getElementById('ach-pop');
-if (ach) ach.addEventListener('pointerdown', function (e) { e.preventDefault(); skipAchievementUnlock(); });
 const use = document.getElementById('blogger-use');
 if (use) use.addEventListener('click', function () { useBloggerConsult(); });
 const cancel = document.getElementById('blogger-cancel');
@@ -7136,7 +6952,7 @@ if (document.getElementById('newgame-modal') && document.getElementById('newgame
 });
 })();
 
-function preloadGameImages() {
+function preloadGameAssets() {
 const urls = new Set();
 const add = (u) => {
 if (!u) return;
@@ -7149,28 +6965,333 @@ const styleText = [...document.querySelectorAll('style')].map(s => s.textContent
 const re = /url\(([^)]+)\)/g;
 let m;
 while ((m = re.exec(styleText))) add(m[1]);
-for (let i = 1; i <= 28; i++) add('img/pasha_' + (i < 10 ? '0' + i : i) + '.png');
-add('img/sheep-src.png?v=62');
-add('img/voter-grandpa.png?v=62');
-for (let i = 1; i <= 20; i++) add('img/bear_' + i + '.png');
-for (let i = 1; i <= 5; i++) add('img/income_' + i + '.png');
-['img/omon_1.png','img/omon_2.png','img/Pioner_1.png','img/pioner_1.png','img/tool_saw.png','img/tool_sack.png','img/tool_jurist.png','img/tool_jurist_bound.png?v=48','img/tool_nanobox.png','img/mission_elections.png','img/mission_forest.png','img/mission_saw.png','img/pause_bg.png','img/pause_top.png?v=47','img/pause_mid.png?v=47','img/pause_bot.png?v=62','img/hud_top.png?v=47','img/jail.png?v=52','img/next.png?v=52','img/hint.png?v=52','img/sheep-src.png?v=62','img/voter-grandpa.png?v=62','img/loading.jpg','img/play.png?v=47','img/forest_full.jpg?v=54','img/popup_statue.png?v=54','img/statue.png?v=55','img/popup_men_in_black.png?v=55','img/popup_after_mib.png?v=55','img/popup_after_mib2.png?v=55','img/popup_after_mib3.png?v=55','img/cup_1.png?v=54','img/clock_1.png?v=54','img/paid_trim.png?v=54','img/question_mark.png?v=54','img/cup_trim.png?v=54','img/coin_trim.png?v=54','img/saw_trim.png?v=54','img/popup_goat_tv.png?v=52','img/popup_deputy.png?v=52','img/popup_official.png?v=52','img/popup_minister.png?v=52','img/popup_church.png?v=52','img/popup_goszakaz.png?v=52','img/popup_rocket1.png?v=52','img/popup_president.png?v=52','img/popup_urna.png?v=52','img/popup_first_sheep.png?v=52','img/popup_goszakaz_tank.png?v=52','img/popup_chain_1.png?v=62','img/popup_chain_3.png?v=62','img/popup_chain_4.png?v=62','img/popup_chain_7.png?v=62','img/popup_chain_8.png?v=62','img/popup_chain_10.png?v=62','img/popup_chain_11.png?v=62','img/popup_chain_12.png?v=62','img/popup_chain_13.png?v=62','img/popup_chain_14.png?v=62','img/popup_chain_16.png?v=62','img/popup_chain_17.png?v=62','img/popup_chain_18.png?v=62','img/popup_chain_19.png?v=62','img/popup_chain_20.png?v=62','img/popup_chain_21.png?v=62','img/popup_chain_22.png?v=62','img/popup_chain_23.png?v=62','img/popup_chain_24.png?v=62','img/popup_care_1.png?v=62','img/popup_care_6.png?v=62','img/popup_care_7.png?v=62','img/popup_care_8.png?v=62','img/popup_care_9.png?v=62','img/popup_care_10.png?v=62','img/popup_care_11.png?v=62','img/popup_care_12.png?v=62','img/popup_care_13.png?v=62','img/popup_care_14.png?v=62','img/popup_care_15.png?v=62','img/popup_care_16.png?v=62','img/popup_care_17.png?v=62','img/popup_care_18.png?v=62','img/popup_care_19.png?v=62','img/popup_care_20.png?v=62','img/popup_income_1.png?v=62','img/popup_income_3.png?v=62','img/popup_income_4.png?v=62','img/popup_income_5.png?v=62','img/popup_omon_1.png?v=62','img/popup_omon_2.png?v=62','img/popup_pioneer.png?v=62','img/popup_tool_jurist.png?v=62','img/popup_tool_saw.png?v=62','img/popup_tool_sack.png?v=62','img/popup_tool_nanobox.png?v=62','img/tut_welcome_goat.png?v=52','img/tut_task_goat.png?v=52','img/tut_drag.png?v=52','img/tut_trap_pioneers.png?v=52','img/tut_pioneer_stuck.png?v=52','img/tut_use_jurist.png?v=52','img/tut_drag_to_official.png?v=52','img/tut_next_to_official.png?v=52','img/tut_shop.png?v=52','img/tut_sack.png?v=52','img/tut_jail.png?v=52','img/blogger_help.png?v=62','img/jurist_sizo.jpg?v=62','img/cellar_bg.jpg?v=52','img/jar_v_lesu.png?v=52','img/jar_empty.png?v=52','img/jar_seliger.png?v=52','img/jar_kurban.png?v=52','img/jar_sprinter.png?v=52','img/jar_karusel.png?v=52','img/jar_1sept.png?v=52','img/jar_idiot.png?v=52','img/jar_stayer.png?v=52','img/jar_pila.png?v=52','img/title_bg.jpg?v=52','img/num_0.png','img/num_1.png','img/num_2.png','img/num_3.png','img/num_4.png','img/num_5.png','img/num_6.png','img/num_7.png','img/num_8.png','img/num_9.png','img/money_window.png?v=62','img/stars_badge_249.png?v=62','img/stars_badge_399.png?v=62','img/stars_badge_29.png?v=62','img/stars_badge_349.png?v=62','img/stars_badge_749.png?v=62','img/stars_badge_1299.png?v=62','img/stars_badge_2299.png?v=62','img/stars_badge_3999.png?v=62','img/stars_badge_9999.png?v=62','img/money10_bg.png?v=62','img/bear_6.png?v=62','img/pause_bot.png?v=62','img/money_pile_01.png?v=62','img/money_pile_02.png?v=62','img/money_pile_03.png?v=62','img/money_pile_04.png?v=62','img/money_pile_05.png?v=62','img/money_pile_06.png?v=62','img/money_pile_07.png?v=62','img/money_pile_08.png?v=62','img/money_pile_09.png?v=62','img/money_amt_4500.png?v=62','img/money_amt_8000.png?v=62','img/money_amt_18000.png?v=62','img/money_amt_33500.png?v=62','img/money_amt_52000.png?v=62','img/money_amt_120000.png?v=62','img/money_amt_235000.png?v=62','img/money_amt_455000.png?v=62','img/money_amt_900000.png?v=62','img/money_amt_inf.png?v=62','img/gameover_step1_card.png?v=62','img/gameover_step1_girl.png?v=62','img/gameover_step2_card.png?v=62','img/gameover_step2_girl.png?v=62'].forEach(add);
-let left = urls.size;
-const tick = () => { if (--left <= 0) requestAnimationFrame(() => requestAnimationFrame(finishBoot)); };
-if (!left) finishBoot();
-urls.forEach(src => {
+[
+'img/Clock_1.png',
+'img/Coin_1.png',
+'img/Cup_1.png',
+'img/Pioner_1.png',
+'img/bear_1.png',
+'img/bear_10.png',
+'img/bear_11.png',
+'img/bear_12.png',
+'img/bear_13.png',
+'img/bear_14.png',
+'img/bear_15.png',
+'img/bear_16.png',
+'img/bear_17.png',
+'img/bear_18.png',
+'img/bear_19.png',
+'img/bear_2.png',
+'img/bear_20.png',
+'img/bear_3.png',
+'img/bear_4.png',
+'img/bear_5.png',
+'img/bear_6.png',
+'img/bear_7.png',
+'img/bear_8.png',
+'img/bear_9.png',
+'img/bg_main.png',
+'img/blogger_help.png',
+'img/board_bg.png',
+'img/bubble_drove.png',
+'img/cellar_bg.jpg',
+'img/cellar_wood.jpg',
+'img/clock_1.png',
+'img/coin_1.png',
+'img/coin_trim.png',
+'img/cup_1.png',
+'img/cup_trim.png',
+'img/discovery-building.jpg',
+'img/discovery-deputy.jpg',
+'img/discovery-gold-coin.jpg',
+'img/discovery-moneybag.jpg',
+'img/forest_full.jpg',
+'img/gameover_step1.png',
+'img/gameover_step1_card.png',
+'img/gameover_step1_girl.png',
+'img/gameover_step2.png',
+'img/gameover_step2_card.png',
+'img/gameover_step2_girl.png',
+'img/hint-1.jpg',
+'img/hint-2.jpg',
+'img/hint-3.jpg',
+'img/hint.png',
+'img/hire_btn_frame.png',
+'img/hire_btn_frame2x.png',
+'img/hud_bottom.jpg',
+'img/hud_boxes.png',
+'img/hud_top.png',
+'img/income_1.png',
+'img/income_2.png',
+'img/income_3.png',
+'img/income_4.png',
+'img/income_5.png',
+'img/jail.png',
+'img/jurist_sizo.jpg',
+'img/loading.jpg',
+'img/mission_elections.png',
+'img/mission_forest.png',
+'img/mission_saw.png',
+'img/money10_bg.png',
+'img/money_amt_120000.png',
+'img/money_amt_18000.png',
+'img/money_amt_235000.png',
+'img/money_amt_33500.png',
+'img/money_amt_4500.png',
+'img/money_amt_455000.png',
+'img/money_amt_52000.png',
+'img/money_amt_8000.png',
+'img/money_amt_900000.png',
+'img/money_amt_inf.png',
+'img/money_pile_01.png',
+'img/money_pile_02.png',
+'img/money_pile_03.png',
+'img/money_pile_04.png',
+'img/money_pile_05.png',
+'img/money_pile_06.png',
+'img/money_pile_07.png',
+'img/money_pile_08.png',
+'img/money_pile_09.png',
+'img/money_window.png',
+'img/newgame_card.png',
+'img/newgame_girl.png',
+'img/next.png',
+'img/num_0.png',
+'img/num_1.png',
+'img/num_2.png',
+'img/num_3.png',
+'img/num_4.png',
+'img/num_5.png',
+'img/num_6.png',
+'img/num_7.png',
+'img/num_8.png',
+'img/num_9.png',
+'img/omon_1.png',
+'img/omon_2.png',
+'img/paid_trim.png',
+'img/pasha_01.png',
+'img/pasha_02.png',
+'img/pasha_03.png',
+'img/pasha_04.png',
+'img/pasha_05.png',
+'img/pasha_06.png',
+'img/pasha_07.png',
+'img/pasha_08.png',
+'img/pasha_09.png',
+'img/pasha_10.png',
+'img/pasha_11.png',
+'img/pasha_12.png',
+'img/pasha_13.png',
+'img/pasha_14.png',
+'img/pasha_15.png',
+'img/pasha_16.png',
+'img/pasha_17.png',
+'img/pasha_18.png',
+'img/pasha_19.png',
+'img/pasha_20.png',
+'img/pasha_21.png',
+'img/pasha_22.png',
+'img/pasha_23.png',
+'img/pasha_24.png',
+'img/pasha_25.png',
+'img/pasha_26.png',
+'img/pasha_27.png',
+'img/pasha_28.png',
+'img/pause_bg.png',
+'img/pause_bot.png',
+'img/pause_mid.png',
+'img/pause_top.png',
+'img/pioner_1.png',
+'img/play.png',
+'img/popup_after_mib.png',
+'img/popup_after_mib2.png',
+'img/popup_after_mib3.png',
+'img/popup_care_1.png',
+'img/popup_care_10.png',
+'img/popup_care_11.png',
+'img/popup_care_12.png',
+'img/popup_care_13.png',
+'img/popup_care_14.png',
+'img/popup_care_15.png',
+'img/popup_care_16.png',
+'img/popup_care_17.png',
+'img/popup_care_18.png',
+'img/popup_care_19.png',
+'img/popup_care_20.png',
+'img/popup_care_6.png',
+'img/popup_care_7.png',
+'img/popup_care_8.png',
+'img/popup_care_9.png',
+'img/popup_chain_1.png',
+'img/popup_chain_10.png',
+'img/popup_chain_11.png',
+'img/popup_chain_12.png',
+'img/popup_chain_13.png',
+'img/popup_chain_14.png',
+'img/popup_chain_16.png',
+'img/popup_chain_17.png',
+'img/popup_chain_18.png',
+'img/popup_chain_19.png',
+'img/popup_chain_20.png',
+'img/popup_chain_21.png',
+'img/popup_chain_22.png',
+'img/popup_chain_23.png',
+'img/popup_chain_24.png',
+'img/popup_chain_3.png',
+'img/popup_chain_4.png',
+'img/popup_chain_7.png',
+'img/popup_chain_8.png',
+'img/popup_church.png',
+'img/popup_deputy.png',
+'img/popup_first_sheep.png',
+'img/popup_goat_tv.png',
+'img/popup_goszakaz.png',
+'img/popup_goszakaz_tank.png',
+'img/popup_income_1.png',
+'img/popup_income_3.png',
+'img/popup_income_4.png',
+'img/popup_income_5.png',
+'img/popup_men_in_black.png',
+'img/popup_minister.png',
+'img/popup_official.png',
+'img/popup_omon_1.png',
+'img/popup_omon_2.png',
+'img/popup_pioneer.png',
+'img/popup_president.png',
+'img/popup_rocket1.png',
+'img/popup_statue.png',
+'img/popup_tool_jurist.png',
+'img/popup_tool_nanobox.png',
+'img/popup_tool_sack.png',
+'img/popup_tool_saw.png',
+'img/popup_urna.png',
+'img/poput_president.png',
+'img/question_mark.png',
+'img/saw_trim.png',
+'img/sheep-src.png',
+'img/shop_bg.png',
+'img/shop_statue_399.png',
+'img/stars_badge_1299.png',
+'img/stars_badge_149.png',
+'img/stars_badge_149b.png',
+'img/stars_badge_1500.png',
+'img/stars_badge_1500go.png',
+'img/stars_badge_199.png',
+'img/stars_badge_2299.png',
+'img/stars_badge_249.png',
+'img/stars_badge_29.png',
+'img/stars_badge_349.png',
+'img/stars_badge_399.png',
+'img/stars_badge_3999.png',
+'img/stars_badge_50.png',
+'img/stars_badge_50b.png',
+'img/stars_badge_50go.png',
+'img/stars_badge_749.png',
+'img/stars_badge_75.png',
+'img/stars_badge_75b.png',
+'img/stars_badge_9999.png',
+'img/stars_badge_n10000.png',
+'img/stars_badge_n3000.png',
+'img/stars_badge_n30000.png',
+'img/statue.png',
+'img/tg_star.png',
+'img/title.png',
+'img/title_bg.jpg',
+'img/tool_jurist.png',
+'img/tool_jurist_bound.png',
+'img/tool_nanobox.png',
+'img/tool_sack.png',
+'img/tool_saw.png',
+'img/tut_drag.png',
+'img/tut_drag_to_official.png',
+'img/tut_jail.png',
+'img/tut_next_to_official.png',
+'img/tut_pioneer_stuck.png',
+'img/tut_sack.png',
+'img/tut_shop.png',
+'img/tut_task_goat.png',
+'img/tut_trap_pioneers.png',
+'img/tut_use_jurist.png',
+'img/tut_welcome_goat.png',
+'img/ui_bottom.png',
+'img/ui_bottom_forest.png',
+'img/ui_bottom_forest_A.png',
+'img/ui_top.png',
+'img/ui_top_buttons.png',
+'img/ui_top_forest.png',
+'img/ui_top_road.png',
+'img/ui_top_stats.png',
+'img/voter-grandpa.png'
+].forEach(add);
+[
+'fonts/Nunito-VariableFont_wght.ttf',
+'fonts/LiberationSans-Bold.ttf'
+].forEach(add);
+const fontWaits = [];
+if (document.fonts && document.fonts.load) {
+fontWaits.push(document.fonts.load('800 16px Nunito'));
+fontWaits.push(document.fonts.load('700 16px HireSans'));
+}
+const bar = document.getElementById('boot-bar');
+const total = urls.size + (fontWaits.length ? 1 : 0);
+let loaded = 0;
+let finished = false;
+let timedOut = false;
+const isCritical = function (src) {
+return /title_bg\.jpg|\/title\.png|play\.png|Nunito-VariableFont|LiberationSans|loading\.jpg/.test(src);
+};
+const urlList = Array.from(urls);
+const criticalUrls = urlList.filter(isCritical);
+const restUrls = urlList.filter(function (src) { return !isCritical(src); });
+let criticalLeft = criticalUrls.length;
+let restStarted = false;
+const tryFinish = function () {
+if (finished) return;
+if (loaded >= total || timedOut) {
+finished = true;
+if (bar) bar.style.width = '100%';
+requestAnimationFrame(function () { requestAnimationFrame(finishBoot); });
+}
+};
+const startRest = function () {
+if (restStarted) return;
+restStarted = true;
+loadUrls(restUrls);
+};
+const tick = function (src) {
+if (finished) {
+return;
+}
+loaded++;
+if (src && isCritical(src)) {
+criticalLeft--;
+if (criticalLeft <= 0) startRest();
+}
+if (bar) bar.style.width = Math.min(100, (100 * loaded / total)) + '%';
+tryFinish();
+};
+const loadUrls = function (list) {
+list.forEach(function (src) {
 const img = new Image();
-img.onload = img.onerror = tick;
+const ok = function () {
+if (img.decode) img.decode().then(function () { tick(src); }, function () { tick(src); });
+else tick(src);
+};
+img.onload = ok;
+img.onerror = function () { tick(src); };
 img.src = src;
 });
-setTimeout(finishBoot, 10000);
+};
+if (!urls.size && !fontWaits.length) tick();
+loadUrls(criticalUrls);
+Promise.all(fontWaits).then(function () { tick(); }, function () { tick(); });
+setTimeout(function () {
+if (finished) return;
+timedOut = true;
+tryFinish();
+}, 20000);
 }
-preloadGameImages();
-
-const forceTutorial = new URLSearchParams(location.search).has('tutorial');
-if (forceTutorial) startTutorial();
-else showTitle();
-requestAnimationFrame(layoutTitle);
+preloadGameAssets();
 </script>
 </body>
 </html>
