@@ -157,7 +157,7 @@ html, body { margin: 0; background: #6a7a72; }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=66') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=67') center / 100% 100% no-repeat;
 }
 .money-tile {
   position: absolute;
@@ -378,7 +378,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
   --ui-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)) + var(--tg-content-safe-area-inset-bottom, 0px));
   --ui-left: calc(max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)) + var(--tg-content-safe-area-inset-left, 0px));
 }
-#app { --forest-lift: max(0px, calc(var(--ui-top) - 100cqw * 137 / 877)); width: 100%; max-width: 480px; height: 100vh; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=66') center top / cover no-repeat; container-type: inline-size; padding-top: 0; padding-right: var(--ui-right); padding-bottom: 0; padding-left: var(--ui-left); }
+#app { --forest-lift: max(0px, calc(var(--ui-top) - 100cqw * 137 / 877)); width: 100%; max-width: 480px; height: 100vh; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=67') center top / cover no-repeat; container-type: inline-size; padding-top: 0; padding-right: var(--ui-right); padding-bottom: 0; padding-left: var(--ui-left); }
 
 #board { contain: layout paint; transform: translateZ(0); }
 .bottom-panel { transform: translateZ(0); }
@@ -386,7 +386,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 /* ВЕРХ. Один лес img/forest_full.jpg на весь #app (cover, верх по центру, затемнение). Полоса над HUD прозрачная — сквозь неё виден тот же фон, без шва с низом. Под ней img/hud_top.png. Дорога под панелью целиком. */
 .top-panel { position: relative; z-index: 2; width: 100%; flex-shrink: 0; margin-top: var(--forest-lift); display: flex; flex-direction: column; }
 .top-forest { position: absolute; left: 0; right: 0; top: calc(-1 * var(--forest-lift)); height: calc(100cqw * 137 / 877 + var(--forest-lift)); background: none; pointer-events: none; }
-.top-hud { position: relative; width: 100%; margin-top: calc(100cqw * 137 / 877); aspect-ratio: 2400 / 470; flex-shrink: 0; background: #4f3b18 url('img/hud_top.png?v=66') center / 100% 100% no-repeat; z-index: 1; }
+.top-hud { position: relative; width: 100%; margin-top: calc(100cqw * 137 / 877); aspect-ratio: 2400 / 470; flex-shrink: 0; background: #4f3b18 url('img/hud_top.png?v=67') center / 100% 100% no-repeat; z-index: 1; }
 .top-road { width: 100%; aspect-ratio: 877 / 118; flex-shrink: 0; background: #557a32 url('img/ui_top_road.png') center / 100% 100% no-repeat; pointer-events: none; }
 /* Счётчики стоят сразу справа от иконки на картинке и не заходят в соседнюю секцию. */
 .val-box { position: absolute; top: 11%; height: 30%; display: flex; align-items: center; justify-content: flex-start; pointer-events: none; overflow: visible; }
@@ -532,6 +532,15 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 .shop-modal, #pause-modal.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 2600; padding: 8px; }
 .shop-modal.open, #pause-modal.modal.open { display: flex; }
 body.statue-buying #shop-modal { visibility: hidden; }
+/* Test-mode only: reset the simulated purchases. Hidden for normal players. */
+#test-reset-btn { display: none; }
+body.test-mode #test-reset-btn {
+  display: block; position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
+  top: calc(var(--ui-top, 0px) + 6px); height: 30px; padding: 0 12px; border-radius: 15px;
+  border: 2px solid #3b2a00; background: rgba(20, 14, 6, 0.82); color: #ffd23a;
+  font: 900 12px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer;
+}
+body.test-mode #test-reset-btn:active { background: rgba(80, 56, 8, 0.9); }
 .sheet {
   width: min(70vw, calc((100dvh - var(--ui-top) - var(--ui-bottom) - 20px) / 2.35));
   aspect-ratio: 1 / 2.35;
@@ -561,7 +570,7 @@ body.statue-buying #shop-modal { visibility: hidden; }
   aspect-ratio: 570 / 1438;
 }
 .shop-window {
-  background: #d7d8ae url('img/shop_bg.png?v=66') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/shop_bg.png?v=67') center / 100% 100% no-repeat;
   border-radius: calc(50vw * 20 / 570);
   box-shadow: 0 16px 40px rgba(0,0,0,0.45);
   overflow: hidden;
@@ -569,7 +578,7 @@ body.statue-buying #shop-modal { visibility: hidden; }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=66') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=67') center / 100% 100% no-repeat;
 }
 #shop-modal.money-open > .shop-window:not(.money-window) { visibility: hidden; }
 #shop-modal.money-open > .money-window { display: block; }
@@ -587,7 +596,9 @@ body.statue-buying #shop-modal { visibility: hidden; }
 .slot-8 { top: 63.28%; left: 55.09%; width: 37.89%; height: 15.58%; }
 .slot-9 { top: 81.64%; left: 7.19%; width: 38.42%; height: 15.65%; }
 .slot-10 { top: 81.64%; left: 55.09%; width: 37.89%; height: 15.65%; }
-.slot-close { top: 1.53%; left: 84.21%; width: 12.81%; height: 4.87%; border-radius: 10px; }
+.slot-close { top: 1.53%; left: 84.21%; width: 12.81%; height: 4.87%; border-radius: 8px; }
+/* The painted X is only ~25px: widen the tap area (clipped by the window edge). */
+.slot-close::after, #money-x::after { content: ""; position: absolute; inset: -8px -6px -10px -10px; }
 /* Красный штамп «ПРОПЛАЧЕНО» поверх слова «КУПИТЬ». Ширина ~118% слота, центр на слове. */
 .shop-paid {
   display: none;
@@ -607,6 +618,12 @@ body.statue-buying #shop-modal { visibility: hidden; }
   top: 93.8%;
   width: 37.89%;
 }
+/* Patches cut from shop_bg.png: hide the painted КУПИТЬ / НУЖНЫ ДЕНЬГИ under a ПРОПЛАЧЕНО stamp. */
+.shop-cover { display: none; position: absolute; z-index: 3; pointer-events: none; height: auto; object-fit: fill; }
+.shop-cover.on { display: block; }
+.shop-cover.for-jurist { left: 7.19%; top: 63.28%; width: 38.42%; height: 15.58%; }
+.shop-cover.for-statue { left: 7.19%; top: 81.64%; width: 38.42%; height: 15.65%; }
+.shop-cover.for-money { left: 55.09%; top: 81.64%; width: 37.89%; height: 15.65%; }
 /* 399⭐ on the unpurchased statue card: covers painted КУПИТЬ; badge matches nanobox 699 exactly. */
 #shop-statue-price {
   position: absolute;
@@ -660,9 +677,9 @@ body.statue-buying #shop-modal { visibility: hidden; }
 #pause-modal .pause-top { height: calc(78vw * var(--pause-scale) * 430 / 902); flex-basis: auto; }
 #pause-modal .pause-bot { height: calc(78vw * var(--pause-scale) * 390 / 902); flex-basis: auto; }
 .pause-top, .pause-mid, .pause-bot { position: relative; width: 100%; background-repeat: no-repeat; }
-.pause-top { flex: 0 0 auto; height: calc(100% * 430 / 902 * 570 / 1438); background-image: url('img/pause_top.png?v=66'); background-size: 100% 100%; }
-.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=66'); background-size: 100% 100%; }
-.pause-mid { flex: 1 1 auto; min-height: 0; background-image: url('img/pause_mid.png?v=66'); background-size: 100% 100%; }
+.pause-top { flex: 0 0 auto; height: calc(100% * 430 / 902 * 570 / 1438); background-image: url('img/pause_top.png?v=67'); background-size: 100% 100%; }
+.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=67'); background-size: 100% 100%; }
+.pause-mid { flex: 1 1 auto; min-height: 0; background-image: url('img/pause_mid.png?v=67'); background-size: 100% 100%; }
 .pause-undo { left: 6.76%; top: 47.22%; width: 18.74%; height: 42.79%; }
 .pause-list { left: 29.82%; top: 47.22%; width: 18.74%; height: 42.79%; }
 .pause-restart { left: 52.66%; top: 47.22%; width: 18.63%; height: 42.79%; }
@@ -914,21 +931,21 @@ cursor: pointer;
 }
 #test-mode-dot.on { display: block; }
 #title-screen { position: fixed; inset: 0; height: var(--tg-viewport-height, auto); z-index: 2400; overflow: hidden; background: #1a140c; container-type: size; container-name: title; }
-#title-art { position: absolute; z-index: 1; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 1008 / 1792)); height: max(100cqh, calc(100cqw * 1792 / 1008)); transform: translate(-50%, -50%); background: #1a140c url('img/title_bg.jpg?v=66') center / 100% 100% no-repeat; pointer-events: none; }
+#title-art { position: absolute; z-index: 1; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 1008 / 1792)); height: max(100cqh, calc(100cqw * 1792 / 1008)); transform: translate(-50%, -50%); background: #1a140c url('img/title_bg.jpg?v=67') center / 100% 100% no-repeat; pointer-events: none; }
 #title-art > * { pointer-events: auto; }
 #title-screen.hidden { display: none; }
 /* Gear / trophy sit on the title screen (not the cover-fitted art) so they stay
-   inside the phone safe area. Default inset matches the old "i" button in the
-   1008×1792 art (x=122, y=1529, 154×165), then max() with --ui-* + 8px. */
+   inside the phone safe area. Inset matches Artem's painted orange buttons in the
+   1008×1792 art (x=141, y=1562, 152×174, bottom edge 1735), then max() with --ui-* + 8px. */
 #title-screen {
   --title-art-w: max(100cqw, calc(100cqh * 1008 / 1792));
   --title-art-h: max(100cqh, calc(100cqw * 1792 / 1008));
   --title-art-left: calc((100cqw - var(--title-art-w)) / 2);
   --title-art-top: calc((100cqh - var(--title-art-h)) / 2);
-  --title-hot-w: calc(var(--title-art-w) * 154 / 1008);
-  --title-hot-h: calc(var(--title-art-h) * 165 / 1792);
-  --title-hot-left: calc(var(--title-art-left) + var(--title-art-w) * 122 / 1008);
-  --title-hot-bottom: calc(100cqh - var(--title-art-top) - var(--title-art-h) * 1694 / 1792);
+  --title-hot-w: calc(var(--title-art-w) * 152 / 1008);
+  --title-hot-h: calc(var(--title-art-h) * 174 / 1792);
+  --title-hot-left: calc(var(--title-art-left) + var(--title-art-w) * 141 / 1008);
+  --title-hot-bottom: calc(100cqh - var(--title-art-top) - var(--title-art-h) * 1735 / 1792);
 }
 #title-wordmark { position: absolute; left: 3%; width: 94%; height: auto; top: calc(var(--ui-top) + 8px); object-fit: contain; object-position: center top; pointer-events: auto; cursor: default; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; z-index: 2; }
 #title-play { position: absolute; left: 32.7488%; top: 36.4479%; width: 34.5024%; height: 19.4076%; border: 0; background: transparent; padding: 0; cursor: pointer; z-index: 2; }
@@ -963,7 +980,7 @@ cursor: pointer;
   box-sizing: border-box;
 }
 #hint-gallery.open { display: flex; }
-.book-forest { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=66') center top / cover no-repeat; }
+.book-forest { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=67') center top / cover no-repeat; }
 .book-header { position: relative; z-index: 2; flex: 0 0 auto; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
 #hint-viewport { position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; overflow: hidden; }
 #hint-track { height: 100%; display: flex; width: max-content; transition: transform 0.28s ease; will-change: transform; }
@@ -1075,7 +1092,7 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=66');
+  border-image-source: url('img/hire_btn_frame2x.png?v=67');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
@@ -1115,7 +1132,7 @@ cursor: pointer;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #5d9a2c url('img/forest_full.jpg?v=66') center top / cover no-repeat;
+  background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #5d9a2c url('img/forest_full.jpg?v=67') center top / cover no-repeat;
 }
 .rating-head { position: relative; z-index: 2; flex: 0 0 auto; height: 36px; margin-bottom: 6px; }
 #rating-close {
@@ -1241,7 +1258,7 @@ cursor: pointer;
 #rules-modal { z-index: 5600; }
 .rules-scroll { flex: 1; overflow-y: auto; padding-right: 4px; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .rules-scroll p { color: #fff6e4; font-weight: 700; font-size: 15px; line-height: 1.4; margin: 0 0 12px; }
-#cellar { position: fixed; inset: 0; z-index: 5300; display: none; background: #77552c url('img/cellar_wood.jpg?v=66') center / 28px auto repeat; touch-action: none; }
+#cellar { position: fixed; inset: 0; z-index: 5300; display: none; background: #77552c url('img/cellar_wood.jpg?v=67') center / 28px auto repeat; touch-action: none; }
 #cellar.open { display: block; }
 #cellar-fit { position: absolute; left: 0; right: 0; top: var(--ui-top); bottom: 0; display: flex; align-items: flex-start; justify-content: center; }
 #cellar-stage { position: relative; width: min(100%, calc((100dvh - var(--ui-top)) * 944 / 1728)); aspect-ratio: 944 / 1728; container-type: size; }
@@ -1452,7 +1469,7 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=66');
+  border-image-source: url('img/hire_btn_frame2x.png?v=67');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
@@ -1565,17 +1582,17 @@ cursor: pointer;
 <div class="bottom-art">
 <div class="jail-block" id="jail" onclick="takeFromJail()">
 <div class="content" id="jail-content"></div>
-<img loading="lazy" class="tray-frame" src="img/jail.png?v=66" alt="">
+<img loading="lazy" class="tray-frame" src="img/jail.png?v=67" alt="">
 </div>
 <div class="next-block" id="next-tile">
 <div class="tray-fill"></div>
 <div class="content" id="next-content"></div>
-<img loading="lazy" class="tray-frame" src="img/next.png?v=66" alt="">
+<img loading="lazy" class="tray-frame" src="img/next.png?v=67" alt="">
 </div>
 <div class="hint-block" onclick="openHintGallery()" aria-label="Нажми меня">
 <div class="tray-fill"></div>
 <div id="hint-recipe"></div>
-<img loading="lazy" class="tray-frame" src="img/hint.png?v=66" alt="">
+<img loading="lazy" class="tray-frame" src="img/hint.png?v=67" alt="">
 </div>
 </div>
 </div>
@@ -1583,10 +1600,10 @@ cursor: pointer;
 <div id="title-screen" class="hidden">
 <img id="title-wordmark" src="img/title.png" alt="Демократия">
 <div id="title-art">
-<button type="button" id="title-play" onclick="onPlay()" aria-label="Играть"><img src="img/play.png?v=66" alt=""></button>
+<button type="button" id="title-play" onclick="onPlay()" aria-label="Играть"><img src="img/play.png?v=67" alt=""></button>
 </div>
-<button type="button" id="title-gear" class="title-hot" onclick="toggleSfx(event)" aria-label="Звук"><img src="img/title_gear.png?v=66" alt=""><span class="sfx-slash" aria-hidden="true"></span></button>
-<button type="button" id="title-trophy" class="title-hot" onclick="openCellar()" aria-label="Погреб славы"><img src="img/title_trophy.png?v=66" alt=""></button>
+<button type="button" id="title-gear" class="title-hot" onclick="toggleSfx(event)" aria-label="Звук"><img src="img/title_gear.png?v=67" alt=""><span class="sfx-slash" aria-hidden="true"></span></button>
+<button type="button" id="title-trophy" class="title-hot" onclick="openCellar()" aria-label="Погреб славы"><img src="img/title_trophy.png?v=67" alt=""></button>
 </div>
 <div id="tutorial"</div>
 <div id="tutorial" aria-live="polite">
@@ -1607,6 +1624,7 @@ cursor: pointer;
 
 <!-- МАГАЗИН: панель нарисована в img/shop_bg.png, хиты поверх карточек. -->
 <div class="shop-modal" id="shop-modal">
+<button type="button" id="test-reset-btn" onclick="resetTestPurchases()" aria-label="Сбросить тест-покупки">↺ Сброс тест-покупок</button>
 <div class="shop-window" role="dialog" aria-label="Магазинчик">
 <img loading="lazy" id="shop-voter-art" class="shop-voter-art" alt="" draggable="false">
 <button type="button" class="shop-hitbox slot-close" onclick="closeModal('shop-modal')" aria-label="Закрыть"></button>
@@ -1617,13 +1635,16 @@ cursor: pointer;
 <button type="button" class="shop-hitbox slot-5" onclick="buyItem({ name: 'Пила', price: 3000, tile: { kind: 'tool', tool: 'saw' } })" aria-label="Пила 3000"></button>
 <button type="button" class="shop-hitbox slot-6" onclick="buyItem({ name: 'Мешок', price: 4500, tile: { kind: 'tool', tool: 'sack' } })" aria-label="Мешок 4500"></button>
 <button type="button" class="shop-hitbox slot-7" onclick="openBloggerHelp()" aria-label="Блогер"></button>
-<img loading="lazy" id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=66" alt="">
+<img loading="lazy" id="cover-jurist" class="shop-cover for-jurist" src="img/shop_cover_jurist.png?v=67" alt="" draggable="false">
+<img loading="lazy" id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=67" alt="">
 <button type="button" class="shop-hitbox slot-8" onclick="buyNanoboxStars()" aria-label="Нанокоробка 699"></button>
 <button type="button" class="shop-hitbox slot-9" onclick="openStatuePopup()" aria-label="Защита от ОМОНовцев 399"></button>
-<img loading="lazy" id="shop-statue-price" src="img/shop_statue_399.png?v=66" alt="399" draggable="false">
-<img loading="lazy" id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=66" alt="">
+<img loading="lazy" id="shop-statue-price" src="img/shop_statue_399.png?v=67" alt="399" draggable="false">
+<img loading="lazy" id="cover-statue" class="shop-cover for-statue" src="img/shop_cover_statue.png?v=67" alt="" draggable="false">
+<img loading="lazy" id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=67" alt="">
 <button type="button" class="shop-hitbox slot-10" onclick="openMoneyPacks()" aria-label="Нужны деньги"></button>
-<img loading="lazy" id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=66" alt="">
+<img loading="lazy" id="cover-money" class="shop-cover for-money" src="img/shop_cover_money.png?v=67" alt="" draggable="false">
+<img loading="lazy" id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=67" alt="">
 </div>
 <div class="shop-window money-window" id="money-window" role="dialog" aria-label="Нужны деньги">
 <button type="button" class="shop-hitbox" id="money-x" aria-label="Закрыть"></button>
@@ -1707,8 +1728,8 @@ cursor: pointer;
 <div class="modal" id="newgame-modal" role="dialog" aria-label="Новая игра">
 <div id="ng-new">
 <div id="ng-new-wrap">
-<img loading="lazy" id="ng-card" src="img/newgame_card.png?v=66" alt="">
-<img loading="lazy" id="ng-girl" src="img/newgame_girl.png?v=66" alt="">
+<img loading="lazy" id="ng-card" src="img/newgame_card.png?v=67" alt="">
+<img loading="lazy" id="ng-girl" src="img/newgame_girl.png?v=67" alt="">
 <button type="button" class="go-opt" id="ng-yes" onclick="confirmNewGameYes()"><span>Да</span></button>
 <button type="button" class="go-opt" id="ng-no" onclick="confirmNewGameNo()"><span>Нет</span></button>
 </div>
@@ -1718,15 +1739,15 @@ cursor: pointer;
 <div class="modal" id="gameover-modal">
 <div id="go-new">
 <div id="go-new-wrap">
-<img loading="lazy" id="go-card" src="img/gameover_step1_card.png?v=66" alt="">
-<img loading="lazy" id="go-girl" src="img/gameover_step1_girl.png?v=66" alt="">
+<img loading="lazy" id="go-card" src="img/gameover_step1_card.png?v=67" alt="">
+<img loading="lazy" id="go-girl" src="img/gameover_step1_girl.png?v=67" alt="">
 <button type="button" class="go-opt undo" id="go-undo" onclick="undoFromGameOver()">
 <span>Ход назад</span>
-<span class="price"><img loading="lazy" src="img/coin_trim.png?v=66" alt=""><img loading="lazy" src="img/stars_badge_1500go.png?v=66" alt="1500"></span>
+<span class="price"><img loading="lazy" src="img/coin_trim.png?v=67" alt=""><img loading="lazy" src="img/stars_badge_1500go.png?v=67" alt="1500"></span>
 </button>
 <button type="button" class="go-opt clear" id="go-clear" onclick="buyClearFieldStars()">
 <span>Расчистить поле</span>
-<span class="price"><img loading="lazy" src="img/stars_badge_50go.png?v=66" alt="50"></span>
+<span class="price"><img loading="lazy" src="img/stars_badge_50go.png?v=67" alt="50"></span>
 </button>
 <button type="button" class="go-opt menu" onclick="restartAfterOver()"><span>Главное меню</span></button>
 </div>
@@ -1735,7 +1756,7 @@ cursor: pointer;
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="cellar" aria-hidden="true">
 <div id="cellar-fit"><div id="cellar-stage">
-<img loading="lazy" id="cellar-bg" src="img/cellar_bg.jpg?v=66" alt="">
+<img loading="lazy" id="cellar-bg" src="img/cellar_bg.jpg?v=67" alt="">
 <div id="cellar-slots"></div>
 </div></div>
 <button type="button" id="cellar-x" aria-label="Закрыть"></button>
@@ -1743,7 +1764,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="blogger-modal" role="dialog" aria-label="Помощь блогера">
 <div class="art-panel" id="blogger-panel">
-<img loading="lazy" src="img/blogger_help.png?v=66" alt="">
+<img loading="lazy" src="img/blogger_help.png?v=67" alt="">
 <div class="art-num" id="blogger-count"></div>
 <button type="button" class="art-hit" id="blogger-use" aria-label="Использовать"></button>
 <button type="button" class="art-hit" id="blogger-cancel" aria-label="Отмена"></button>
@@ -1753,7 +1774,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="sizo-modal" role="dialog" aria-label="Юрист в СИЗО">
 <div class="art-panel" id="sizo-panel">
-<img loading="lazy" src="img/jurist_sizo.jpg?v=66" alt="">
+<img loading="lazy" src="img/jurist_sizo.jpg?v=67" alt="">
 <div class="art-num" id="sizo-count"></div>
 <button type="button" class="art-hit" id="sizo-think" aria-label="Подумать"></button>
 <button type="button" class="art-hit" id="sizo-bribe" aria-label="Взятка"></button>
@@ -1767,8 +1788,8 @@ cursor: pointer;
 </div>
 </div>
 <div id="char-pop" data-side="left" aria-hidden="true">
-<img loading="lazy" id="char-pop-img" alt="" draggable="false">
-<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img loading="lazy" src="img/stars_badge_399.png?v=66" alt="399"></span></button>
+<img id="char-pop-img" alt="" draggable="false" decoding="async">
+<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img loading="lazy" src="img/stars_badge_399.png?v=67" alt="399"></span></button>
 </div>
 
 <div id="hint-gallery" aria-hidden="true">
@@ -1859,16 +1880,16 @@ const LIVE_HINT_PREVIEW = false;
 const TG_CHANNEL_URL = '';
 const DAILY_KEY = 'pasha_daily_v1';
 const MONEY_PACKS = [
-  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=66', amt: 'img/money_amt_4500.png?v=66', label: '4 500' },
-  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=66', amt: 'img/money_amt_8000.png?v=66', label: '8 000' },
-  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=66', amt: 'img/money_amt_18000.png?v=66', label: '18 000' },
-  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=66', amt: 'img/money_amt_33500.png?v=66', label: '33 500' },
-  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=66', amt: 'img/money_amt_52000.png?v=66', label: '52 000' },
-  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=66', amt: 'img/money_amt_120000.png?v=66', label: '120 000' },
-  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=66', amt: 'img/money_amt_235000.png?v=66', label: '235 000' },
-  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=66', amt: 'img/money_amt_455000.png?v=66', label: '455 000' },
-  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=66', amt: 'img/money_amt_900000.png?v=66', label: '900 000' },
-  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=66', amt: 'img/money_amt_inf.png?v=66', label: '∞', inf: true }
+  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=67', amt: 'img/money_amt_4500.png?v=67', label: '4 500' },
+  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=67', amt: 'img/money_amt_8000.png?v=67', label: '8 000' },
+  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=67', amt: 'img/money_amt_18000.png?v=67', label: '18 000' },
+  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=67', amt: 'img/money_amt_33500.png?v=67', label: '33 500' },
+  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=67', amt: 'img/money_amt_52000.png?v=67', label: '52 000' },
+  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=67', amt: 'img/money_amt_120000.png?v=67', label: '120 000' },
+  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=67', amt: 'img/money_amt_235000.png?v=67', label: '235 000' },
+  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=67', amt: 'img/money_amt_455000.png?v=67', label: '455 000' },
+  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=67', amt: 'img/money_amt_900000.png?v=67', label: '900 000' },
+  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=67', amt: 'img/money_amt_inf.png?v=67', label: '∞', inf: true }
 ];
 const MONEY_TILE_BOX = [
   { left: 5.48, top: 8.35, width: 41.78, height: 16.80 },
@@ -1905,7 +1926,7 @@ function buildMoneyWindow() {
     const amtRow = document.createElement('div');
     amtRow.className = 'money-tile-amt';
     const coin = document.createElement('img');
-    coin.src = 'img/coin_trim.png?v=66';
+    coin.src = 'img/coin_trim.png?v=67';
     coin.alt = '';
     coin.draggable = false;
     const amt = document.createElement('img');
@@ -1916,7 +1937,7 @@ function buildMoneyWindow() {
     amtRow.appendChild(amt);
     const badge = document.createElement('img');
     badge.className = 'money-tile-badge';
-    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=66';
+    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=67';
     badge.alt = String(pack.stars);
     badge.draggable = false;
     btn.appendChild(art);
@@ -2304,36 +2325,58 @@ const STATUE_TEST_FREE = false;
 /* Hidden test mode (batch 25). Off by default. Toggle: 7 taps in 3s on #title-wordmark.
    Flag: pasha_testmode_v1. Does not rename other save keys. No storage prefix. */
 const TESTMODE_KEY = 'pasha_testmode_v1';
+/* Batch 28: while test mode is on, the three Stars-paid items (jurist, statue, infinite money) start NOT bought and
+   live in their own keys, so nothing a tester «buys» can reach pasha_purchases_v1 / pasha_blogger_consults_v1.
+   Coins are free and the Stars buttons run the same completeStarsPurchase() path as a real purchase. */
+const TESTPURCHASE_KEY = 'pasha_testpurchases_v1';
+const TESTCONSULT_KEY = 'pasha_testconsults_v1';
 function isTestMode() {
   try { return localStorage.getItem(TESTMODE_KEY) === '1'; } catch (e) { return false; }
 }
 function testJuristUnlimited() {
-  return JURIST_TEST_UNLIMITED || isTestMode();
+  return JURIST_TEST_UNLIMITED;
 }
 function syncTestModeDot() {
   const el = document.getElementById('test-mode-dot');
   if (el) el.classList.toggle('on', isTestMode());
+  if (document.body) document.body.classList.toggle('test-mode', isTestMode());
 }
 function applyTestModeUnlocks() {
   if (!isTestMode()) return;
   try { localStorage.setItem('pasha_tutorial_done_v1', '1'); } catch (e) {}
-  if (typeof markPurchase === 'function') {
-    markPurchase('jurist');
-    markPurchase('statue');
-    markPurchase('infiniteMoney');
-  }
-  if (typeof juristHired !== 'undefined') {
-    juristHired = true;
-    if (typeof consultsLeft === 'number') consultsLeft = Math.max(consultsLeft || 0, 999);
-    if (typeof saveConsults === 'function') saveConsults();
-  }
   if (typeof coins === 'number' && coins < 1000000) coins = 1000000;
   if (typeof paintBlogger === 'function') paintBlogger();
   if (typeof render === 'function' && typeof grid !== 'undefined' && Array.isArray(grid) && grid.length) render();
   if (typeof saveGame === 'function' && typeof grid !== 'undefined' && Array.isArray(grid) && grid.length) saveGame();
 }
+/* Re-read purchases and jurist hire state from the store that matches the current mode. */
+function syncStoresForMode() {
+  if (typeof loadPurchases === 'function') loadPurchases();
+  if (typeof applyConsultsState === 'function') applyConsultsState();
+  if (typeof paintShopStamps === 'function') paintShopStamps();
+  if (typeof paintBlogger === 'function') paintBlogger();
+}
+/* Test mode only: put the paid items back to «not bought». Never touches live keys. */
+function resetTestPurchases(opts) {
+  if (!isTestMode()) return false;
+  try {
+    localStorage.removeItem(TESTPURCHASE_KEY);
+    localStorage.removeItem(TESTCONSULT_KEY);
+  } catch (e) {}
+  syncStoresForMode();
+  if (typeof juristCooldown === 'number') juristCooldown = 0;
+  if (typeof closeMoneyPacks === 'function') closeMoneyPacks();
+  if (opts && opts.noRender) return true;
+  if (typeof nextTile !== 'undefined' && nextTile && nextTile.kind === 'statue') nextTile = { kind: 'chain', level: 1 + Math.floor(Math.random() * 3), pop: true };
+  if (typeof bufferedNext !== 'undefined' && bufferedNext && bufferedNext.kind === 'statue') bufferedNext = null;
+  if (typeof render === 'function' && typeof grid !== 'undefined' && Array.isArray(grid) && grid.length) { render(); if (typeof saveGame === 'function') saveGame(); }
+  if (!(opts && opts.silent) && typeof showToast === 'function') showToast('Тест-покупки сброшены');
+  return true;
+}
+window.resetTestPurchases = resetTestPurchases;
 function setTestMode(on) {
   try { localStorage.setItem(TESTMODE_KEY, on ? '1' : '0'); } catch (e) {}
+  syncStoresForMode();
   if (on) applyTestModeUnlocks();
   syncTestModeDot();
   if (typeof showToast === 'function') showToast(on ? 'Тест-режим включён' : 'Тест-режим выключен');
@@ -2392,6 +2435,7 @@ let charTimer = null;
 let charArmedAt = 0;
 let charItem = null;
 let charOnClose = null;
+let charPopGen = 0;
 let moneyBags = 0;
 
 // Статусы заданий: 'active' - висит в паузе, 'completed' - висит в почте, 'claimed' - исчезло
@@ -2548,15 +2592,15 @@ return !!(tile && tile.kind === 'chain' && tile.level === 3);
 function getTileImage(tile) {
 if (!tile) return null;
 if (tile.kind === 'chain') {
-if (tile.level === 2) return 'img/sheep-src.png?v=66';
-if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=66';
+if (tile.level === 2) return 'img/sheep-src.png?v=67';
+if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=67';
 return `img/pasha_${tile.level < 10 ? '0'+tile.level : tile.level}.png`;
 }
 if (tile.kind === 'care') return `img/bear_${tile.level}.png`;
 if (tile.kind === 'income') return `img/income_${tile.level}.png`;
 if (tile.kind === 'omon') return tile.level === 1 ? 'img/omon_1.png' : 'img/omon_2.png';
 if (tile.kind === 'pioneer') return 'img/Pioner_1.png';
-if (tile.kind === 'statue') return 'img/statue.png?v=66';
+if (tile.kind === 'statue') return 'img/statue.png?v=67';
 if (tile.kind === 'tool') return `img/tool_${tile.tool}.png`;
 return null;
 }
@@ -2870,7 +2914,7 @@ if (empty) {
 layoutJurist();
 return;
 }
-const next = bound ? 'img/tool_jurist_bound.png?v=66' : 'img/tool_jurist.png';
+const next = bound ? 'img/tool_jurist_bound.png?v=67' : 'img/tool_jurist.png';
 if (img.getAttribute('src') !== next) img.setAttribute('src', next);
 img.style.visibility = '';
 const span = Math.max(1, juristCooldownSpan());
@@ -2898,52 +2942,52 @@ sfx('juristFree');
    Люди в чёрном — chain 25 (трое chain 24). Дальше по цепочке: 26, 27, 28. */
 let discoverMuted = false;
 const EXTRA_FIRST_BUBBLES = {
-  'chain_1': { key: 'chain_1', img: 'img/popup_chain_1.png?v=66', side: 'left' },
-  'chain_3': { key: 'chain_3', img: 'img/popup_chain_3.png?v=66', side: 'left' },
-  'chain_4': { key: 'chain_4', img: 'img/popup_chain_4.png?v=66', side: 'right' },
-  'chain_7': { key: 'chain_7', img: 'img/popup_chain_7.png?v=66', side: 'right' },
-  'chain_8': { key: 'chain_8', img: 'img/popup_chain_8.png?v=66', side: 'left' },
-  'chain_10': { key: 'chain_10', img: 'img/popup_chain_10.png?v=66', side: 'left' },
-  'chain_11': { key: 'chain_11', img: 'img/popup_chain_11.png?v=66', side: 'right' },
-  'chain_12': { key: 'chain_12', img: 'img/popup_chain_12.png?v=66', side: 'left' },
-  'chain_13': { key: 'chain_13', img: 'img/popup_chain_13.png?v=66', side: 'right' },
-  'chain_14': { key: 'chain_14', img: 'img/popup_chain_14.png?v=66', side: 'left' },
-  'chain_16': { key: 'chain_16', img: 'img/popup_chain_16.png?v=66', side: 'right' },
-  'chain_17': { key: 'chain_17', img: 'img/popup_chain_17.png?v=66', side: 'left' },
-  'chain_18': { key: 'chain_18', img: 'img/popup_chain_18.png?v=66', side: 'right' },
-  'chain_19': { key: 'chain_19', img: 'img/popup_chain_19.png?v=66', side: 'left' },
-  'chain_20': { key: 'chain_20', img: 'img/popup_chain_20.png?v=66', side: 'right' },
-  'chain_21': { key: 'chain_21', img: 'img/popup_chain_21.png?v=66', side: 'left' },
-  'chain_22': { key: 'chain_22', img: 'img/popup_chain_22.png?v=66', side: 'right' },
-  'chain_23': { key: 'chain_23', img: 'img/popup_chain_23.png?v=66', side: 'left' },
-  'chain_24': { key: 'chain_24', img: 'img/popup_chain_24.png?v=66', side: 'right' },
-  'care_1': { key: 'care_1', img: 'img/popup_care_1.png?v=66', side: 'left' },
-  'care_6': { key: 'care_6', img: 'img/popup_care_6.png?v=66', side: 'right' },
-  'care_7': { key: 'care_7', img: 'img/popup_care_7.png?v=66', side: 'left' },
-  'care_8': { key: 'care_8', img: 'img/popup_care_8.png?v=66', side: 'right' },
-  'care_9': { key: 'care_9', img: 'img/popup_care_9.png?v=66', side: 'left' },
-  'care_10': { key: 'care_10', img: 'img/popup_care_10.png?v=66', side: 'right' },
-  'care_11': { key: 'care_11', img: 'img/popup_care_11.png?v=66', side: 'left' },
-  'care_12': { key: 'care_12', img: 'img/popup_care_12.png?v=66', side: 'right' },
-  'care_13': { key: 'care_13', img: 'img/popup_care_13.png?v=66', side: 'left' },
-  'care_14': { key: 'care_14', img: 'img/popup_care_14.png?v=66', side: 'right' },
-  'care_15': { key: 'care_15', img: 'img/popup_care_15.png?v=66', side: 'left' },
-  'care_16': { key: 'care_16', img: 'img/popup_care_16.png?v=66', side: 'right' },
-  'care_17': { key: 'care_17', img: 'img/popup_care_17.png?v=66', side: 'left' },
-  'care_18': { key: 'care_18', img: 'img/popup_care_18.png?v=66', side: 'right' },
-  'care_19': { key: 'care_19', img: 'img/popup_care_19.png?v=66', side: 'left' },
-  'care_20': { key: 'care_20', img: 'img/popup_care_20.png?v=66', side: 'right' },
-  'income_1': { key: 'income_1', img: 'img/popup_income_1.png?v=66', side: 'left' },
-  'income_3': { key: 'income_3', img: 'img/popup_income_3.png?v=66', side: 'right' },
-  'income_4': { key: 'income_4', img: 'img/popup_income_4.png?v=66', side: 'left' },
-  'income_5': { key: 'income_5', img: 'img/popup_income_5.png?v=66', side: 'right' },
-  'omon_1': { key: 'omon_1', img: 'img/popup_omon_1.png?v=66', side: 'right' },
-  'omon_2': { key: 'omon_2', img: 'img/popup_omon_2.png?v=66', side: 'left' },
-  'pioneer': { key: 'pioneer', img: 'img/popup_pioneer.png?v=66', side: 'left' },
-  'tool_jurist': { key: 'tool_jurist', img: 'img/popup_tool_jurist.png?v=66', side: 'right' },
-  'tool_saw': { key: 'tool_saw', img: 'img/popup_tool_saw.png?v=66', side: 'left' },
-  'tool_sack': { key: 'tool_sack', img: 'img/popup_tool_sack.png?v=66', side: 'right' },
-  'tool_nanobox': { key: 'tool_nanobox', img: 'img/popup_tool_nanobox.png?v=66', side: 'left' }
+  'chain_1': { key: 'chain_1', img: 'img/popup_chain_1.png?v=67', side: 'left' },
+  'chain_3': { key: 'chain_3', img: 'img/popup_chain_3.png?v=67', side: 'left' },
+  'chain_4': { key: 'chain_4', img: 'img/popup_chain_4.png?v=67', side: 'right' },
+  'chain_7': { key: 'chain_7', img: 'img/popup_chain_7.png?v=67', side: 'right' },
+  'chain_8': { key: 'chain_8', img: 'img/popup_chain_8.png?v=67', side: 'left' },
+  'chain_10': { key: 'chain_10', img: 'img/popup_chain_10.png?v=67', side: 'left' },
+  'chain_11': { key: 'chain_11', img: 'img/popup_chain_11.png?v=67', side: 'right' },
+  'chain_12': { key: 'chain_12', img: 'img/popup_chain_12.png?v=67', side: 'left' },
+  'chain_13': { key: 'chain_13', img: 'img/popup_chain_13.png?v=67', side: 'right' },
+  'chain_14': { key: 'chain_14', img: 'img/popup_chain_14.png?v=67', side: 'left' },
+  'chain_16': { key: 'chain_16', img: 'img/popup_chain_16.png?v=67', side: 'right' },
+  'chain_17': { key: 'chain_17', img: 'img/popup_chain_17.png?v=67', side: 'left' },
+  'chain_18': { key: 'chain_18', img: 'img/popup_chain_18.png?v=67', side: 'right' },
+  'chain_19': { key: 'chain_19', img: 'img/popup_chain_19.png?v=67', side: 'left' },
+  'chain_20': { key: 'chain_20', img: 'img/popup_chain_20.png?v=67', side: 'right' },
+  'chain_21': { key: 'chain_21', img: 'img/popup_chain_21.png?v=67', side: 'left' },
+  'chain_22': { key: 'chain_22', img: 'img/popup_chain_22.png?v=67', side: 'right' },
+  'chain_23': { key: 'chain_23', img: 'img/popup_chain_23.png?v=67', side: 'left' },
+  'chain_24': { key: 'chain_24', img: 'img/popup_chain_24.png?v=67', side: 'right' },
+  'care_1': { key: 'care_1', img: 'img/popup_care_1.png?v=67', side: 'left' },
+  'care_6': { key: 'care_6', img: 'img/popup_care_6.png?v=67', side: 'right' },
+  'care_7': { key: 'care_7', img: 'img/popup_care_7.png?v=67', side: 'left' },
+  'care_8': { key: 'care_8', img: 'img/popup_care_8.png?v=67', side: 'right' },
+  'care_9': { key: 'care_9', img: 'img/popup_care_9.png?v=67', side: 'left' },
+  'care_10': { key: 'care_10', img: 'img/popup_care_10.png?v=67', side: 'right' },
+  'care_11': { key: 'care_11', img: 'img/popup_care_11.png?v=67', side: 'left' },
+  'care_12': { key: 'care_12', img: 'img/popup_care_12.png?v=67', side: 'right' },
+  'care_13': { key: 'care_13', img: 'img/popup_care_13.png?v=67', side: 'left' },
+  'care_14': { key: 'care_14', img: 'img/popup_care_14.png?v=67', side: 'right' },
+  'care_15': { key: 'care_15', img: 'img/popup_care_15.png?v=67', side: 'left' },
+  'care_16': { key: 'care_16', img: 'img/popup_care_16.png?v=67', side: 'right' },
+  'care_17': { key: 'care_17', img: 'img/popup_care_17.png?v=67', side: 'left' },
+  'care_18': { key: 'care_18', img: 'img/popup_care_18.png?v=67', side: 'right' },
+  'care_19': { key: 'care_19', img: 'img/popup_care_19.png?v=67', side: 'left' },
+  'care_20': { key: 'care_20', img: 'img/popup_care_20.png?v=67', side: 'right' },
+  'income_1': { key: 'income_1', img: 'img/popup_income_1.png?v=67', side: 'left' },
+  'income_3': { key: 'income_3', img: 'img/popup_income_3.png?v=67', side: 'right' },
+  'income_4': { key: 'income_4', img: 'img/popup_income_4.png?v=67', side: 'left' },
+  'income_5': { key: 'income_5', img: 'img/popup_income_5.png?v=67', side: 'right' },
+  'omon_1': { key: 'omon_1', img: 'img/popup_omon_1.png?v=67', side: 'right' },
+  'omon_2': { key: 'omon_2', img: 'img/popup_omon_2.png?v=67', side: 'left' },
+  'pioneer': { key: 'pioneer', img: 'img/popup_pioneer.png?v=67', side: 'left' },
+  'tool_jurist': { key: 'tool_jurist', img: 'img/popup_tool_jurist.png?v=67', side: 'right' },
+  'tool_saw': { key: 'tool_saw', img: 'img/popup_tool_saw.png?v=67', side: 'left' },
+  'tool_sack': { key: 'tool_sack', img: 'img/popup_tool_sack.png?v=67', side: 'right' },
+  'tool_nanobox': { key: 'tool_nanobox', img: 'img/popup_tool_nanobox.png?v=67', side: 'left' }
 };
 function extraPopupKey(tile) {
 if (!tile) return '';
@@ -2956,17 +3000,17 @@ function notePieceCreated(tile) {
 if (!tile) return;
 if (discoverMuted) return;
 const during = { allowTutorial: true };
-if (tile.kind === 'care' && tile.level === 2) { showCharacterPopup('official', 'img/popup_official.png?v=66', 'left', during); return; }
-if (tile.kind === 'care' && tile.level === 3) { showCharacterPopup('minister', 'img/popup_minister.png?v=66', 'left', during); return; }
+if (tile.kind === 'care' && tile.level === 2) { showCharacterPopup('official', 'img/popup_official.png?v=67', 'left', during); return; }
+if (tile.kind === 'care' && tile.level === 3) { showCharacterPopup('minister', 'img/popup_minister.png?v=67', 'left', during); return; }
 if (tutorial.active) return;
-if (tile.kind === 'chain' && tile.level === 6) showCharacterPopup('deputy', 'img/popup_deputy.png?v=66', 'right');
-else if (tile.kind === 'income' && tile.level === 2) showCharacterPopup('church', 'img/popup_church.png?v=66', 'left');
-else if (tile.kind === 'care' && tile.level === 5) showCharacterPopup('goszakaz', 'img/popup_goszakaz.png?v=66', 'right');
-else if (tile.kind === 'chain' && tile.level === ROCKET_NOSE) showCharacterPopup('rocket1', 'img/popup_rocket1.png?v=66', 'left');
-else if (tile.kind === 'chain' && tile.level === 25) showCharacterPopup('mib', 'img/popup_men_in_black.png?v=66', 'right');
-else if (tile.kind === 'chain' && tile.level === 26) showCharacterPopup('after_mib', 'img/popup_after_mib.png?v=66', 'right');
-else if (tile.kind === 'chain' && tile.level === 27) showCharacterPopup('after_mib2', 'img/popup_after_mib2.png?v=66', 'right');
-else if (tile.kind === 'chain' && tile.level === 28) showCharacterPopup('after_mib3', 'img/popup_after_mib3.png?v=66', 'right');
+if (tile.kind === 'chain' && tile.level === 6) showCharacterPopup('deputy', 'img/popup_deputy.png?v=67', 'right');
+else if (tile.kind === 'income' && tile.level === 2) showCharacterPopup('church', 'img/popup_church.png?v=67', 'left');
+else if (tile.kind === 'care' && tile.level === 5) showCharacterPopup('goszakaz', 'img/popup_goszakaz.png?v=67', 'right');
+else if (tile.kind === 'chain' && tile.level === ROCKET_NOSE) showCharacterPopup('rocket1', 'img/popup_rocket1.png?v=67', 'left');
+else if (tile.kind === 'chain' && tile.level === 25) showCharacterPopup('mib', 'img/popup_men_in_black.png?v=67', 'right');
+else if (tile.kind === 'chain' && tile.level === 26) showCharacterPopup('after_mib', 'img/popup_after_mib.png?v=67', 'right');
+else if (tile.kind === 'chain' && tile.level === 27) showCharacterPopup('after_mib2', 'img/popup_after_mib2.png?v=67', 'right');
+else if (tile.kind === 'chain' && tile.level === 28) showCharacterPopup('after_mib3', 'img/popup_after_mib3.png?v=67', 'right');
 else {
 const extra = EXTRA_FIRST_BUBBLES[extraPopupKey(tile)];
 if (extra) showCharacterPopup(extra.key, extra.img, extra.side);
@@ -3057,6 +3101,7 @@ else badge.classList.remove('show');
 }
 
 function init(opts) {
+if (isTestMode()) resetTestPurchases({ silent: true, noRender: true });
 hideTitle();
 hideConstitutionOmon();
 grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
@@ -3544,7 +3589,7 @@ const apply = () => {
 group.forEach(([r, c]) => { grid[r][c] = null; });
 if (kind === 'chain' && (newLevel === 5 || newLevel === 9)) {
 const memeKey = 'meme_chain_' + newLevel;
-const memeSrc = newLevel === 5 ? 'img/popup_urna.png?v=66' : 'img/popup_president.png?v=66';
+const memeSrc = newLevel === 5 ? 'img/popup_urna.png?v=67' : 'img/popup_president.png?v=67';
 if (!discovered.has(memeKey)) { discovered.add(memeKey); saveDiscovered(); showMeme(memeSrc); }
 }
 if (kind === 'care' && lvl === 3 && newLevel === 4) showDiscoveryOnce('disc_building', 'img/discovery-building.jpg');
@@ -3556,8 +3601,8 @@ updateMailBadge();
 }
 grid[anchorR][anchorC] = { kind, level: newLevel, pop: true };
 if (kind === 'chain' && newLevel === 5) noteUrnaBuilt();
-if (kind === 'chain' && newLevel === 2) showCharacterPopup('sheep', 'img/popup_first_sheep.png?v=66', 'left', { allowTutorial: true });
-if (kind === 'care' && lvl === 3 && newLevel === 4) showCharacterPopup('goszakaz_tank', 'img/popup_goszakaz_tank.png?v=66', 'right', { allowTutorial: true });
+if (kind === 'chain' && newLevel === 2) showCharacterPopup('sheep', 'img/popup_first_sheep.png?v=67', 'left', { allowTutorial: true });
+if (kind === 'care' && lvl === 3 && newLevel === 4) showCharacterPopup('goszakaz_tank', 'img/popup_goszakaz_tank.png?v=67', 'right', { allowTutorial: true });
 checkDiscovery(grid[anchorR][anchorC]);
 sfx('merge');
 notifyTutorial({ type: 'merge', tile: grid[anchorR][anchorC], r: anchorR, c: anchorC });
@@ -3922,20 +3967,23 @@ const el = document.getElementById('shop-voter-art');
 if (!el) return;
 /* После пасхалки доска и «далее» меняют избирателя, слот магазина — нет. */
 el.classList.remove('on');
-el.src = 'img/voter-grandpa.png?v=66';
+el.src = 'img/voter-grandpa.png?v=67';
 }
 function closeChannelEgg() {
 closeModal('channel-modal');
 }
 function openChannelEgg() {
 if (tutorial.active) return;
-showCharacterPopup('goat', 'img/popup_goat_tv.png?v=66', 'left');
+showCharacterPopup('goat', 'img/popup_goat_tv.png?v=67', 'left');
 }
 function layoutCharPopup() {
 const root = document.getElementById('char-pop');
 const image = document.getElementById('char-pop-img');
 if (!root || !image) return;
 const statue = !!(charItem && charItem.statue);
+if (!image.naturalWidth || !image.naturalHeight) {
+if (!statue) return;
+}
 const nw = image.naturalWidth || (statue ? 700 : 900);
 const nh = image.naturalHeight || (statue ? 868 : 700);
 const vw = window.innerWidth || 390;
@@ -4002,6 +4050,7 @@ image.style.right = 'auto';
 function closeCharPopup(immediate) {
 const root = document.getElementById('char-pop');
 if (charTimer) { clearTimeout(charTimer); charTimer = null; }
+if (immediate) charPopGen++;
 if (!root || !root.classList.contains('on')) {
 charOpen = false;
 charItem = null;
@@ -4039,15 +4088,28 @@ if (cb) cb();
 pumpCharPopup();
 }, 360);
 }
+function prefetchCharImage(src) {
+if (!src) return Promise.resolve();
+const im = new Image();
+im.src = src;
+if (im.decode) return im.decode().catch(function () {});
+return new Promise(function (res) { im.onload = res; im.onerror = res; });
+}
+function prefetchIntroGoats() {
+TUT_STEPS.forEach(function (step) {
+if (step && step.intro && step.art) prefetchCharImage(step.art);
+});
+}
 function pumpCharPopup() {
 if (charOpen || !charQueue.length) return;
 const item = charQueue.shift();
 const root = document.getElementById('char-pop');
-const image = document.getElementById('char-pop-img');
+let image = document.getElementById('char-pop-img');
 if (!root || !image) return;
 charOpen = true;
 charItem = item;
 charOnClose = item.onClose || null;
+const gen = ++charPopGen;
 root.dataset.side = item.side;
 root.classList.toggle('pass', !!item.pass);
 root.classList.toggle('statue', !!item.statue);
@@ -4055,18 +4117,59 @@ root.classList.toggle('owned', !!(item.statue && purchases && purchases.statue))
 document.body.classList.toggle('statue-buying', !!item.statue);
 root.classList.remove('in', 'out');
 root.setAttribute('aria-hidden', 'false');
-image.onload = function () { if (charOpen) layoutCharPopup(); };
-if (image.getAttribute('src') !== item.img) image.src = item.img;
-else layoutCharPopup();
 root.classList.add('on');
+charArmedAt = performance.now() + 20000;
+if (charQueue[0] && charQueue[0].img) prefetchCharImage(charQueue[0].img);
+if (image.getAttribute('src')) {
+const fresh = image.cloneNode(false);
+fresh.removeAttribute('src');
+fresh.removeAttribute('width');
+fresh.removeAttribute('height');
+fresh.style.cssText = '';
+image.parentNode.replaceChild(fresh, image);
+image = fresh;
+}
+function reveal() {
+if (gen !== charPopGen || !charOpen || charItem !== item || root.classList.contains('in')) return;
+image.onload = function () { if (charOpen && charItem === item) layoutCharPopup(); };
 layoutCharPopup();
+if (!image.naturalWidth) return;
 charArmedAt = performance.now() + 450;
 requestAnimationFrame(function () {
-requestAnimationFrame(function () { if (charOpen) root.classList.add('in'); });
+requestAnimationFrame(function () {
+if (gen !== charPopGen || !charOpen || charItem !== item) return;
+root.classList.add('in');
+});
 });
 if (!item.sticky) charTimer = setTimeout(function () { closeCharPopup(false); }, 10000);
 fingerSig = '';
 if (tutorial.active) layoutTutorial();
+}
+let decodeTried = false;
+function whenReady() {
+if (gen !== charPopGen || !charOpen || charItem !== item || root.classList.contains('in')) return;
+if (!image.naturalWidth || !image.naturalHeight) return;
+layoutCharPopup();
+if (decodeTried) return;
+decodeTried = true;
+let done = false;
+const go = function () { if (done) return; done = true; reveal(); };
+if (image.decode) {
+image.decode().then(go, go);
+setTimeout(go, 1500);
+} else go();
+}
+image.onload = whenReady;
+image.onerror = function () { if (gen === charPopGen) reveal(); };
+if (image.getAttribute('src') !== item.img) image.src = item.img;
+const poll = setInterval(function () {
+if (gen !== charPopGen || !charOpen || charItem !== item || root.classList.contains('in')) {
+clearInterval(poll);
+return;
+}
+whenReady();
+}, 50);
+if (image.complete) whenReady();
 }
 function showCharacterPopup(key, img, side, opts) {
 opts = opts || {};
@@ -4105,7 +4208,7 @@ showToast('Скоро: оплата звёздами');
 });
 }
 root.addEventListener('pointerdown', function (e) {
-if (!root.classList.contains('on') || root.classList.contains('pass')) return;
+if (!root.classList.contains('on') || root.classList.contains('pass') || !root.classList.contains('in')) return;
 if (e.target.closest && e.target.closest('#char-pop-buy')) return;
 eat(e);
 if (performance.now() < charArmedAt) return;
@@ -4703,7 +4806,7 @@ sub.textContent = def.sub;
 const reward = document.createElement('div');
 reward.className = 'mc-reward';
 const coin = document.createElement('img');
-coin.src = 'img/coin_trim.png?v=66';
+coin.src = 'img/coin_trim.png?v=67';
 coin.alt = '';
 reward.appendChild(coin);
 appendGoldNumber(reward, def.reward, 13);
@@ -4802,20 +4905,24 @@ sawStreak = undoState.sawStreak || 0;
 sheepSawStreak = undoState.sheepSawStreak || 0;
 urnaBuilt = undoState.urnaBuilt || 0;
 undoState = null;
-if (cost && !infiniteMoney()) coins = Math.max(0, coins - cost);
+if (cost && !coinsFree()) coins = Math.max(0, coins - cost);
 render(); saveGame();
 }
 
 function infiniteMoney() {
 return !!(purchases && purchases.infiniteMoney);
 }
+/* Test mode keeps coin purchases free even while the Stars «infinite money» item is still unbought. */
+function coinsFree() {
+return infiniteMoney() || isTestMode();
+}
 function canAfford(cost) {
-return infiniteMoney() || coins >= cost;
+return coinsFree() || coins >= cost;
 }
 function buyItem(item) {
 if (tutorial.active) { setStatus(); return; }
 if (!canAfford(item.price)) { setStatus(); return; }
-if (!infiniteMoney()) coins -= item.price;
+if (!coinsFree()) coins -= item.price;
 if (nextTile) bufferedNext = nextTile;
 nextTile = item.tile;
 unlockBookKey(item.tile);
@@ -4848,17 +4955,30 @@ const STARS_TEST_GRANT = false;
    clear_field_50   — game-over «Расчистить поле» 50⭐ (grant reserved; no board mechanic yet)
    jurist_bribe_29  — СИЗО «взятка» 29⭐, skip cooldown and grant a jurist piece
 */
+let starsBusyUntil = 0;
 function requestStarsPurchase(productId) {
+/* Double-tap guard: one Stars request per 600 ms (a real invoice would be a single native popup). */
+const nowMs = Date.now();
+if (nowMs < starsBusyUntil) return;
+starsBusyUntil = nowMs + 600;
+if (isTestMode() && productId) {
+/* Simulated payment: no invoice, same completion path as a real purchase. */
+showToast('Тест: покупка выполнена');
+completeStarsPurchase(productId);
+return;
+}
 showToast('Скоро: оплата звёздами');
-if ((STARS_TEST_GRANT || isTestMode()) && productId) completeStarsPurchase(productId);
+if (STARS_TEST_GRANT && productId) completeStarsPurchase(productId);
 }
 function completeStarsPurchase(productId) {
 if (!productId) return;
 if (productId === 'jurist_hire') {
+if (purchases && purchases.jurist && juristHired) { closeBloggerHelp(); return; }
 juristHired = true;
 saveConsults();
 markPurchase('jurist');
 paintBlogger();
+closeBloggerHelp();
 return;
 }
 if (productId === 'nanobox_699') {
@@ -4950,7 +5070,7 @@ if (charItem && charItem.statue) return;
 if (charQueue.some(function (it) { return it.statue; })) return;
 charQueue.push({
 key: 'statue-shop',
-img: 'img/popup_statue.png?v=66',
+img: 'img/popup_statue.png?v=67',
 side: 'left',
 sticky: true,
 statue: true
@@ -5022,7 +5142,7 @@ nickEl.className = 'rating-nick';
 nickEl.textContent = nick;
 const stats = document.createElement('div');
 stats.className = 'rating-stats';
-[['img/cup_1.png?v=66', bestScore], ['img/clock_1.png?v=66', bestMoves]].forEach(function (pair) {
+[['img/cup_1.png?v=67', bestScore], ['img/clock_1.png?v=67', bestMoves]].forEach(function (pair) {
 const span = document.createElement('span');
 const img = document.createElement('img');
 img.src = pair[0];
@@ -5257,41 +5377,41 @@ function stageRows(spec) {
 return spec.map(row => row.map(cell => (typeof cell === 'function' ? cell() : null)));
 }
 const TUT_STEPS = [
-{ key: 'welcome', mode: 'info', intro: true, art: 'img/tut_welcome_goat.png?v=66', side: 'left', text: 'Добро пожаловать в игру Демократия!' },
-{ key: 'task', mode: 'info', intro: true, art: 'img/tut_task_goat.png?v=66', side: 'left', text: 'Задача игрока — соединять одинаковые фигурки.' },
-{ key: 'drag', mode: 'action', success: 'merge2', art: 'img/tut_drag.png?v=66', side: 'right', expect: { r: 2, c: 2 }, text: 'Перетяни фигурку в свободную клетку.',
+{ key: 'welcome', mode: 'info', intro: true, art: 'img/tut_welcome_goat.png?v=67', side: 'left', text: 'Добро пожаловать в игру Демократия!' },
+{ key: 'task', mode: 'info', intro: true, art: 'img/tut_task_goat.png?v=67', side: 'left', text: 'Задача игрока — соединять одинаковые фигурки.' },
+{ key: 'drag', mode: 'action', success: 'merge2', art: 'img/tut_drag.png?v=67', side: 'right', expect: { r: 2, c: 2 }, text: 'Перетяни фигурку в свободную клетку.',
 enter() { stageTut(stageRows(TUT_DRAG), tutGrass()); },
 finger() { return ['#next-tile', '.cell[data-r="2"][data-c="2"]']; }
 },
-{ key: 'trap3', mode: 'action', success: 'trap', art: 'img/tut_trap_pioneers.png?v=66', side: 'left', expect: { r: 1, c: 3 }, text: 'Отлично! Теперь попробуй замкнуть трех пионеров.',
+{ key: 'trap3', mode: 'action', success: 'trap', art: 'img/tut_trap_pioneers.png?v=67', side: 'left', expect: { r: 1, c: 3 }, text: 'Отлично! Теперь попробуй замкнуть трех пионеров.',
 enter() { stageTut(stageRows(TUT_TRAP), tutPioneer()); },
 finger() { return ['#next-tile', '.cell[data-r="1"][data-c="3"]']; }
 },
-{ key: 'stuck', mode: 'action', success: 'trap', art: 'img/tut_pioneer_stuck.png?v=66', side: 'left', expect: { r: 0, c: 0 }, text: 'Если пионер путается под ногами — замкни его другой фигуркой!',
+{ key: 'stuck', mode: 'action', success: 'trap', art: 'img/tut_pioneer_stuck.png?v=67', side: 'left', expect: { r: 0, c: 0 }, text: 'Если пионер путается под ногами — замкни его другой фигуркой!',
 enter() { stageTut(stageRows(TUT_STUCK), tutGrass()); },
 finger() { return ['#next-tile', '.cell[data-r="0"][data-c="0"]']; }
 },
-{ key: 'juristTap', mode: 'action', success: 'juristTap', art: 'img/tut_use_jurist.png?v=66', side: 'left', expect: { juristBtn: true }, text: 'Используй Блогера, чтобы перемещать фигурки.',
+{ key: 'juristTap', mode: 'action', success: 'juristTap', art: 'img/tut_use_jurist.png?v=67', side: 'left', expect: { juristBtn: true }, text: 'Используй Блогера, чтобы перемещать фигурки.',
 enter() { stageTut(stageRows(TUT_BLOGGER), null); },
 arrow() { return ['.hit-jurist', '⬆', 'shop']; }
 },
-{ key: 'dragOff', mode: 'action', success: 'jurist', art: 'img/tut_drag_to_official.png?v=66', side: 'left', expect: { r: 1, c: 2 }, text: 'Перетяни его на Чиновника.',
+{ key: 'dragOff', mode: 'action', success: 'jurist', art: 'img/tut_drag_to_official.png?v=67', side: 'left', expect: { r: 1, c: 2 }, text: 'Перетяни его на Чиновника.',
 enter() { stageTut(stageRows(TUT_BLOGGER), tutJurist()); },
 finger() { return ['#next-tile', '.cell[data-r="1"][data-c="2"]']; }
 },
-{ key: 'placeOff', mode: 'action', success: 'place', art: 'img/tut_next_to_official.png?v=66', side: 'left', expect: { r: 1, c: 5 }, text: 'Поставь его рядом с другим Чиновником.',
+{ key: 'placeOff', mode: 'action', success: 'place', art: 'img/tut_next_to_official.png?v=67', side: 'left', expect: { r: 1, c: 5 }, text: 'Поставь его рядом с другим Чиновником.',
 enter() { stageTut(stageRows(TUT_PLACE), tutOfficial()); },
 finger() { return ['#next-tile', '.cell[data-r="1"][data-c="5"]']; }
 },
-{ key: 'shop', mode: 'action', success: 'shop', art: 'img/tut_shop.png?v=66', side: 'left', expect: { shop: true }, text: 'Покупай недостающие фигурки в магазинчике',
+{ key: 'shop', mode: 'action', success: 'shop', art: 'img/tut_shop.png?v=67', side: 'left', expect: { shop: true }, text: 'Покупай недостающие фигурки в магазинчике',
 enter() { stageTut(stageRows(TUT_SHOP), tutGrass()); },
 arrow() { return ['.hit-shop', '⬆', 'shop']; }
 },
-{ key: 'sack', mode: 'action', success: 'sack', art: 'img/tut_sack.png?v=66', side: 'left', expect: { r: 0, c: 5 }, text: 'С помощью мешка бабла можно легко соединить две одинаковые фигурки!',
+{ key: 'sack', mode: 'action', success: 'sack', art: 'img/tut_sack.png?v=67', side: 'left', expect: { r: 0, c: 5 }, text: 'С помощью мешка бабла можно легко соединить две одинаковые фигурки!',
 enter() { stageTut(stageRows(TUT_SHOP), tutSack()); },
 finger() { return ['#next-tile', '.cell[data-r="0"][data-c="5"]']; }
 },
-{ key: 'jail', mode: 'action', success: 'jail', art: 'img/tut_jail.png?v=66', side: 'left', expect: { jail: true }, text: 'Неподходящие фигурки можно временно отложить в тюрьму.',
+{ key: 'jail', mode: 'action', success: 'jail', art: 'img/tut_jail.png?v=67', side: 'left', expect: { jail: true }, text: 'Неподходящие фигурки можно временно отложить в тюрьму.',
 enter() { stageTut(stageRows(TUT_JAIL), tutGrass()); },
 finger() { return ['#next-tile', '#jail']; },
 arrow() { return ['#jail', '⬇', 'above']; }
@@ -5399,6 +5519,8 @@ pointArrow(document.querySelector(spec[0]), spec[1], spec[2]);
 
 function showStepArt(step) {
 if (!step || !step.art) return;
+const nxt = TUT_STEPS[tutorial.index + 1];
+if (nxt && nxt.art) prefetchCharImage(nxt.art);
 const info = step.mode === 'info';
 showCharacterPopup(step.key, step.art, step.side || 'left', {
 allowTutorial: true,
@@ -5429,6 +5551,7 @@ showStepArt(step);
 render();
 }
 function playIntroGoats() {
+prefetchIntroGoats();
 const steps = TUT_STEPS.filter(function (s) { return s.intro; });
 let i = 0;
 function next() {
@@ -5495,6 +5618,7 @@ saveGame();
 }
 
 function startTutorial() {
+prefetchIntroGoats();
 hideTitle();
 hideConstitutionOmon();
 charShown = {};
@@ -5970,16 +6094,22 @@ unlockBookKey(bufferedNext);
 loadBook();
 loadDaily();
 buildMoneyWindow();
+function purchaseStoreKey() {
+return isTestMode() ? TESTPURCHASE_KEY : PURCHASE_KEY;
+}
 function loadPurchases() {
+purchases.jurist = false;
+purchases.statue = false;
+purchases.infiniteMoney = false;
 try {
-const o = JSON.parse(localStorage.getItem(PURCHASE_KEY) || '{}');
+const o = JSON.parse(localStorage.getItem(purchaseStoreKey()) || '{}');
 purchases.jurist = !!(o && o.jurist);
 purchases.statue = !!(o && o.statue);
 purchases.infiniteMoney = !!(o && o.infiniteMoney);
 } catch (e) {}
 }
 function savePurchases() {
-try { localStorage.setItem(PURCHASE_KEY, JSON.stringify({ jurist: !!purchases.jurist, statue: !!purchases.statue, infiniteMoney: !!purchases.infiniteMoney })); } catch (e) {}
+try { localStorage.setItem(purchaseStoreKey(), JSON.stringify({ jurist: !!purchases.jurist, statue: !!purchases.statue, infiniteMoney: !!purchases.infiniteMoney })); } catch (e) {}
 }
 function markPurchase(id) {
 if (id !== 'jurist' && id !== 'statue' && id !== 'infiniteMoney') return;
@@ -5993,6 +6123,12 @@ const j = document.getElementById('stamp-jurist');
 const s = document.getElementById('stamp-statue');
 const m = document.getElementById('stamp-money');
 const price = document.getElementById('shop-statue-price');
+const cj = document.getElementById('cover-jurist');
+const cs = document.getElementById('cover-statue');
+const cm = document.getElementById('cover-money');
+if (cj) cj.classList.toggle('on', !!purchases.jurist);
+if (cs) cs.classList.toggle('on', !!purchases.statue);
+if (cm) cm.classList.toggle('on', !!purchases.infiniteMoney);
 if (j) j.classList.toggle('on', !!purchases.jurist);
 if (s) s.classList.toggle('on', !!purchases.statue);
 if (m) m.classList.toggle('on', !!purchases.infiniteMoney);
@@ -6070,7 +6206,7 @@ icon.appendChild(trimmedBookIcon(getTileImage(tile)));
 } else {
 const q = document.createElement('img');
 q.className = 'q-icon';
-q.src = 'img/question_mark.png?v=66';
+q.src = 'img/question_mark.png?v=67';
 q.alt = '?';
 icon.appendChild(q);
 }
@@ -6093,9 +6229,9 @@ body.appendChild(quote);
 if (item.cup != null || item.coin != null || item.saw != null) {
 const stats = document.createElement('div');
 stats.className = 'pb-stats';
-if (item.cup != null) stats.appendChild(bookStat('img/cup_trim.png?v=66', item.cup));
-if (item.coin != null) stats.appendChild(bookStat('img/coin_trim.png?v=66', item.coin));
-if (item.saw != null) stats.appendChild(bookStat('img/saw_trim.png?v=66', item.saw));
+if (item.cup != null) stats.appendChild(bookStat('img/cup_trim.png?v=67', item.cup));
+if (item.coin != null) stats.appendChild(bookStat('img/coin_trim.png?v=67', item.coin));
+if (item.saw != null) stats.appendChild(bookStat('img/saw_trim.png?v=67', item.saw));
 body.appendChild(stats);
 }
 }
@@ -6492,10 +6628,10 @@ btn.disabled = !ok;
 btn.classList.toggle('is-off', !ok);
 btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
 }
-const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=66';
-const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=66';
-const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=66';
-const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=66';
+const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=67';
+const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=67';
+const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=67';
+const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=67';
 const GO_LAYERS = {
   step1: {
     card: { src: GO_STEP1_CARD, left: 31.3291, top: 0, width: 68.6709, height: 46.875 },
@@ -6611,7 +6747,7 @@ plus.textContent = '+';
 el.appendChild(plus);
 appendGoldNumber(el, amount, 26);
 const coin = document.createElement('img');
-coin.src = 'img/coin_trim.png?v=66';
+coin.src = 'img/coin_trim.png?v=67';
 coin.alt = '';
 el.appendChild(coin);
 el.classList.add('show');
@@ -7012,7 +7148,7 @@ host.appendChild(el);
 mk('fig left-black', 'img/omon_1.png');
 mk('fig right-black', 'img/omon_1.png');
 mk('fig mid-green', 'img/omon_2.png');
-mk('bubble', 'img/bubble_drove.png?v=66');
+mk('bubble', 'img/bubble_drove.png?v=67');
 document.body.appendChild(host);
 }
 clearConstitutionOmonTimers();
@@ -7036,9 +7172,12 @@ let consultsLeft = 5;
 let juristHired = false;
 let cellarPage = 0;
 let cellarBackBound = false;
+function consultStoreKey() {
+return isTestMode() ? TESTCONSULT_KEY : CONSULT_KEY;
+}
 function loadConsults() {
 try {
-const raw = localStorage.getItem(CONSULT_KEY);
+const raw = localStorage.getItem(consultStoreKey());
 if (raw == null || raw === '') return { n: 5, hired: false };
 const text = String(raw).trim();
 if (text.charAt(0) === '{') {
@@ -7051,13 +7190,14 @@ return { n: isFinite(n) ? Math.max(0, n) : 5, hired: false };
 } catch (e) { return { n: 5, hired: false }; }
 }
 function saveConsults() {
-try { localStorage.setItem(CONSULT_KEY, JSON.stringify({ n: consultsLeft, hired: !!juristHired })); } catch (e) {}
+try { localStorage.setItem(consultStoreKey(), JSON.stringify({ n: consultsLeft, hired: !!juristHired })); } catch (e) {}
 }
-(function applyConsults() {
+function applyConsultsState() {
 const state = loadConsults();
 consultsLeft = state.n;
 juristHired = state.hired;
-})();
+}
+applyConsultsState();
 if (isTestMode()) applyTestModeUnlocks();
 
 function renderCellar() {
@@ -7242,6 +7382,7 @@ const bx2 = document.getElementById('blogger-x');
 if (bx2) bx2.addEventListener('click', closeBloggerHelp);
 const hire = document.getElementById('blogger-hire');
 if (hire) hire.addEventListener('click', function () {
+if ((purchases && purchases.jurist) || juristHired) { closeBloggerHelp(); return; }
 requestStarsPurchase('jurist_hire');
 });
 const blogger = document.getElementById('blogger-modal');
@@ -7277,7 +7418,13 @@ const add = (u) => {
 if (!u) return;
 const s = String(u).replace(/['"]/g, '').trim();
 if (!s || s.indexOf('data:') === 0) return;
-try { urls.add(new URL(s, location.href).href); } catch (e) {}
+try {
+const url = new URL(s, location.href);
+if (/\.(png|jpe?g|gif|webp)$/i.test(url.pathname) && !url.search && !/\/img\/loading\.jpg$/.test(url.pathname)) {
+url.search = '?v=67';
+}
+urls.add(url.href);
+} catch (e) {}
 };
 document.querySelectorAll('img[src]').forEach(img => add(img.getAttribute('src')));
 const styleText = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
@@ -7348,7 +7495,7 @@ while ((m = re.exec(styleText))) add(m[1]);
 'img/jail.png',
 'img/jurist_sizo.jpg',
 'img/loading.jpg',
-'img/boot_pct.png?v=66',
+'img/boot_pct.png?v=67',
 'img/mission_elections.png',
 'img/mission_forest.png',
 'img/mission_saw.png',
@@ -7602,7 +7749,7 @@ pct.appendChild(g);
 }
 const sign = document.createElement('img');
 sign.className = 'boot-pct-sign';
-sign.src = 'img/boot_pct.png?v=66';
+sign.src = 'img/boot_pct.png?v=67';
 sign.alt = '%';
 pct.appendChild(sign);
 }
