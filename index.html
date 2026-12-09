@@ -157,7 +157,7 @@ html, body { margin: 0; background: #6a7a72; }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=67') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=68') center / 100% 100% no-repeat;
 }
 .money-tile {
   position: absolute;
@@ -378,7 +378,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
   --ui-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)) + var(--tg-content-safe-area-inset-bottom, 0px));
   --ui-left: calc(max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)) + var(--tg-content-safe-area-inset-left, 0px));
 }
-#app { --forest-lift: max(0px, calc(var(--ui-top) - 100cqw * 137 / 877)); width: 100%; max-width: 480px; height: 100vh; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=67') center top / cover no-repeat; container-type: inline-size; padding-top: 0; padding-right: var(--ui-right); padding-bottom: 0; padding-left: var(--ui-left); }
+#app { --forest-lift: max(0px, calc(var(--ui-top) - 100cqw * 137 / 877)); width: 100%; max-width: 480px; height: 100vh; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=68') center top / cover no-repeat; container-type: inline-size; padding-top: 0; padding-right: var(--ui-right); padding-bottom: 0; padding-left: var(--ui-left); }
 
 #board { contain: layout paint; transform: translateZ(0); }
 .bottom-panel { transform: translateZ(0); }
@@ -386,7 +386,7 @@ body { background: #7e6829; color: #fff; font-family: sans-serif; display: flex;
 /* ВЕРХ. Один лес img/forest_full.jpg на весь #app (cover, верх по центру, затемнение). Полоса над HUD прозрачная — сквозь неё виден тот же фон, без шва с низом. Под ней img/hud_top.png. Дорога под панелью целиком. */
 .top-panel { position: relative; z-index: 2; width: 100%; flex-shrink: 0; margin-top: var(--forest-lift); display: flex; flex-direction: column; }
 .top-forest { position: absolute; left: 0; right: 0; top: calc(-1 * var(--forest-lift)); height: calc(100cqw * 137 / 877 + var(--forest-lift)); background: none; pointer-events: none; }
-.top-hud { position: relative; width: 100%; margin-top: calc(100cqw * 137 / 877); aspect-ratio: 2400 / 470; flex-shrink: 0; background: #4f3b18 url('img/hud_top.png?v=67') center / 100% 100% no-repeat; z-index: 1; }
+.top-hud { position: relative; width: 100%; margin-top: calc(100cqw * 137 / 877); aspect-ratio: 2400 / 470; flex-shrink: 0; background: #4f3b18 url('img/hud_top.png?v=68') center / 100% 100% no-repeat; z-index: 1; }
 .top-road { width: 100%; aspect-ratio: 877 / 118; flex-shrink: 0; background: #557a32 url('img/ui_top_road.png') center / 100% 100% no-repeat; pointer-events: none; }
 /* Счётчики стоят сразу справа от иконки на картинке и не заходят в соседнюю секцию. */
 .val-box { position: absolute; top: 11%; height: 30%; display: flex; align-items: center; justify-content: flex-start; pointer-events: none; overflow: visible; }
@@ -570,7 +570,7 @@ body.test-mode #test-reset-btn:active { background: rgba(80, 56, 8, 0.9); }
   aspect-ratio: 570 / 1438;
 }
 .shop-window {
-  background: #d7d8ae url('img/shop_bg.png?v=67') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/shop_bg.png?v=68') center / 100% 100% no-repeat;
   border-radius: calc(50vw * 20 / 570);
   box-shadow: 0 16px 40px rgba(0,0,0,0.45);
   overflow: hidden;
@@ -578,7 +578,7 @@ body.test-mode #test-reset-btn:active { background: rgba(80, 56, 8, 0.9); }
 .money-window {
   display: none;
   aspect-ratio: 785 / 2000;
-  background: #d7d8ae url('img/money10_bg.png?v=67') center / 100% 100% no-repeat;
+  background: #d7d8ae url('img/money10_bg.png?v=68') center / 100% 100% no-repeat;
 }
 #shop-modal.money-open > .shop-window:not(.money-window) { visibility: hidden; }
 #shop-modal.money-open > .money-window { display: block; }
@@ -677,9 +677,9 @@ body.test-mode #test-reset-btn:active { background: rgba(80, 56, 8, 0.9); }
 #pause-modal .pause-top { height: calc(78vw * var(--pause-scale) * 430 / 902); flex-basis: auto; }
 #pause-modal .pause-bot { height: calc(78vw * var(--pause-scale) * 390 / 902); flex-basis: auto; }
 .pause-top, .pause-mid, .pause-bot { position: relative; width: 100%; background-repeat: no-repeat; }
-.pause-top { flex: 0 0 auto; height: calc(100% * 430 / 902 * 570 / 1438); background-image: url('img/pause_top.png?v=67'); background-size: 100% 100%; }
-.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=67'); background-size: 100% 100%; }
-.pause-mid { flex: 1 1 auto; min-height: 0; background-image: url('img/pause_mid.png?v=67'); background-size: 100% 100%; }
+.pause-top { flex: 0 0 auto; height: calc(100% * 430 / 902 * 570 / 1438); background-image: url('img/pause_top.png?v=68'); background-size: 100% 100%; }
+.pause-bot { flex: 0 0 auto; height: calc(100% * 390 / 902 * 570 / 1438); background-image: url('img/pause_bot.png?v=68'); background-size: 100% 100%; }
+.pause-mid { flex: 1 1 auto; min-height: 0; background-image: url('img/pause_mid.png?v=68'); background-size: 100% 100%; }
 .pause-undo { left: 6.76%; top: 47.22%; width: 18.74%; height: 42.79%; }
 .pause-list { left: 29.82%; top: 47.22%; width: 18.74%; height: 42.79%; }
 .pause-restart { left: 52.66%; top: 47.22%; width: 18.63%; height: 42.79%; }
@@ -931,7 +931,7 @@ cursor: pointer;
 }
 #test-mode-dot.on { display: block; }
 #title-screen { position: fixed; inset: 0; height: var(--tg-viewport-height, auto); z-index: 2400; overflow: hidden; background: #1a140c; container-type: size; container-name: title; }
-#title-art { position: absolute; z-index: 1; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 1008 / 1792)); height: max(100cqh, calc(100cqw * 1792 / 1008)); transform: translate(-50%, -50%); background: #1a140c url('img/title_bg.jpg?v=67') center / 100% 100% no-repeat; pointer-events: none; }
+#title-art { position: absolute; z-index: 1; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 1008 / 1792)); height: max(100cqh, calc(100cqw * 1792 / 1008)); transform: translate(-50%, -50%); background: #1a140c url('img/title_bg.jpg?v=68') center / 100% 100% no-repeat; pointer-events: none; }
 #title-art > * { pointer-events: auto; }
 #title-screen.hidden { display: none; }
 /* Gear / trophy sit on the title screen (not the cover-fitted art) so they stay
@@ -980,7 +980,7 @@ cursor: pointer;
   box-sizing: border-box;
 }
 #hint-gallery.open { display: flex; }
-.book-forest { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=67') center top / cover no-repeat; }
+.book-forest { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #3e5c22 url('img/forest_full.jpg?v=68') center top / cover no-repeat; }
 .book-header { position: relative; z-index: 2; flex: 0 0 auto; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
 #hint-viewport { position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; overflow: hidden; }
 #hint-track { height: 100%; display: flex; width: max-content; transition: transform 0.28s ease; will-change: transform; }
@@ -1092,7 +1092,7 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=67');
+  border-image-source: url('img/hire_btn_frame2x.png?v=68');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
@@ -1132,7 +1132,7 @@ cursor: pointer;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #5d9a2c url('img/forest_full.jpg?v=67') center top / cover no-repeat;
+  background: linear-gradient(rgba(8, 14, 4, 0.30), rgba(8, 14, 4, 0.30)) center top / cover no-repeat, #5d9a2c url('img/forest_full.jpg?v=68') center top / cover no-repeat;
 }
 .rating-head { position: relative; z-index: 2; flex: 0 0 auto; height: 36px; margin-bottom: 6px; }
 #rating-close {
@@ -1258,7 +1258,7 @@ cursor: pointer;
 #rules-modal { z-index: 5600; }
 .rules-scroll { flex: 1; overflow-y: auto; padding-right: 4px; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .rules-scroll p { color: #fff6e4; font-weight: 700; font-size: 15px; line-height: 1.4; margin: 0 0 12px; }
-#cellar { position: fixed; inset: 0; z-index: 5300; display: none; background: #77552c url('img/cellar_wood.jpg?v=67') center / 28px auto repeat; touch-action: none; }
+#cellar { position: fixed; inset: 0; z-index: 5300; display: none; background: #77552c url('img/cellar_wood.jpg?v=68') center / 28px auto repeat; touch-action: none; }
 #cellar.open { display: block; }
 #cellar-fit { position: absolute; left: 0; right: 0; top: var(--ui-top); bottom: 0; display: flex; align-items: flex-start; justify-content: center; }
 #cellar-stage { position: relative; width: min(100%, calc((100dvh - var(--ui-top)) * 944 / 1728)); aspect-ratio: 944 / 1728; container-type: size; }
@@ -1469,7 +1469,7 @@ cursor: pointer;
   border-style: solid;
   border-color: transparent;
   border-width: 9.2px 12.2px;
-  border-image-source: url('img/hire_btn_frame2x.png?v=67');
+  border-image-source: url('img/hire_btn_frame2x.png?v=68');
   border-image-slice: 44 52 44 52 fill;
   border-image-repeat: stretch;
 }
@@ -1582,17 +1582,17 @@ cursor: pointer;
 <div class="bottom-art">
 <div class="jail-block" id="jail" onclick="takeFromJail()">
 <div class="content" id="jail-content"></div>
-<img loading="lazy" class="tray-frame" src="img/jail.png?v=67" alt="">
+<img loading="lazy" class="tray-frame" src="img/jail.png?v=68" alt="">
 </div>
 <div class="next-block" id="next-tile">
 <div class="tray-fill"></div>
 <div class="content" id="next-content"></div>
-<img loading="lazy" class="tray-frame" src="img/next.png?v=67" alt="">
+<img loading="lazy" class="tray-frame" src="img/next.png?v=68" alt="">
 </div>
 <div class="hint-block" onclick="openHintGallery()" aria-label="Нажми меня">
 <div class="tray-fill"></div>
 <div id="hint-recipe"></div>
-<img loading="lazy" class="tray-frame" src="img/hint.png?v=67" alt="">
+<img loading="lazy" class="tray-frame" src="img/hint.png?v=68" alt="">
 </div>
 </div>
 </div>
@@ -1600,10 +1600,10 @@ cursor: pointer;
 <div id="title-screen" class="hidden">
 <img id="title-wordmark" src="img/title.png" alt="Демократия">
 <div id="title-art">
-<button type="button" id="title-play" onclick="onPlay()" aria-label="Играть"><img src="img/play.png?v=67" alt=""></button>
+<button type="button" id="title-play" onclick="onPlay()" aria-label="Играть"><img src="img/play.png?v=68" alt=""></button>
 </div>
-<button type="button" id="title-gear" class="title-hot" onclick="toggleSfx(event)" aria-label="Звук"><img src="img/title_gear.png?v=67" alt=""><span class="sfx-slash" aria-hidden="true"></span></button>
-<button type="button" id="title-trophy" class="title-hot" onclick="openCellar()" aria-label="Погреб славы"><img src="img/title_trophy.png?v=67" alt=""></button>
+<button type="button" id="title-gear" class="title-hot" onclick="toggleSfx(event)" aria-label="Звук"><img src="img/title_gear.png?v=68" alt=""><span class="sfx-slash" aria-hidden="true"></span></button>
+<button type="button" id="title-trophy" class="title-hot" onclick="openCellar()" aria-label="Погреб славы"><img src="img/title_trophy.png?v=68" alt=""></button>
 </div>
 <div id="tutorial"</div>
 <div id="tutorial" aria-live="polite">
@@ -1635,16 +1635,16 @@ cursor: pointer;
 <button type="button" class="shop-hitbox slot-5" onclick="buyItem({ name: 'Пила', price: 3000, tile: { kind: 'tool', tool: 'saw' } })" aria-label="Пила 3000"></button>
 <button type="button" class="shop-hitbox slot-6" onclick="buyItem({ name: 'Мешок', price: 4500, tile: { kind: 'tool', tool: 'sack' } })" aria-label="Мешок 4500"></button>
 <button type="button" class="shop-hitbox slot-7" onclick="openBloggerHelp()" aria-label="Блогер"></button>
-<img loading="lazy" id="cover-jurist" class="shop-cover for-jurist" src="img/shop_cover_jurist.png?v=67" alt="" draggable="false">
-<img loading="lazy" id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=67" alt="">
+<img loading="lazy" id="cover-jurist" class="shop-cover for-jurist" src="img/shop_cover_jurist.png?v=68" alt="" draggable="false">
+<img loading="lazy" id="stamp-jurist" class="shop-paid for-jurist" src="img/paid_trim.png?v=68" alt="">
 <button type="button" class="shop-hitbox slot-8" onclick="buyNanoboxStars()" aria-label="Нанокоробка 699"></button>
 <button type="button" class="shop-hitbox slot-9" onclick="openStatuePopup()" aria-label="Защита от ОМОНовцев 399"></button>
-<img loading="lazy" id="shop-statue-price" src="img/shop_statue_399.png?v=67" alt="399" draggable="false">
-<img loading="lazy" id="cover-statue" class="shop-cover for-statue" src="img/shop_cover_statue.png?v=67" alt="" draggable="false">
-<img loading="lazy" id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=67" alt="">
+<img loading="lazy" id="shop-statue-price" src="img/shop_statue_399.png?v=68" alt="399" draggable="false">
+<img loading="lazy" id="cover-statue" class="shop-cover for-statue" src="img/shop_cover_statue.png?v=68" alt="" draggable="false">
+<img loading="lazy" id="stamp-statue" class="shop-paid for-statue" src="img/paid_trim.png?v=68" alt="">
 <button type="button" class="shop-hitbox slot-10" onclick="openMoneyPacks()" aria-label="Нужны деньги"></button>
-<img loading="lazy" id="cover-money" class="shop-cover for-money" src="img/shop_cover_money.png?v=67" alt="" draggable="false">
-<img loading="lazy" id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=67" alt="">
+<img loading="lazy" id="cover-money" class="shop-cover for-money" src="img/shop_cover_money.png?v=68" alt="" draggable="false">
+<img loading="lazy" id="stamp-money" class="shop-paid for-money" src="img/paid_trim.png?v=68" alt="">
 </div>
 <div class="shop-window money-window" id="money-window" role="dialog" aria-label="Нужны деньги">
 <button type="button" class="shop-hitbox" id="money-x" aria-label="Закрыть"></button>
@@ -1728,8 +1728,8 @@ cursor: pointer;
 <div class="modal" id="newgame-modal" role="dialog" aria-label="Новая игра">
 <div id="ng-new">
 <div id="ng-new-wrap">
-<img loading="lazy" id="ng-card" src="img/newgame_card.png?v=67" alt="">
-<img loading="lazy" id="ng-girl" src="img/newgame_girl.png?v=67" alt="">
+<img loading="lazy" id="ng-card" src="img/newgame_card.png?v=68" alt="">
+<img loading="lazy" id="ng-girl" src="img/newgame_girl.png?v=68" alt="">
 <button type="button" class="go-opt" id="ng-yes" onclick="confirmNewGameYes()"><span>Да</span></button>
 <button type="button" class="go-opt" id="ng-no" onclick="confirmNewGameNo()"><span>Нет</span></button>
 </div>
@@ -1739,15 +1739,15 @@ cursor: pointer;
 <div class="modal" id="gameover-modal">
 <div id="go-new">
 <div id="go-new-wrap">
-<img loading="lazy" id="go-card" src="img/gameover_step1_card.png?v=67" alt="">
-<img loading="lazy" id="go-girl" src="img/gameover_step1_girl.png?v=67" alt="">
+<img loading="lazy" id="go-card" src="img/gameover_step1_card.png?v=68" alt="">
+<img loading="lazy" id="go-girl" src="img/gameover_step1_girl.png?v=68" alt="">
 <button type="button" class="go-opt undo" id="go-undo" onclick="undoFromGameOver()">
 <span>Ход назад</span>
-<span class="price"><img loading="lazy" src="img/coin_trim.png?v=67" alt=""><img loading="lazy" src="img/stars_badge_1500go.png?v=67" alt="1500"></span>
+<span class="price"><img loading="lazy" src="img/coin_trim.png?v=68" alt=""><img loading="lazy" src="img/stars_badge_1500go.png?v=68" alt="1500"></span>
 </button>
 <button type="button" class="go-opt clear" id="go-clear" onclick="buyClearFieldStars()">
 <span>Расчистить поле</span>
-<span class="price"><img loading="lazy" src="img/stars_badge_50go.png?v=67" alt="50"></span>
+<span class="price"><img loading="lazy" src="img/stars_badge_50go.png?v=68" alt="50"></span>
 </button>
 <button type="button" class="go-opt menu" onclick="restartAfterOver()"><span>Главное меню</span></button>
 </div>
@@ -1756,7 +1756,7 @@ cursor: pointer;
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="cellar" aria-hidden="true">
 <div id="cellar-fit"><div id="cellar-stage">
-<img loading="lazy" id="cellar-bg" src="img/cellar_bg.jpg?v=67" alt="">
+<img loading="lazy" id="cellar-bg" src="img/cellar_bg.jpg?v=68" alt="">
 <div id="cellar-slots"></div>
 </div></div>
 <button type="button" id="cellar-x" aria-label="Закрыть"></button>
@@ -1764,7 +1764,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="blogger-modal" role="dialog" aria-label="Помощь блогера">
 <div class="art-panel" id="blogger-panel">
-<img loading="lazy" src="img/blogger_help.png?v=67" alt="">
+<img loading="lazy" src="img/blogger_help.png?v=68" alt="">
 <div class="art-num" id="blogger-count"></div>
 <button type="button" class="art-hit" id="blogger-use" aria-label="Использовать"></button>
 <button type="button" class="art-hit" id="blogger-cancel" aria-label="Отмена"></button>
@@ -1774,7 +1774,7 @@ cursor: pointer;
 </div>
 <div class="art-modal" id="sizo-modal" role="dialog" aria-label="Юрист в СИЗО">
 <div class="art-panel" id="sizo-panel">
-<img loading="lazy" src="img/jurist_sizo.jpg?v=67" alt="">
+<img loading="lazy" src="img/jurist_sizo.jpg?v=68" alt="">
 <div class="art-num" id="sizo-count"></div>
 <button type="button" class="art-hit" id="sizo-think" aria-label="Подумать"></button>
 <button type="button" class="art-hit" id="sizo-bribe" aria-label="Взятка"></button>
@@ -1789,7 +1789,7 @@ cursor: pointer;
 </div>
 <div id="char-pop" data-side="left" aria-hidden="true">
 <img id="char-pop-img" alt="" draggable="false" decoding="async">
-<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img loading="lazy" src="img/stars_badge_399.png?v=67" alt="399"></span></button>
+<button type="button" id="char-pop-buy" aria-label="Купить за 399 звёзд"><span>КУПИТЬ</span><span class="price"><img loading="lazy" src="img/stars_badge_399.png?v=68" alt="399"></span></button>
 </div>
 
 <div id="hint-gallery" aria-hidden="true">
@@ -1880,16 +1880,16 @@ const LIVE_HINT_PREVIEW = false;
 const TG_CHANNEL_URL = '';
 const DAILY_KEY = 'pasha_daily_v1';
 const MONEY_PACKS = [
-  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=67', amt: 'img/money_amt_4500.png?v=67', label: '4 500' },
-  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=67', amt: 'img/money_amt_8000.png?v=67', label: '8 000' },
-  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=67', amt: 'img/money_amt_18000.png?v=67', label: '18 000' },
-  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=67', amt: 'img/money_amt_33500.png?v=67', label: '33 500' },
-  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=67', amt: 'img/money_amt_52000.png?v=67', label: '52 000' },
-  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=67', amt: 'img/money_amt_120000.png?v=67', label: '120 000' },
-  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=67', amt: 'img/money_amt_235000.png?v=67', label: '235 000' },
-  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=67', amt: 'img/money_amt_455000.png?v=67', label: '455 000' },
-  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=67', amt: 'img/money_amt_900000.png?v=67', label: '900 000' },
-  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=67', amt: 'img/money_amt_inf.png?v=67', label: '∞', inf: true }
+  { kind: '4500', coins: 4500, stars: 50, art: 'img/money_pile_01.png?v=68', amt: 'img/money_amt_4500.png?v=68', label: '4 500' },
+  { kind: '8000', coins: 8000, stars: 75, art: 'img/money_pile_02.png?v=68', amt: 'img/money_amt_8000.png?v=68', label: '8 000' },
+  { kind: '18000', coins: 18000, stars: 149, art: 'img/money_pile_03.png?v=68', amt: 'img/money_amt_18000.png?v=68', label: '18 000' },
+  { kind: '33500', coins: 33500, stars: 249, art: 'img/money_pile_04.png?v=68', amt: 'img/money_amt_33500.png?v=68', label: '33 500' },
+  { kind: '52000', coins: 52000, stars: 349, art: 'img/money_pile_05.png?v=68', amt: 'img/money_amt_52000.png?v=68', label: '52 000' },
+  { kind: '120000', coins: 120000, stars: 749, art: 'img/money_pile_06.png?v=68', amt: 'img/money_amt_120000.png?v=68', label: '120 000' },
+  { kind: '235000', coins: 235000, stars: 1299, art: 'img/money_pile_07.png?v=68', amt: 'img/money_amt_235000.png?v=68', label: '235 000' },
+  { kind: '455000', coins: 455000, stars: 2299, art: 'img/bear_5.png?v=68', amt: 'img/money_amt_455000.png?v=68', label: '455 000' },
+  { kind: '900000', coins: 900000, stars: 3999, art: 'img/bear_6.png?v=68', amt: 'img/money_amt_900000.png?v=68', label: '900 000' },
+  { kind: 'inf', coins: 0, stars: 9999, art: 'img/bear_18.png?v=68', amt: 'img/money_amt_inf.png?v=68', label: '∞', inf: true }
 ];
 const MONEY_TILE_BOX = [
   { left: 5.48, top: 8.35, width: 41.78, height: 16.80 },
@@ -1926,7 +1926,7 @@ function buildMoneyWindow() {
     const amtRow = document.createElement('div');
     amtRow.className = 'money-tile-amt';
     const coin = document.createElement('img');
-    coin.src = 'img/coin_trim.png?v=67';
+    coin.src = 'img/coin_trim.png?v=68';
     coin.alt = '';
     coin.draggable = false;
     const amt = document.createElement('img');
@@ -1937,7 +1937,7 @@ function buildMoneyWindow() {
     amtRow.appendChild(amt);
     const badge = document.createElement('img');
     badge.className = 'money-tile-badge';
-    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=67';
+    badge.src = 'img/stars_badge_' + pack.stars + '.png?v=68';
     badge.alt = String(pack.stars);
     badge.draggable = false;
     btn.appendChild(art);
@@ -2241,12 +2241,29 @@ const PIECE_LAYOUT = {
   'img/pasha_01.png': { scale: 0.85 },
   'img/pasha_04.png': { scale: 0.9 },
   'img/pasha_07.png': { scale: 1.2, drop: 0.05 },
+  'img/bear_1.png': { drop: 0.083 },
+  'img/bear_3.png': { scale: 1.12, drop: 0.028 },
   'img/bear_8.png': { scale: 1.2, z: 4 },
   'img/bear_9.png': { scale: 1.21, floor: true, lift: 0.05, z: 4 },
   'img/bear_10.png': { scale: 1.5, floor: true, z: 4, inside: true },
   'img/bear_13.png': { scale: 1.375, floor: true, lift: 0.05, z: 4 },
   'img/bear_14.png': { scale: 1.2, floor: true, z: 4 },
-  'img/bear_17.png': { scale: 1.32, floor: true, lift: 0.05, z: 4 }
+  'img/bear_17.png': { scale: 1.32, floor: true, lift: 0.05, z: 4 },
+  /* Batch 38: final rocket (chain 18), TV tower (19), tree (20) and the following main-chain
+     pieces 21-27 render 25% larger; the men in black (25) 10%. The USSR emblem (28) keeps its
+     original size. Render-time only; the asset files are unchanged.
+     Bear care 1 is lowered to the baseline of the silver-coin official (care 2); the gold-coin
+     minister at the desk (care 3) is 12% larger. */
+  'img/pasha_18.png': { scale: 1.25 },
+  'img/pasha_19.png': { scale: 1.25 },
+  'img/pasha_20.png': { scale: 1.25 },
+  'img/pasha_21.png': { scale: 1.25 },
+  'img/pasha_22.png': { scale: 1.25 },
+  'img/pasha_23.png': { scale: 1.25 },
+  'img/pasha_24.png': { scale: 1.25 },
+  'img/pasha_25.png': { scale: 1.1 },
+  'img/pasha_26.png': { scale: 1.25 },
+  'img/pasha_27.png': { scale: 1.25 }
 };
 const CARE = ['🐻','🪙','🥇','🏛️','📜','💰','🏦','👑','🌍','🚀','🦁','🐯','🐘','🐳','🦅','🦉','🦄','🐉','👽','🛸'];
 const INCOME = ['💻','📺','🏦','🏢','🥚'];
@@ -2592,15 +2609,15 @@ return !!(tile && tile.kind === 'chain' && tile.level === 3);
 function getTileImage(tile) {
 if (!tile) return null;
 if (tile.kind === 'chain') {
-if (tile.level === 2) return 'img/sheep-src.png?v=67';
-if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=67';
+if (tile.level === 2) return 'img/sheep-src.png?v=68';
+if (tile.level === 3) return voterChannel ? 'img/pasha_03.png' : 'img/voter-grandpa.png?v=68';
 return `img/pasha_${tile.level < 10 ? '0'+tile.level : tile.level}.png`;
 }
 if (tile.kind === 'care') return `img/bear_${tile.level}.png`;
 if (tile.kind === 'income') return `img/income_${tile.level}.png`;
 if (tile.kind === 'omon') return tile.level === 1 ? 'img/omon_1.png' : 'img/omon_2.png';
 if (tile.kind === 'pioneer') return 'img/Pioner_1.png';
-if (tile.kind === 'statue') return 'img/statue.png?v=67';
+if (tile.kind === 'statue') return 'img/statue.png?v=68';
 if (tile.kind === 'tool') return `img/tool_${tile.tool}.png`;
 return null;
 }
@@ -2914,7 +2931,7 @@ if (empty) {
 layoutJurist();
 return;
 }
-const next = bound ? 'img/tool_jurist_bound.png?v=67' : 'img/tool_jurist.png';
+const next = bound ? 'img/tool_jurist_bound.png?v=68' : 'img/tool_jurist.png';
 if (img.getAttribute('src') !== next) img.setAttribute('src', next);
 img.style.visibility = '';
 const span = Math.max(1, juristCooldownSpan());
@@ -2942,52 +2959,52 @@ sfx('juristFree');
    Люди в чёрном — chain 25 (трое chain 24). Дальше по цепочке: 26, 27, 28. */
 let discoverMuted = false;
 const EXTRA_FIRST_BUBBLES = {
-  'chain_1': { key: 'chain_1', img: 'img/popup_chain_1.png?v=67', side: 'left' },
-  'chain_3': { key: 'chain_3', img: 'img/popup_chain_3.png?v=67', side: 'left' },
-  'chain_4': { key: 'chain_4', img: 'img/popup_chain_4.png?v=67', side: 'right' },
-  'chain_7': { key: 'chain_7', img: 'img/popup_chain_7.png?v=67', side: 'right' },
-  'chain_8': { key: 'chain_8', img: 'img/popup_chain_8.png?v=67', side: 'left' },
-  'chain_10': { key: 'chain_10', img: 'img/popup_chain_10.png?v=67', side: 'left' },
-  'chain_11': { key: 'chain_11', img: 'img/popup_chain_11.png?v=67', side: 'right' },
-  'chain_12': { key: 'chain_12', img: 'img/popup_chain_12.png?v=67', side: 'left' },
-  'chain_13': { key: 'chain_13', img: 'img/popup_chain_13.png?v=67', side: 'right' },
-  'chain_14': { key: 'chain_14', img: 'img/popup_chain_14.png?v=67', side: 'left' },
-  'chain_16': { key: 'chain_16', img: 'img/popup_chain_16.png?v=67', side: 'right' },
-  'chain_17': { key: 'chain_17', img: 'img/popup_chain_17.png?v=67', side: 'left' },
-  'chain_18': { key: 'chain_18', img: 'img/popup_chain_18.png?v=67', side: 'right' },
-  'chain_19': { key: 'chain_19', img: 'img/popup_chain_19.png?v=67', side: 'left' },
-  'chain_20': { key: 'chain_20', img: 'img/popup_chain_20.png?v=67', side: 'right' },
-  'chain_21': { key: 'chain_21', img: 'img/popup_chain_21.png?v=67', side: 'left' },
-  'chain_22': { key: 'chain_22', img: 'img/popup_chain_22.png?v=67', side: 'right' },
-  'chain_23': { key: 'chain_23', img: 'img/popup_chain_23.png?v=67', side: 'left' },
-  'chain_24': { key: 'chain_24', img: 'img/popup_chain_24.png?v=67', side: 'right' },
-  'care_1': { key: 'care_1', img: 'img/popup_care_1.png?v=67', side: 'left' },
-  'care_6': { key: 'care_6', img: 'img/popup_care_6.png?v=67', side: 'right' },
-  'care_7': { key: 'care_7', img: 'img/popup_care_7.png?v=67', side: 'left' },
-  'care_8': { key: 'care_8', img: 'img/popup_care_8.png?v=67', side: 'right' },
-  'care_9': { key: 'care_9', img: 'img/popup_care_9.png?v=67', side: 'left' },
-  'care_10': { key: 'care_10', img: 'img/popup_care_10.png?v=67', side: 'right' },
-  'care_11': { key: 'care_11', img: 'img/popup_care_11.png?v=67', side: 'left' },
-  'care_12': { key: 'care_12', img: 'img/popup_care_12.png?v=67', side: 'right' },
-  'care_13': { key: 'care_13', img: 'img/popup_care_13.png?v=67', side: 'left' },
-  'care_14': { key: 'care_14', img: 'img/popup_care_14.png?v=67', side: 'right' },
-  'care_15': { key: 'care_15', img: 'img/popup_care_15.png?v=67', side: 'left' },
-  'care_16': { key: 'care_16', img: 'img/popup_care_16.png?v=67', side: 'right' },
-  'care_17': { key: 'care_17', img: 'img/popup_care_17.png?v=67', side: 'left' },
-  'care_18': { key: 'care_18', img: 'img/popup_care_18.png?v=67', side: 'right' },
-  'care_19': { key: 'care_19', img: 'img/popup_care_19.png?v=67', side: 'left' },
-  'care_20': { key: 'care_20', img: 'img/popup_care_20.png?v=67', side: 'right' },
-  'income_1': { key: 'income_1', img: 'img/popup_income_1.png?v=67', side: 'left' },
-  'income_3': { key: 'income_3', img: 'img/popup_income_3.png?v=67', side: 'right' },
-  'income_4': { key: 'income_4', img: 'img/popup_income_4.png?v=67', side: 'left' },
-  'income_5': { key: 'income_5', img: 'img/popup_income_5.png?v=67', side: 'right' },
-  'omon_1': { key: 'omon_1', img: 'img/popup_omon_1.png?v=67', side: 'right' },
-  'omon_2': { key: 'omon_2', img: 'img/popup_omon_2.png?v=67', side: 'left' },
-  'pioneer': { key: 'pioneer', img: 'img/popup_pioneer.png?v=67', side: 'left' },
-  'tool_jurist': { key: 'tool_jurist', img: 'img/popup_tool_jurist.png?v=67', side: 'right' },
-  'tool_saw': { key: 'tool_saw', img: 'img/popup_tool_saw.png?v=67', side: 'left' },
-  'tool_sack': { key: 'tool_sack', img: 'img/popup_tool_sack.png?v=67', side: 'right' },
-  'tool_nanobox': { key: 'tool_nanobox', img: 'img/popup_tool_nanobox.png?v=67', side: 'left' }
+  'chain_1': { key: 'chain_1', img: 'img/popup_chain_1.png?v=68', side: 'left' },
+  'chain_3': { key: 'chain_3', img: 'img/popup_chain_3.png?v=68', side: 'left' },
+  'chain_4': { key: 'chain_4', img: 'img/popup_chain_4.png?v=68', side: 'right' },
+  'chain_7': { key: 'chain_7', img: 'img/popup_chain_7.png?v=68', side: 'right' },
+  'chain_8': { key: 'chain_8', img: 'img/popup_chain_8.png?v=68', side: 'left' },
+  'chain_10': { key: 'chain_10', img: 'img/popup_chain_10.png?v=68', side: 'left' },
+  'chain_11': { key: 'chain_11', img: 'img/popup_chain_11.png?v=68', side: 'right' },
+  'chain_12': { key: 'chain_12', img: 'img/popup_chain_12.png?v=68', side: 'left' },
+  'chain_13': { key: 'chain_13', img: 'img/popup_chain_13.png?v=68', side: 'right' },
+  'chain_14': { key: 'chain_14', img: 'img/popup_chain_14.png?v=68', side: 'left' },
+  'chain_16': { key: 'chain_16', img: 'img/popup_chain_16.png?v=68', side: 'right' },
+  'chain_17': { key: 'chain_17', img: 'img/popup_chain_17.png?v=68', side: 'left' },
+  'chain_18': { key: 'chain_18', img: 'img/popup_chain_18.png?v=68', side: 'right' },
+  'chain_19': { key: 'chain_19', img: 'img/popup_chain_19.png?v=68', side: 'left' },
+  'chain_20': { key: 'chain_20', img: 'img/popup_chain_20.png?v=68', side: 'right' },
+  'chain_21': { key: 'chain_21', img: 'img/popup_chain_21.png?v=68', side: 'left' },
+  'chain_22': { key: 'chain_22', img: 'img/popup_chain_22.png?v=68', side: 'right' },
+  'chain_23': { key: 'chain_23', img: 'img/popup_chain_23.png?v=68', side: 'left' },
+  'chain_24': { key: 'chain_24', img: 'img/popup_chain_24.png?v=68', side: 'right' },
+  'care_1': { key: 'care_1', img: 'img/popup_care_1.png?v=68', side: 'left' },
+  'care_6': { key: 'care_6', img: 'img/popup_care_6.png?v=68', side: 'right' },
+  'care_7': { key: 'care_7', img: 'img/popup_care_7.png?v=68', side: 'left' },
+  'care_8': { key: 'care_8', img: 'img/popup_care_8.png?v=68', side: 'right' },
+  'care_9': { key: 'care_9', img: 'img/popup_care_9.png?v=68', side: 'left' },
+  'care_10': { key: 'care_10', img: 'img/popup_care_10.png?v=68', side: 'right' },
+  'care_11': { key: 'care_11', img: 'img/popup_care_11.png?v=68', side: 'left' },
+  'care_12': { key: 'care_12', img: 'img/popup_care_12.png?v=68', side: 'right' },
+  'care_13': { key: 'care_13', img: 'img/popup_care_13.png?v=68', side: 'left' },
+  'care_14': { key: 'care_14', img: 'img/popup_care_14.png?v=68', side: 'right' },
+  'care_15': { key: 'care_15', img: 'img/popup_care_15.png?v=68', side: 'left' },
+  'care_16': { key: 'care_16', img: 'img/popup_care_16.png?v=68', side: 'right' },
+  'care_17': { key: 'care_17', img: 'img/popup_care_17.png?v=68', side: 'left' },
+  'care_18': { key: 'care_18', img: 'img/popup_care_18.png?v=68', side: 'right' },
+  'care_19': { key: 'care_19', img: 'img/popup_care_19.png?v=68', side: 'left' },
+  'care_20': { key: 'care_20', img: 'img/popup_care_20.png?v=68', side: 'right' },
+  'income_1': { key: 'income_1', img: 'img/popup_income_1.png?v=68', side: 'left' },
+  'income_3': { key: 'income_3', img: 'img/popup_income_3.png?v=68', side: 'right' },
+  'income_4': { key: 'income_4', img: 'img/popup_income_4.png?v=68', side: 'left' },
+  'income_5': { key: 'income_5', img: 'img/popup_income_5.png?v=68', side: 'right' },
+  'omon_1': { key: 'omon_1', img: 'img/popup_omon_1.png?v=68', side: 'right' },
+  'omon_2': { key: 'omon_2', img: 'img/popup_omon_2.png?v=68', side: 'left' },
+  'pioneer': { key: 'pioneer', img: 'img/popup_pioneer.png?v=68', side: 'left' },
+  'tool_jurist': { key: 'tool_jurist', img: 'img/popup_tool_jurist.png?v=68', side: 'right' },
+  'tool_saw': { key: 'tool_saw', img: 'img/popup_tool_saw.png?v=68', side: 'left' },
+  'tool_sack': { key: 'tool_sack', img: 'img/popup_tool_sack.png?v=68', side: 'right' },
+  'tool_nanobox': { key: 'tool_nanobox', img: 'img/popup_tool_nanobox.png?v=68', side: 'left' }
 };
 function extraPopupKey(tile) {
 if (!tile) return '';
@@ -3000,17 +3017,17 @@ function notePieceCreated(tile) {
 if (!tile) return;
 if (discoverMuted) return;
 const during = { allowTutorial: true };
-if (tile.kind === 'care' && tile.level === 2) { showCharacterPopup('official', 'img/popup_official.png?v=67', 'left', during); return; }
-if (tile.kind === 'care' && tile.level === 3) { showCharacterPopup('minister', 'img/popup_minister.png?v=67', 'left', during); return; }
+if (tile.kind === 'care' && tile.level === 2) { showCharacterPopup('official', 'img/popup_official.png?v=68', 'left', during); return; }
+if (tile.kind === 'care' && tile.level === 3) { showCharacterPopup('minister', 'img/popup_minister.png?v=68', 'left', during); return; }
 if (tutorial.active) return;
-if (tile.kind === 'chain' && tile.level === 6) showCharacterPopup('deputy', 'img/popup_deputy.png?v=67', 'right');
-else if (tile.kind === 'income' && tile.level === 2) showCharacterPopup('church', 'img/popup_church.png?v=67', 'left');
-else if (tile.kind === 'care' && tile.level === 5) showCharacterPopup('goszakaz', 'img/popup_goszakaz.png?v=67', 'right');
-else if (tile.kind === 'chain' && tile.level === ROCKET_NOSE) showCharacterPopup('rocket1', 'img/popup_rocket1.png?v=67', 'left');
-else if (tile.kind === 'chain' && tile.level === 25) showCharacterPopup('mib', 'img/popup_men_in_black.png?v=67', 'right');
-else if (tile.kind === 'chain' && tile.level === 26) showCharacterPopup('after_mib', 'img/popup_after_mib.png?v=67', 'right');
-else if (tile.kind === 'chain' && tile.level === 27) showCharacterPopup('after_mib2', 'img/popup_after_mib2.png?v=67', 'right');
-else if (tile.kind === 'chain' && tile.level === 28) showCharacterPopup('after_mib3', 'img/popup_after_mib3.png?v=67', 'right');
+if (tile.kind === 'chain' && tile.level === 6) showCharacterPopup('deputy', 'img/popup_deputy.png?v=68', 'right');
+else if (tile.kind === 'income' && tile.level === 2) showCharacterPopup('church', 'img/popup_church.png?v=68', 'left');
+else if (tile.kind === 'care' && tile.level === 5) showCharacterPopup('goszakaz', 'img/popup_goszakaz.png?v=68', 'right');
+else if (tile.kind === 'chain' && tile.level === ROCKET_NOSE) showCharacterPopup('rocket1', 'img/popup_rocket1.png?v=68', 'left');
+else if (tile.kind === 'chain' && tile.level === 25) showCharacterPopup('mib', 'img/popup_men_in_black.png?v=68', 'right');
+else if (tile.kind === 'chain' && tile.level === 26) showCharacterPopup('after_mib', 'img/popup_after_mib.png?v=68', 'right');
+else if (tile.kind === 'chain' && tile.level === 27) showCharacterPopup('after_mib2', 'img/popup_after_mib2.png?v=68', 'right');
+else if (tile.kind === 'chain' && tile.level === 28) showCharacterPopup('after_mib3', 'img/popup_after_mib3.png?v=68', 'right');
 else {
 const extra = EXTRA_FIRST_BUBBLES[extraPopupKey(tile)];
 if (extra) showCharacterPopup(extra.key, extra.img, extra.side);
@@ -3589,7 +3606,7 @@ const apply = () => {
 group.forEach(([r, c]) => { grid[r][c] = null; });
 if (kind === 'chain' && (newLevel === 5 || newLevel === 9)) {
 const memeKey = 'meme_chain_' + newLevel;
-const memeSrc = newLevel === 5 ? 'img/popup_urna.png?v=67' : 'img/popup_president.png?v=67';
+const memeSrc = newLevel === 5 ? 'img/popup_urna.png?v=68' : 'img/popup_president.png?v=68';
 if (!discovered.has(memeKey)) { discovered.add(memeKey); saveDiscovered(); showMeme(memeSrc); }
 }
 if (kind === 'care' && lvl === 3 && newLevel === 4) showDiscoveryOnce('disc_building', 'img/discovery-building.jpg');
@@ -3601,8 +3618,8 @@ updateMailBadge();
 }
 grid[anchorR][anchorC] = { kind, level: newLevel, pop: true };
 if (kind === 'chain' && newLevel === 5) noteUrnaBuilt();
-if (kind === 'chain' && newLevel === 2) showCharacterPopup('sheep', 'img/popup_first_sheep.png?v=67', 'left', { allowTutorial: true });
-if (kind === 'care' && lvl === 3 && newLevel === 4) showCharacterPopup('goszakaz_tank', 'img/popup_goszakaz_tank.png?v=67', 'right', { allowTutorial: true });
+if (kind === 'chain' && newLevel === 2) showCharacterPopup('sheep', 'img/popup_first_sheep.png?v=68', 'left', { allowTutorial: true });
+if (kind === 'care' && lvl === 3 && newLevel === 4) showCharacterPopup('goszakaz_tank', 'img/popup_goszakaz_tank.png?v=68', 'right', { allowTutorial: true });
 checkDiscovery(grid[anchorR][anchorC]);
 sfx('merge');
 notifyTutorial({ type: 'merge', tile: grid[anchorR][anchorC], r: anchorR, c: anchorC });
@@ -3967,14 +3984,14 @@ const el = document.getElementById('shop-voter-art');
 if (!el) return;
 /* После пасхалки доска и «далее» меняют избирателя, слот магазина — нет. */
 el.classList.remove('on');
-el.src = 'img/voter-grandpa.png?v=67';
+el.src = 'img/voter-grandpa.png?v=68';
 }
 function closeChannelEgg() {
 closeModal('channel-modal');
 }
 function openChannelEgg() {
 if (tutorial.active) return;
-showCharacterPopup('goat', 'img/popup_goat_tv.png?v=67', 'left');
+showCharacterPopup('goat', 'img/popup_goat_tv.png?v=68', 'left');
 }
 function layoutCharPopup() {
 const root = document.getElementById('char-pop');
@@ -4188,6 +4205,22 @@ stepArt: opts.stepArt || '',
 onClose: opts.onClose || null
 });
 setTimeout(pumpCharPopup, 0);
+/* Batch 36: when the bear (care 1) appears for the first time in a match, only its own bubble is shown.
+   A first-appearance bubble of the piece placed on the same turn (e.g. chain_1 grass) that is already open
+   or queued ahead of it is dropped. charShown stays set for that piece, so it does not reappear later.
+   Tutorial step art, statue and other sticky popups are never dropped. */
+if (key === 'care_1') {
+const droppable = function (it) { return it && it.key !== 'care_1' && !it.tutorial && !it.statue && !it.sticky; };
+charQueue = charQueue.filter(function (it) { return it.key === 'care_1' || !droppable(it); });
+if (charOpen && droppable(charItem)) closeCharPopup(true);
+setTimeout(pumpCharPopup, 0);
+}
+/* Batch 37: right after the rocket nose (chain 15) first-appearance popup (rocket1), queue a second bubble:
+   Medusa warns that cloning rocket parts is forbidden and the nose is assembled again only via Gagarins.
+   Its own charShown key is stored in the match save, so it shows once per match, only together with rocket1. */
+if (key === 'rocket1') {
+showCharacterPopup('rocket_clone_warn', 'img/popup_rocket_clone_warn.png?v=68', 'left');
+}
 }
 (function bindCharPopup() {
 const root = document.getElementById('char-pop');
@@ -4806,7 +4839,7 @@ sub.textContent = def.sub;
 const reward = document.createElement('div');
 reward.className = 'mc-reward';
 const coin = document.createElement('img');
-coin.src = 'img/coin_trim.png?v=67';
+coin.src = 'img/coin_trim.png?v=68';
 coin.alt = '';
 reward.appendChild(coin);
 appendGoldNumber(reward, def.reward, 13);
@@ -5070,7 +5103,7 @@ if (charItem && charItem.statue) return;
 if (charQueue.some(function (it) { return it.statue; })) return;
 charQueue.push({
 key: 'statue-shop',
-img: 'img/popup_statue.png?v=67',
+img: 'img/popup_statue.png?v=68',
 side: 'left',
 sticky: true,
 statue: true
@@ -5142,7 +5175,7 @@ nickEl.className = 'rating-nick';
 nickEl.textContent = nick;
 const stats = document.createElement('div');
 stats.className = 'rating-stats';
-[['img/cup_1.png?v=67', bestScore], ['img/clock_1.png?v=67', bestMoves]].forEach(function (pair) {
+[['img/cup_1.png?v=68', bestScore], ['img/clock_1.png?v=68', bestMoves]].forEach(function (pair) {
 const span = document.createElement('span');
 const img = document.createElement('img');
 img.src = pair[0];
@@ -5377,41 +5410,41 @@ function stageRows(spec) {
 return spec.map(row => row.map(cell => (typeof cell === 'function' ? cell() : null)));
 }
 const TUT_STEPS = [
-{ key: 'welcome', mode: 'info', intro: true, art: 'img/tut_welcome_goat.png?v=67', side: 'left', text: 'Добро пожаловать в игру Демократия!' },
-{ key: 'task', mode: 'info', intro: true, art: 'img/tut_task_goat.png?v=67', side: 'left', text: 'Задача игрока — соединять одинаковые фигурки.' },
-{ key: 'drag', mode: 'action', success: 'merge2', art: 'img/tut_drag.png?v=67', side: 'right', expect: { r: 2, c: 2 }, text: 'Перетяни фигурку в свободную клетку.',
+{ key: 'welcome', mode: 'info', intro: true, art: 'img/tut_welcome_goat.png?v=68', side: 'left', text: 'Добро пожаловать в игру Демократия!' },
+{ key: 'task', mode: 'info', intro: true, art: 'img/tut_task_goat.png?v=68', side: 'left', text: 'Задача игрока — соединять одинаковые фигурки.' },
+{ key: 'drag', mode: 'action', success: 'merge2', art: 'img/tut_drag.png?v=68', side: 'right', expect: { r: 2, c: 2 }, text: 'Перетяни фигурку в свободную клетку.',
 enter() { stageTut(stageRows(TUT_DRAG), tutGrass()); },
 finger() { return ['#next-tile', '.cell[data-r="2"][data-c="2"]']; }
 },
-{ key: 'trap3', mode: 'action', success: 'trap', art: 'img/tut_trap_pioneers.png?v=67', side: 'left', expect: { r: 1, c: 3 }, text: 'Отлично! Теперь попробуй замкнуть трех пионеров.',
+{ key: 'trap3', mode: 'action', success: 'trap', art: 'img/tut_trap_pioneers.png?v=68', side: 'left', expect: { r: 1, c: 3 }, text: 'Отлично! Теперь попробуй замкнуть трех пионеров.',
 enter() { stageTut(stageRows(TUT_TRAP), tutPioneer()); },
 finger() { return ['#next-tile', '.cell[data-r="1"][data-c="3"]']; }
 },
-{ key: 'stuck', mode: 'action', success: 'trap', art: 'img/tut_pioneer_stuck.png?v=67', side: 'left', expect: { r: 0, c: 0 }, text: 'Если пионер путается под ногами — замкни его другой фигуркой!',
+{ key: 'stuck', mode: 'action', success: 'trap', art: 'img/tut_pioneer_stuck.png?v=68', side: 'left', expect: { r: 0, c: 0 }, text: 'Если пионер путается под ногами — замкни его другой фигуркой!',
 enter() { stageTut(stageRows(TUT_STUCK), tutGrass()); },
 finger() { return ['#next-tile', '.cell[data-r="0"][data-c="0"]']; }
 },
-{ key: 'juristTap', mode: 'action', success: 'juristTap', art: 'img/tut_use_jurist.png?v=67', side: 'left', expect: { juristBtn: true }, text: 'Используй Блогера, чтобы перемещать фигурки.',
+{ key: 'juristTap', mode: 'action', success: 'juristTap', art: 'img/tut_use_jurist.png?v=68', side: 'left', expect: { juristBtn: true }, text: 'Используй Блогера, чтобы перемещать фигурки.',
 enter() { stageTut(stageRows(TUT_BLOGGER), null); },
 arrow() { return ['.hit-jurist', '⬆', 'shop']; }
 },
-{ key: 'dragOff', mode: 'action', success: 'jurist', art: 'img/tut_drag_to_official.png?v=67', side: 'left', expect: { r: 1, c: 2 }, text: 'Перетяни его на Чиновника.',
+{ key: 'dragOff', mode: 'action', success: 'jurist', art: 'img/tut_drag_to_official.png?v=68', side: 'left', expect: { r: 1, c: 2 }, text: 'Перетяни его на Чиновника.',
 enter() { stageTut(stageRows(TUT_BLOGGER), tutJurist()); },
 finger() { return ['#next-tile', '.cell[data-r="1"][data-c="2"]']; }
 },
-{ key: 'placeOff', mode: 'action', success: 'place', art: 'img/tut_next_to_official.png?v=67', side: 'left', expect: { r: 1, c: 5 }, text: 'Поставь его рядом с другим Чиновником.',
+{ key: 'placeOff', mode: 'action', success: 'place', art: 'img/tut_next_to_official.png?v=68', side: 'left', expect: { r: 1, c: 5 }, text: 'Поставь его рядом с другим Чиновником.',
 enter() { stageTut(stageRows(TUT_PLACE), tutOfficial()); },
 finger() { return ['#next-tile', '.cell[data-r="1"][data-c="5"]']; }
 },
-{ key: 'shop', mode: 'action', success: 'shop', art: 'img/tut_shop.png?v=67', side: 'left', expect: { shop: true }, text: 'Покупай недостающие фигурки в магазинчике',
+{ key: 'shop', mode: 'action', success: 'shop', art: 'img/tut_shop.png?v=68', side: 'left', expect: { shop: true }, text: 'Покупай недостающие фигурки в магазинчике',
 enter() { stageTut(stageRows(TUT_SHOP), tutGrass()); },
 arrow() { return ['.hit-shop', '⬆', 'shop']; }
 },
-{ key: 'sack', mode: 'action', success: 'sack', art: 'img/tut_sack.png?v=67', side: 'left', expect: { r: 0, c: 5 }, text: 'С помощью мешка бабла можно легко соединить две одинаковые фигурки!',
+{ key: 'sack', mode: 'action', success: 'sack', art: 'img/tut_sack.png?v=68', side: 'left', expect: { r: 0, c: 5 }, text: 'С помощью мешка бабла можно легко соединить две одинаковые фигурки!',
 enter() { stageTut(stageRows(TUT_SHOP), tutSack()); },
 finger() { return ['#next-tile', '.cell[data-r="0"][data-c="5"]']; }
 },
-{ key: 'jail', mode: 'action', success: 'jail', art: 'img/tut_jail.png?v=67', side: 'left', expect: { jail: true }, text: 'Неподходящие фигурки можно временно отложить в тюрьму.',
+{ key: 'jail', mode: 'action', success: 'jail', art: 'img/tut_jail.png?v=68', side: 'left', expect: { jail: true }, text: 'Неподходящие фигурки можно временно отложить в тюрьму.',
 enter() { stageTut(stageRows(TUT_JAIL), tutGrass()); },
 finger() { return ['#next-tile', '#jail']; },
 arrow() { return ['#jail', '⬇', 'above']; }
@@ -6206,7 +6239,7 @@ icon.appendChild(trimmedBookIcon(getTileImage(tile)));
 } else {
 const q = document.createElement('img');
 q.className = 'q-icon';
-q.src = 'img/question_mark.png?v=67';
+q.src = 'img/question_mark.png?v=68';
 q.alt = '?';
 icon.appendChild(q);
 }
@@ -6229,9 +6262,9 @@ body.appendChild(quote);
 if (item.cup != null || item.coin != null || item.saw != null) {
 const stats = document.createElement('div');
 stats.className = 'pb-stats';
-if (item.cup != null) stats.appendChild(bookStat('img/cup_trim.png?v=67', item.cup));
-if (item.coin != null) stats.appendChild(bookStat('img/coin_trim.png?v=67', item.coin));
-if (item.saw != null) stats.appendChild(bookStat('img/saw_trim.png?v=67', item.saw));
+if (item.cup != null) stats.appendChild(bookStat('img/cup_trim.png?v=68', item.cup));
+if (item.coin != null) stats.appendChild(bookStat('img/coin_trim.png?v=68', item.coin));
+if (item.saw != null) stats.appendChild(bookStat('img/saw_trim.png?v=68', item.saw));
 body.appendChild(stats);
 }
 }
@@ -6628,10 +6661,10 @@ btn.disabled = !ok;
 btn.classList.toggle('is-off', !ok);
 btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
 }
-const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=67';
-const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=67';
-const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=67';
-const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=67';
+const GO_STEP1_CARD = 'img/gameover_step1_card.png?v=68';
+const GO_STEP1_GIRL = 'img/gameover_step1_girl.png?v=68';
+const GO_STEP2_CARD = 'img/gameover_step2_card.png?v=68';
+const GO_STEP2_GIRL = 'img/gameover_step2_girl.png?v=68';
 const GO_LAYERS = {
   step1: {
     card: { src: GO_STEP1_CARD, left: 31.3291, top: 0, width: 68.6709, height: 46.875 },
@@ -6747,7 +6780,7 @@ plus.textContent = '+';
 el.appendChild(plus);
 appendGoldNumber(el, amount, 26);
 const coin = document.createElement('img');
-coin.src = 'img/coin_trim.png?v=67';
+coin.src = 'img/coin_trim.png?v=68';
 coin.alt = '';
 el.appendChild(coin);
 el.classList.add('show');
@@ -7148,7 +7181,7 @@ host.appendChild(el);
 mk('fig left-black', 'img/omon_1.png');
 mk('fig right-black', 'img/omon_1.png');
 mk('fig mid-green', 'img/omon_2.png');
-mk('bubble', 'img/bubble_drove.png?v=67');
+mk('bubble', 'img/bubble_drove.png?v=68');
 document.body.appendChild(host);
 }
 clearConstitutionOmonTimers();
@@ -7421,7 +7454,7 @@ if (!s || s.indexOf('data:') === 0) return;
 try {
 const url = new URL(s, location.href);
 if (/\.(png|jpe?g|gif|webp)$/i.test(url.pathname) && !url.search && !/\/img\/loading\.jpg$/.test(url.pathname)) {
-url.search = '?v=67';
+url.search = '?v=68';
 }
 urls.add(url.href);
 } catch (e) {}
@@ -7495,7 +7528,7 @@ while ((m = re.exec(styleText))) add(m[1]);
 'img/jail.png',
 'img/jurist_sizo.jpg',
 'img/loading.jpg',
-'img/boot_pct.png?v=67',
+'img/boot_pct.png?v=68',
 'img/mission_elections.png',
 'img/mission_forest.png',
 'img/mission_saw.png',
@@ -7749,7 +7782,7 @@ pct.appendChild(g);
 }
 const sign = document.createElement('img');
 sign.className = 'boot-pct-sign';
-sign.src = 'img/boot_pct.png?v=67';
+sign.src = 'img/boot_pct.png?v=68';
 sign.alt = '%';
 pct.appendChild(sign);
 }
